@@ -42,7 +42,7 @@ Rayyan and Aayush are matched to the branches they made on 25 December. Swap if 
 - One DLD file updates every area, and bad files are stopped.
 - New locations are checked by a person before they are published.
 - Projects we cannot place are listed as held, not guessed.
-- 246 projects have an outline: 78 of the 105 on the map in Al Furjan, 40 of the 42 on the map in Arjan, 124 of the 133 on the map in Business Bay and 4 in other areas. Elan keeps adding more while the rest of the team builds (see below).
+- 342 projects have an outline: 78 of the 105 on the map in Al Furjan, 40 of the 42 on the map in Arjan, 124 of the 133 on the map in Business Bay and 100 of the 161 on the map in the other six areas. Every area has some. The rest need a clearer photo or a confirmed location first.
 - The website has a place for each feature on the project page and loads its two files. Try the example in `features/example/`.
 - The project data format will not change without telling the group.
 - It is all in `main` on GitHub.

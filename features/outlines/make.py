@@ -11,7 +11,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[2]
 FILE = PROJECT/'Data'/'feature-outlines.json'
 TRACED = Path(__file__).with_name('traced.json')   # shapes traced from a dated satellite photo, for projects nobody has mapped yet
-# DLD project number: OpenStreetMap way. Each was compared with the satellite photo of 23 November 2025 before it was added.
+# DLD project number: OpenStreetMap way. Each was compared with a satellite photo from October or November 2025 before it was added.
 SHAPES = {
     # Al Furjan
     1370: 498373909, 1509: 921431449, 1510: 921431450, 1511: 921431454, 1512: 921431452, 1513: 921431453,
@@ -48,8 +48,12 @@ SHAPES = {
     3052: 1529316689, 3107: 1527304287, 3125: 1526438746, 3220: 1527936221, 3349: 1527435331, 3467: 1527936223,
     3504: 1529316685, 3659: 409272969, 3758: 1526438748, 3777: 1526438751, 4071: 406445077, 4090: 1526438749,
     4137: 1527118701, 4227: 1527118700, 4253: 1533862958, 4312: 1526438752,
-    # Jumeirah Village Triangle, Jaddaf Waterfront, Dubai Creek Harbour
+    # Dubai Creek Harbour, Jaddaf Waterfront, Jumeirah Garden City, Jumeirah Village Triangle, Majan
     2472: 1591210814, 2991: 1571554227, 1492: 483146953, 2188: 1490454305,
+    124: 386161430, 210: 434356306, 506: 483146951, 624: 386161424, 835: 360080840, 871: 723231349, 1123: 321101517, 1592: 1074999541, 1658: 723549623, 1663: 498085696,
+    1694: 761730023, 1706: 541556471, 1710: 498085698, 1772: 694280365, 1774: 1150047095, 1782: 723231245, 1818: 541342450, 1847: 532481716, 1848: 723231299, 1850:
+    541342452, 1921: 541342444, 1983: 570444830, 2021: 723231313, 2083: 570444833, 2128: 662003493, 2307: 1073596118, 2312: 1137540640, 2334: 1353409283, 2385:
+    1353408955, 2528: 1571554226, 2697: 761730025, 2860: 1352489008,
 }
 
 
@@ -71,7 +75,7 @@ def fetch(ways):
 
 def record(number, way, old=None):
     return finish(number, [[round(p['lon'], 6), round(p['lat'], 6)] for p in way['geometry']], old, method='OpenStreetMap', drawn_by='OpenStreetMap contributors',
-                  source=f"https://www.openstreetmap.org/way/{way['id']}", source_name=way['tags'].get('name:en') or way['tags'].get('name'), source_date=way['timestamp'][:10])
+                  source=f"https://www.openstreetmap.org/way/{way['id']}", source_name=way.get('tags', {}).get('name:en') or way.get('tags', {}).get('name'), source_date=way['timestamp'][:10])
 
 
 def traced(t, old=None):
