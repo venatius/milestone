@@ -34,9 +34,15 @@ On the site, open **DLD data**, search for a project number, such as 3441, and o
 
 ## What the page shows
 
-1. **One main change.** The latest end date change of 30 days or more, or one with a blank date. If there is none, the latest status change, then any smaller change.
-2. **Other changes**, one line each, newest first.
-3. **A passed end date.** If the end date is before the date of the project's own DLD record, and DLD still lists it as under construction, one line says so. It uses the record date, not today's date, and names the end date when that is not the main change.
+The headline is the first of these that fits:
+
+1. The end date moved by 30 days or more. The latest such move is used.
+2. The planned end date has passed: it is before the date of the project's own DLD record, and DLD still lists the project as under construction. We use the record date, not today's date.
+3. A blank end date was filled in, or an end date was removed.
+4. The status changed.
+5. Any smaller change.
+
+All other changes go in **Other changes**, one line each, newest first. If the end date moved by 30 days or more and has also passed, one line under the main change says so.
 
 The length of a move is rounded to months, and the exact days are in small text. Before and latest sit side by side when they fit in the alert box, and under each other when they do not. The text follows the browser's text size.
 

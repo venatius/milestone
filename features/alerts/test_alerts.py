@@ -149,14 +149,24 @@ class Page(unittest.TestCase):
                                          ('ACTIVE', '2020-01-01', None, False), ('FINISHED', '2026-10-31', NOV, False), ('NOT_STARTED', '2026-10-31', NOV, False)):
             with self.subTest(status=status, due=due, snap=snap):
                 said = show([change('PENDING', 'ACTIVE')], status=status, due=due, snap=snap)
-                self.assertEqual(f'The planned end date, 31 October 2026, has passed. {STILL}' in said, shown); self.assertEqual('has passed' in said, shown)
+                self.assertEqual(said.startswith(f'Planned end date has passed Planned end date 31 October 2026 {STILL} Other changes Status: Pending'), shown)
+                self.assertEqual('has passed' in said, shown)
 
-    def test_the_passed_date_is_named_when_it_is_not_the_main_change(self):
-        big, small = move('2026-01-31', '2026-06-30'), move('2026-01-31', '2026-02-10')
-        for records, due, said in (([big], '2026-06-30', 'This planned end date has passed.'), ([big, change('PENDING', 'ACTIVE')], '2026-06-30', 'This planned end date has passed.'),
-                                   ([change('PENDING', 'ACTIVE'), small], '2026-02-10', 'The planned end date, 10 February 2026, has passed.'),
+    def test_a_moved_end_date_that_has_also_passed_keeps_the_line(self):
+        big = move('2026-01-31', '2026-06-30')
+        for records, due, line in (([big], '2026-06-30', 'This planned end date has passed.'), ([big, change('PENDING', 'ACTIVE')], '2026-06-30', 'This planned end date has passed.'),
                                    ([big, move('2026-06-30', '2026-07-05', (NOV, DEC))], '2026-07-05', 'The planned end date, 5 July 2026, has passed.')):
-            with self.subTest(due=due, n=len(records)): self.assertIn(f'{said} {STILL}', show(records, status='ACTIVE', due=due, snap=NOV))
+            with self.subTest(due=due, n=len(records)):
+                said = show(records, status='ACTIVE', due=due, snap=NOV)
+                self.assertTrue(said.startswith('Planned end date moved 5 months later')); self.assertIn(f'{line} {STILL}', said)
+
+    def test_the_order_of_the_headlines(self):
+        late = dict(status='ACTIVE', due='2026-10-01', snap=NOV)
+        big, blank, status, small = move('2026-08-01', '2026-10-01'), move('', '2026-10-01', (NOV, DEC)), change('PENDING', 'ACTIVE', (NOV, DEC)), move('2026-09-20', '2026-10-01')
+        for records, project, first in (([small, status, blank, big], late, 'Planned end date moved 2 months'), ([small, status, blank], late, 'Planned end date has passed'),
+                                        ([small], late, 'Planned end date has passed'), ([small, status, blank], {}, 'Planned end date added'),
+                                        ([small, status], {}, 'Status changed'), ([small], {}, 'Planned end date moved 11 days')):
+            with self.subTest(first, n=len(records)): self.assertTrue(show(records, **project).startswith(first))
 
     def test_text_is_made_safe(self):
         bad = dict(change('PENDING', 'ACTIVE'), old='<img src=x>', new='<b>x')
@@ -185,13 +195,12 @@ class RealData(unittest.TestCase):
         self.assertEqual({n for n, said in self.said.items() if 'has passed' in said}, want)
         for n in want:   # the date is always on the page: as the main change, or in the line itself
             d = datetime.date.fromisoformat(self.rows[n]['due']); date = f'{d.day} {d:%B %Y}'
-            with self.subTest(n): self.assertTrue(f'Latest {date}' in self.said[n] or f'The planned end date, {date}, has passed.' in self.said[n])
+            with self.subTest(n): self.assertRegex(self.said[n], f'Latest {date}|^Planned end date has passed Planned end date {date}|The planned end date, {date}, has passed')
 
     def test_project_2951(self):
         record, project = alert('2951', [JUNE, NOV, 'due', '', '2025-12-01'], '2024-01-01'), dict(status='ACTIVE', start='2024-01-01', due='2025-12-01', snap=NOV)   # fixed values, so new DLD data does not break this
-        self.assertEqual(show([record], **project), "Planned end date added Before Blank Latest 1 December 2025 Seen between DLD's June and November 2026 records. "
-                         'This planned end date has passed. DLD still listed the project as under construction on 1 November 2026. '
-                         'Unusual change. The earlier end date was blank. Ask DLD or the developer to confirm.')
+        self.assertEqual(show([record], **project), f'Planned end date has passed Planned end date 1 December 2025 {STILL} '
+                         'Other changes Planned end date added: Blank → 1 December 2025 June to November 2026 Unusual change. The earlier end date was blank. Ask DLD or the developer to confirm.')
 
 
 if __name__ == '__main__': unittest.main()
