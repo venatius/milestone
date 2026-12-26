@@ -84,7 +84,7 @@ th button{border:0;background:none;padding:0;font:inherit;text-transform:inherit
 .mi.area{grid-template-columns:1fr auto}.mi.area small{grid-column:1/3}
 .mi:hover{background:#faf6ec}.mi[aria-pressed=true]{background:var(--mint)}
 .map{grid-area:map;position:relative;overflow:hidden;background:#29404a;cursor:grab;touch-action:none;user-select:none;isolation:isolate}.map.drag{cursor:grabbing}
-.tiles,.pins{position:absolute;inset:0}.tiles{z-index:0;pointer-events:none}.pins{z-index:2}.tiles img{position:absolute;max-width:none}
+.tiles,.pins{position:absolute;inset:0}.tiles{z-index:0;pointer-events:none}.pins{z-index:2}.shapes{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.shapes polygon{fill:#ffe60022;stroke:#ffe600;stroke-width:2.5;stroke-linejoin:round}.tiles img{position:absolute;max-width:none}
 .pin,.bub{position:absolute;left:0;top:0;padding:0}
 .pin{--s:15px;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;border:2px solid #fff;background:var(--c);box-shadow:0 1px 4px #000a}
 .far .pin{--s:11px;border-width:1.5px}.near .pin{--s:19px}
@@ -94,7 +94,7 @@ th button{border:0;background:none;padding:0;font:inherit;text-transform:inherit
 .bub span{position:absolute;top:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 6px #000}.bub.up span{top:-20px}.bub.right span{top:12px;left:47px;transform:none}.bub.left span{top:12px;left:auto;right:47px;transform:none}.bub.mute span{display:none}.bub:hover{z-index:4}.bub.mute:hover span{display:block}
 .mapui{position:absolute;right:12px;top:12px;display:grid;gap:8px;justify-items:end;z-index:8}.mapui>div{background:var(--card);border-radius:8px;box-shadow:0 1px 5px #0006;overflow:hidden;display:grid}
 .mapui button{min-width:40px;height:40px;border:0;background:none;font-size:20px;line-height:1}.mapui button+button{border-top:1px solid var(--line)}.mapui button:hover{background:var(--sand)}.mapui .word{font-size:12px;font-weight:600;padding:0 12px}.mapui .word[aria-pressed=true]{background:var(--mint);color:#0f5648}.mapui button:disabled{opacity:.35}
-.key{position:absolute;left:12px;top:12px;z-index:7;background:var(--card);border:0;border-radius:8px;box-shadow:0 1px 5px #0006;padding:9px 13px;font-size:12px}.key ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}.key .st{font-weight:500}.key .st.sq:before{border-radius:2px}.key .st.ap:before{background:none;border:1.5px dashed var(--soft)}
+.key{position:absolute;left:12px;top:12px;z-index:7;background:var(--card);border:0;border-radius:8px;box-shadow:0 1px 5px #0006;padding:9px 13px;font-size:12px}.key ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}.key .st{font-weight:500}.key .st.sq:before{border-radius:2px}.key .st.ap:before{background:none;border:1.5px dashed var(--soft)}.key .st.ln:before{border-radius:1px;background:#ffe60055;border:2px solid #d9c400}
 .pop{position:absolute;left:12px;bottom:44px;width:300px;max-width:calc(100% - 24px);z-index:9;border-radius:12px;overflow:hidden}.pop .pic{border-radius:0;aspect-ratio:2/1}.pop .in{padding:14px 16px 16px}.pop .btn{margin-top:12px;width:100%}
 .pop .x{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:var(--card);font-size:18px;line-height:1;box-shadow:0 1px 4px #0006;z-index:1}
 .mcred{position:absolute;right:0;bottom:0;background:#fffefae6;font-size:11px;padding:3px 9px;z-index:7;max-width:100%}.off{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font-size:12px;z-index:9}
@@ -276,10 +276,11 @@ function mapPage(sel){
  const inA=new Set(AR.flatMap(a=>a.list)),SITES=P.filter(p=>p.point&&!inA.has(p)),ALL=[...inA,...SITES],PUT=ALL.filter(p=>p.point),areaOf=new Map(AR.flatMap(a=>a.list.map(p=>[p,a])));
  const f={};let area=AR.find(a=>a.slug===sel)||areaOf.get(byId.get(sel))||null,id=byId.has(sel)?sel:null,cap=80;
  app.innerHTML=`<h1 class="sr">Map</h1><div class="mapwrap"><div class="mtop"><select class="field" id="MA" aria-label="Area">${opts(AR.map(a=>[a.slug,a.name]),area?.slug,'All Dubai')}</select><div class="mf" style="display:grid;gap:10px"></div></div><div class="mlist"></div>
-<div class="map" tabindex="0" role="application" aria-label="Satellite map of Dubai. Drag to move, scroll or press plus and minus to zoom."><div class="tiles"></div><div class="pins"></div>
-<details class="key"${innerWidth>1000?' open':''}><summary>Key</summary><ul>${Object.keys(ST).filter(s=>s!=='NONE'&&PUT.some(p=>p.status===s)).map(s=>`<li><span class="st" style="--c:${ST[s][1]}">${ST[s][0]}</span></li>`).join('')}<li><span class="st sq" style="--c:var(--soft)">Villas or community</span></li><li><span class="st ap">Approximate location</span></li></ul></details>
+<div class="map" tabindex="0" role="application" aria-label="Satellite map of Dubai. Drag to move, scroll or press plus and minus to zoom."><div class="tiles"></div><svg class="shapes" aria-hidden="true"></svg><div class="pins"></div>
+<details class="key"${innerWidth>1000?' open':''}><summary>Key</summary><ul>${Object.keys(ST).filter(s=>s!=='NONE'&&PUT.some(p=>p.status===s)).map(s=>`<li><span class="st" style="--c:${ST[s][1]}">${ST[s][0]}</span></li>`).join('')}<li><span class="st sq" style="--c:var(--soft)">Villas or community</span></li><li><span class="st ap">Approximate location</span></li>${(D.features||[]).some(x=>x.name==='outlines')?'<li><span class="st ln">Outline, © OpenStreetMap</span></li>':''}</ul></details>
 <div class="mapui"><div><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div><div><button class="word">All Dubai</button></div><div><button class="word" aria-pressed="${labelsOn}">Labels</button></div></div><div class="card pop" hidden></div><span class="off" role="status" hidden>${PHOTOS?'No internet, so you are seeing saved photos.':'The map photos need an internet connection.'}</span><span class="mcred"></span></div></div>`;
  const $=q=>app.querySelector(q),m=$('.map'),tiles=$('.tiles'),pins=$('.pins'),pop=$('.pop'),list=$('.mlist'),cred=$('.mcred'),MA=$('#MA');
+ const RING=((D.features||[]).find(x=>x.name==='outlines')?.records||[]).map(r=>({n:r.number,pts:r.shape.map(([x,y])=>[mx(x),my(y)])})),shapes=$('.shapes');
  const LIM={x0:mx(54.85),x1:mx(55.62),y0:my(25.4),y1:my(24.78)},MINZ=9,MAXZ=19.4,NEAR=13.2,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  let cx=mx(55.2),cy=my(25.13),Z=10,W=0,H=0,shown=[],raf=0,settle=0,ask=0,stale=false,flown=false;
  const S=()=>256*2**Z,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),at=(x,y)=>[(x-cx)*S()+W/2,(y-cy)*S()+H/2];
@@ -300,6 +301,7 @@ function mapPage(sel){
  /* pins and area circles */
  const paint=()=>{m.classList.toggle('far',Z<14.6);m.classList.toggle('near',Z>=16.5);
   pins.querySelectorAll('.pin').forEach(b=>{const p=byId.get(b.dataset.id),[x,y]=at(mx(p.point[0]),my(p.point[1])),on=(Z>=NEAR||!areaOf.has(p)||p.id===id)&&x>-20&&y>-20&&x<W+20&&y<H+20;b.hidden=!on;if(on)b.style.transform=`translate(${x}px,${y}px)`});
+  shapes.innerHTML=Z<14.6?'':RING.filter(r=>shown.some(p=>p.number===r.n)).map(r=>`<polygon points="${r.pts.map(q=>at(...q).map(v=>v.toFixed(1)).join()).join(' ')}"/>`).join('');
   pins.querySelectorAll('.bub').forEach(b=>b.remove());if(Z>=NEAR)return;
   let g=[];for(const a of AR){const s=shown.filter(p=>areaOf.get(p)===a&&p.point);if(!s.length)continue;const[x,y]=at((a.x0+a.x1)/2,(a.y0+a.y1)/2),o=g.find(o=>Math.hypot(o.x-x,o.y-y)<44);if(o){const n=o.s.length+s.length;o.x=(o.x*o.s.length+x*s.length)/n;o.y=(o.y*o.s.length+y*s.length)/n;o.s=o.s.concat(s);o.a.push(a)}else g.push({x,y,s,a:[a]})}
   const boxes=g.map(o=>[o.x-21,o.y-21,o.x+21,o.y+21]);

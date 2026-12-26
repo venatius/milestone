@@ -10,7 +10,7 @@ Milestone gives off-plan buyers in Dubai a second opinion on construction progre
 - **Area timelines** with one Sentinel-2 image a month since 2016, where cloud allows.
 - **A data pipeline** that takes a new DLD file, updates every area, and stops if a check fails.
 
-Positions are points, not plot boundaries. Projects whose position is not proven are listed without a pin. Progress is what DLD reports, not a satellite estimate. There is no construction-stage model or completion forecast yet.
+Positions are points, not plot boundaries. Ten projects also have an outline from OpenStreetMap, which is not a legal boundary either. Projects whose position is not proven are listed without a pin. Progress is what DLD reports, not a satellite estimate. There is no construction-stage model or completion forecast yet.
 
 ## Open the site
 

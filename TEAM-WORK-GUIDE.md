@@ -40,7 +40,7 @@ Rayyan and Aayush are matched to the branches they made on 25 December. Swap if 
 - One DLD file updates every area, and bad files are stopped.
 - New locations are checked by a person before they are published.
 - Projects we cannot place are listed as held, not guessed.
-- The first 10 outlines are drawn, and Rayyan has checked them. This is the one job before the base is ready.
+- The first 10 outlines are drawn, and Rayyan has checked them. **They are drawn. The check is left.** The steps are in `features/outlines/README.md`.
 - The website has a place for each feature on the project page and loads its two files. This is built. Try the example in `features/example/`.
 - The project data format will not change without telling the group.
 - It is all in `main` on GitHub.
