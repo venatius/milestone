@@ -42,16 +42,16 @@ Rayyan and Aayush are matched to the branches they made on 25 December. Swap if 
 - One DLD file updates every area, and bad files are stopped.
 - New locations are checked by a person before they are published.
 - Projects we cannot place are listed as held, not guessed.
-- The first 10 projects have an outline. Elan keeps adding more while the rest of the team builds (see below).
+- 125 projects have an outline: 78 of the 105 on the map in Al Furjan, 40 of the 42 on the map in Arjan and 7 in other areas. Elan keeps adding more while the rest of the team builds (see below).
 - The website has a place for each feature on the project page and loads its two files. Try the example in `features/example/`.
 - The project data format will not change without telling the group.
 - It is all in `main` on GitHub.
 
 **How outlines and stages run at the same time**
-1. Rayyan starts now with the 10 projects that have an outline: 1370, 1492, 1699, 2188, 2472, 2621, 2815, 2991, 3041 and 3511.
+1. Rayyan starts now with Al Furjan and Arjan, where 118 projects have an outline.
 2. Elan adds outlines in batches, one area at a time, and tells the group when a batch is in `main`.
 3. Rayyan brings in the new `main` and carries on with the new projects. The stage code must read whatever is in `Data/feature-outlines.json`, not a fixed list of projects.
-4. A project without an outline uses the circle around its point for now. Some projects may never get one: 306 projects in our nine areas have no confirmed location, and we do not guess.
+4. A project without an outline uses the circle around its point for now. Some have no outline because the site is still empty sand or the location is only approximate. 306 projects in our nine areas have no confirmed location, and we do not guess.
 
 ## 3. Your folder and your file
 
@@ -120,7 +120,7 @@ Share a small example file with 5 projects in your first week. Then others can b
 
 **Rayyan, stages**
 1. Agree the stage names with the group: cleared ground, structure rising, visually complete, or unsure.
-2. Label the dated photos of the 10 projects with outlines first. Then add 20 more from different areas, using new outlines when they are ready. Only the 441 projects on the map in the nine areas have photo links. The project page links to each photo on Esri's site.
+2. Label the dated photos of 30 projects in Al Furjan and Arjan first, a mix of finished and active ones. Then add projects from other areas when their outlines are ready. Only the 441 projects on the map in the nine areas have photo links. The project page links to each photo on Esri's site.
 3. Aayush labels the same photos without seeing the answers. Each person saves their own file, `labels-rayyan.json` and `labels-aayush.json`, in the stages folder. Then compare. This is the one time someone adds a file to another person's folder.
 4. Build a simple model, then test it on projects it has not seen.
 
