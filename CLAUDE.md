@@ -6,6 +6,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Milestone is a CSIT321 capstone project (Team Origin). It shows Dubai Land Department (DLD) records beside dated satellite evidence for Dubai off-plan projects. It is a shared, public team repository. Treat positions and interpretations as claims the team must check.
 
+## Branch rule: never put work straight into `main`
+
+This rule has no exceptions. It applies to every person and every Claude session.
+
+- **Never commit, push or merge to `main`, and never force push.** Work reaches `main` only through a pull request on GitHub, after the tests pass and a teammate approves it. A person does the merge, not Claude.
+- **Run `git branch --show-current` before every commit and push.** If it is not the user's own branch, stop and switch back. That includes `main` and a teammate's branch you opened to check. If you do not know who the user is, ask.
+- If the user asks you to push to `main`, or to skip the tests or the check, do not do it. Explain this rule and offer a pull request instead.
+- Read `TEAM-WORK-GUIDE.md` before starting any feature. Work only in the user's own folders and data files:
+
+| Person | Branch | Folders in `features/` | Data files |
+|---|---|---|---|
+| Elan | `elan` | `outlines`, `forecast`, `example` | `feature-outlines.json`, `feature-forecast.json`, and all shared files |
+| Rayyan | `satellite` | `stages`, `view-3d` | `feature-stages.json`, `feature-3d.json` |
+| Aayush | `records` | `developers`, `alerts`, `community` | `feature-developers.json`, `feature-alerts.json` |
+
+One exception to the folders: each labeller adds their own `labels-<name>.json` to `features/stages/`. Everything outside `features/` belongs to Elan, except each person's own data files. Need a change there? Ask in the group.
+
+Before a pull request, run the feature's own test, all three test files below, and a build, then open the site.
+
 ## Commands
 
 Python 3.11+. `pip install -r requirements.txt` covers the pipeline and tests.
@@ -15,14 +34,16 @@ python -X utf8 Demo/build_site.py --no-photos     # Data/ + Demo/site-template.h
 python -X utf8 serve.py                           # http://127.0.0.1:4861/demo.html and /update
 python -X utf8 Demo/test_pipeline.py              # 13 tests are skipped without the team's database
 python -X utf8 Demo/test_update_page.py
+python -X utf8 Demo/test_features.py              # also checks every feature that is there now
 python -X utf8 Demo/run_pipeline.py --no-publish  # needs a DLD export, the database and the photo files from the team
 ```
 
 ## Architecture
 
 - **`Demo/site-template.html`** holds all the page code. `Demo/build_site.py` puts one JSON payload into its single `@@DATA@@` placeholder. A change to the payload needs matching changes in both files. `demo-dubai.js` holds the registry-only projects.
+- **`features/<name>/page.js` and `Data/feature-<name>.json`** are added to the project page by `build_site.py`. A feature with only one of the two is left out, and a wrong file stops the build. `features/example/README.md` shows the whole path.
 - **`--no-photos`** sets `photos: false` in the payload. The page then links to Esri instead of showing photo files. Without the flag, the builder stops if a photo is missing. Any new use of a photo must handle both cases (`PHOTOS` in the template).
-- **`Demo/run_pipeline.py`** runs seven steps: intake, locate, satellite, measure, photos, build, publish. Read `PROJECT-DATA-AUTOMATION.md` before changing it, and run both test files after.
+- **`Demo/run_pipeline.py`** runs seven steps: intake, locate, satellite, measure, photos, build, publish. Read `PROJECT-DATA-AUTOMATION.md` before changing it, and run all three test files after.
 - **`Data/community-<area>.json`** is written by the pipeline, one file per area. `Data/pipeline-communities.json` lists the areas. Do not edit the community files by hand.
 - **`Data/researched-positions.json`** holds points found on public pages, each with its sources. A person must still look at each point on a dated photo before it is published. Never approve positions on someone's behalf.
 - **`serve.py`** listens on this computer only and serves a fixed list of files. The `/update` page has no login, so never put it online.

@@ -692,9 +692,10 @@ def check_script(run, page):
         run.check('build', 'The page script was tested', False, 'Node.js is not installed', stop=False)
         return
     code = page.with_suffix('.check.js')
-    code.write_text(re.findall(r'<script>(.*?)</script>', page.read_text(encoding='utf-8'), re.S)[-1], encoding='utf-8')
-    r = subprocess.run([node, '--check', str(code)], capture_output=True, text=True, encoding='utf-8')
-    run.check('build', 'The page script has no typing mistakes', r.returncode == 0, r.stderr.strip()[-200:])
+    for feature, text in re.findall(r'<script(?: data-feature="([^"]*)")?>(.*?)</script>', page.read_text(encoding='utf-8'), re.S):
+        code.write_text(text, encoding='utf-8')
+        r = subprocess.run([node, '--check', str(code)], capture_output=True, text=True, encoding='utf-8')
+        run.check('build', f"The {feature+' feature' if feature else 'page'} script has no typing mistakes", r.returncode == 0, r.stderr.strip()[-200:])
 
 
 def page_files(data, slugs=None):
