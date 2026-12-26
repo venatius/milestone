@@ -1,0 +1,1383 @@
+[
+ {
+  "number": 2163,
+  "lon": 55.277193,
+  "lat": 25.258327,
+  "sources": [
+   "https://www.emaar.com/en/properties/seagate",
+   "https://propsearch.ae/dubai/seagate"
+  ],
+  "facts": "Name; developer Emaar / Mina Rashid Properties; 302 units (fam); multi-building complex",
+  "checked": "2026-12-23",
+  "evidence": "Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: point is on a finished four-block complex on the marina front, matching DLD B1-B4 and 2025 completion. Emaar page and Propsearch reopened, 15 m apart.",
+  "worry": "fam pin is 2.9 km off."
+ },
+ {
+  "number": 623,
+  "lon": 55.343478,
+  "lat": 25.226943,
+  "sources": [
+   "https://www.openstreetmap.org/way/238284902",
+   "https://famproperties.com/buildings/d1"
+  ],
+  "facts": "Name; completed 2015",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 238284902 \"D1 Tower\", 80 levels; fam (reopened) D1, 566 units, 2015, lies inside the same outline. Propsearch d1-tower 55.343545,25.226903 also inside.",
+  "worry": "Portal units differ from DLD (523)."
+ },
+ {
+  "number": 624,
+  "lon": 55.341914,
+  "lat": 25.227439,
+  "sources": [
+   "https://www.openstreetmap.org/way/386161424",
+   "https://propsearch.ae/dubai/palazzo-versace",
+   "https://famproperties.com/buildings/palazzo-versace"
+  ],
+  "facts": "Name; completed May 2015",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 386161424 \"Palazzo Versace\", 10 levels; Propsearch and fam pins on or within 6 m of it. Imagery shows the building.",
+  "worry": "The outline includes the hotel; DLD record is the residential wings."
+ },
+ {
+  "number": 2996,
+  "lon": 55.337808,
+  "lat": 25.228655,
+  "sources": [
+   "https://propsearch.ae/dubai/art-bay-west",
+   "https://famproperties.com/buildings/art-bay-west"
+  ],
+  "facts": "Name; 173 units (fam)",
+  "checked": "2026-12-23",
+  "evidence": "Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: point is on the piled plot west of the road. Its early stage fits DLD 9%; the plot east of the road is further on, fitting Art Bay East 19%.",
+  "worry": "fam pin is about 14 m outside the plot, and fam puts Art Bay East on this side too."
+ },
+ {
+  "number": 3142,
+  "lon": 55.342924,
+  "lat": 25.226206,
+  "sources": [
+   "https://propsearch.ae/dubai/val-by-kasco",
+   "https://famproperties.com/buildings/val-by-kasco"
+  ],
+  "facts": "Name; Kasco; 134 units; 2026",
+  "checked": "2026-12-23",
+  "evidence": "Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: point is on the only construction plot at this spot. Plot 3260916 follows Binghatti Twilight 910 and Moonlight 912 along the strip. Both pages: Kasco, 121-134 units.",
+  "worry": "fam pin is on the road beside the same plot."
+ },
+ {
+  "number": 3722,
+  "lon": 55.341437,
+  "lat": 25.225244,
+  "sources": [
+   "https://propsearch.ae/dubai/binghatti-moonlight",
+   "https://famproperties.com/buildings/binghatti-moonlight"
+  ],
+  "facts": "Name; Binghatti; 286 units; June 2026",
+  "checked": "2026-12-23",
+  "evidence": "Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: both pins on the same excavated plot, north-east of the placed Binghatti Twilight. Plot order 3260910 then 912 supports it; 286 units on both pages.",
+  "worry": "The two pins share a longitude, so may not be fully independent; the plot order and site work are the support."
+ },
+ {
+  "number": 4434,
+  "lon": 55.336853,
+  "lat": 25.22704,
+  "sources": [
+   "https://propsearch.ae/dubai/fala-by-kasco",
+   "https://famproperties.com/buildings/fala-by-kasco"
+  ],
+  "facts": "Name; Kasco; 116 units; 2028",
+  "checked": "2026-12-23",
+  "evidence": "Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: point is on a single vacant plot closed in by road, canal and building; empty land fits NOT_STARTED. Both pages: Kasco; fam 116 units, 2028, as DLD.",
+  "worry": "fam pin is on the verge of the same plot."
+ },
+ {
+  "number": 2860,
+  "lon": 55.276037,
+  "lat": 25.219995,
+  "sources": [
+   "https://www.openstreetmap.org/way/1352489008",
+   "https://propsearch.ae/dubai/hyde-walk-residence"
+  ],
+  "facts": "Name; Imtiaz; 11 storeys; 89 units",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 1352489008 \"Hyde Walk by Imtiaz\", 11 levels; Propsearch pin inside it, 89 units, 11 storeys, Imtiaz.",
+  "worry": "Propsearch is 5 m from the OSM centre, so may be derived from it. Named mapped building."
+ },
+ {
+  "number": 3546,
+  "lon": 55.277093,
+  "lat": 25.225114,
+  "sources": [
+   "https://propsearch.ae/dubai/arista-one",
+   "https://famproperties.com/buildings/arista-one"
+  ],
+  "facts": "Name; Arista; 64 units; 2025",
+  "checked": "2026-12-23",
+  "evidence": "Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: both pins on the same finished building with roof pool, beside the placed Jardin Astral (plot 3342734; this is 732). 64 units, completed 2025, Arista.",
+  "worry": ""
+ },
+ {
+  "number": 1663,
+  "lon": 55.344657,
+  "lat": 25.204061,
+  "sources": [
+   "https://www.openstreetmap.org/way/498085696",
+   "https://propsearch.ae/dubai/creekside-18"
+  ],
+  "facts": "Name; The Lagoons Phase One; completed May 2020",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 498085696 \"Creekside 18\"; Propsearch 13 m away inside it: two 37-storey towers, Lagoons Phase One, matching DLD.",
+  "worry": "Emaar and fam pins are elsewhere."
+ },
+ {
+  "number": 1710,
+  "lon": 55.34523,
+  "lat": 25.205476,
+  "sources": [
+   "https://www.openstreetmap.org/way/498085698",
+   "https://propsearch.ae/dubai/harbour-views",
+   "https://famproperties.com/buildings/harbour-views"
+  ],
+  "facts": "Name; Lagoons Phase One / Emaar; completed 2020",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 498085698 \"Harbour Views\"; Propsearch and fam pins inside it: two towers, completed 2020.",
+  "worry": "Emaar pin is elsewhere."
+ },
+ {
+  "number": 1772,
+  "lon": 55.344743,
+  "lat": 25.206815,
+  "sources": [
+   "https://www.openstreetmap.org/way/694280365",
+   "https://propsearch.ae/dubai/creek-horizon",
+   "https://www.emaar.com/en/properties/creek-horizon"
+  ],
+  "facts": "Name; Lagoons Phase One / Emaar; 2020",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 694280365 \"Creek Horizon\"; Propsearch and Emaar pins inside it, two towers.",
+  "worry": "fam pin is about 70 m off."
+ },
+ {
+  "number": 1818,
+  "lon": 55.347174,
+  "lat": 25.207738,
+  "sources": [
+   "https://www.openstreetmap.org/way/541342450",
+   "https://www.emaar.com/en/properties/harbour-gate",
+   "https://propsearch.ae/dubai/harbour-gate"
+  ],
+  "facts": "Name; Lagoons Phase One / Emaar; completed 2022",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 541342450 \"Harbour Gate\"; Emaar pin inside it, 10 m away; two towers, Lagoons Phase One.",
+  "worry": "fam pin is wrong; Propsearch is probably copied."
+ },
+ {
+  "number": 1850,
+  "lon": 55.345957,
+  "lat": 25.208704,
+  "sources": [
+   "https://www.openstreetmap.org/way/541342452",
+   "https://propsearch.ae/dubai/creek-rise",
+   "https://famproperties.com/buildings/creek-rise"
+  ],
+  "facts": "Name; Lagoons Phase One / Emaar",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 541342452 \"Creek Rise (Creek Heights)\"; Propsearch and fam pins inside it; two towers.",
+  "worry": "Emaar pin is about 180 m off."
+ },
+ {
+  "number": 1870,
+  "lon": 55.343656,
+  "lat": 25.209068,
+  "sources": [
+   "https://www.openstreetmap.org/way/541342454",
+   "https://propsearch.ae/dubai/address-harbour-point"
+  ],
+  "facts": "Name; Emaar; completed April 2023 (DLD 2023-01)",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 541342454 \"Address Harbour Point\" with two mapped towers of 66 and 55 levels; Propsearch pin 9 m away (65 and 53 storeys), matching DLD.",
+  "worry": "Point is on the shared podium between the towers. Emaar and fam pins, same origin, are about 130 m south."
+ },
+ {
+  "number": 1921,
+  "lon": 55.34563,
+  "lat": 25.203729,
+  "sources": [
+   "https://www.openstreetmap.org/way/541342444",
+   "https://www.emaar.com/en/properties/17-icon-bay"
+  ],
+  "facts": "Name; Emaar; completed 2022",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 541342444 \"17 Icon Bay\"; Emaar pin inside it. Propsearch 17-icon-bay 44 m away.",
+  "worry": ""
+ },
+ {
+  "number": 1983,
+  "lon": 55.342555,
+  "lat": 25.207399,
+  "sources": [
+   "https://www.openstreetmap.org/way/570444830",
+   "https://propsearch.ae/dubai/the-grand-at-dubai-creek-harbour"
+  ],
+  "facts": "Name; Lagoons Phase One; completed Oct 2022",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 570444830 \"The Grand\"; Propsearch 9 m away inside it: 62 storeys, Lagoons Phase One.",
+  "worry": "fam pin is 126 m away."
+ },
+ {
+  "number": 2083,
+  "lon": 55.345421,
+  "lat": 25.210025,
+  "sources": [
+   "https://www.openstreetmap.org/way/570444833",
+   "https://propsearch.ae/dubai/creek-edge",
+   "https://www.emaar.com/en/properties/creek-edge",
+   "https://famproperties.com/buildings/creek-edge"
+  ],
+  "facts": "Name; Emaar; completed 2023; about 564-571 units",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 570444833 \"Creek Edge\" with 40 and 20 level towers, exactly DLD; Propsearch, Emaar and fam pins inside it.",
+  "worry": ""
+ },
+ {
+  "number": 2111,
+  "lon": 55.348667,
+  "lat": 25.202078,
+  "sources": [
+   "https://propsearch.ae/dubai/sunset-at-creek-beach",
+   "https://famproperties.com/buildings/creek-beach-sunset"
+  ],
+  "facts": "Name (Sunset at Creek Beach); Emaar / Dubai Creek Harbour; multi-building 8-9 storeys",
+  "checked": "2026-12-23",
+  "evidence": "Propsearch and fam 15 m apart. Propsearch pins for buildings 1-3 surround the point; imagery shows the finished blocks.",
+  "worry": "No named OSM outline; one of several similar clusters."
+ },
+ {
+  "number": 2128,
+  "lon": 55.347198,
+  "lat": 25.20415,
+  "sources": [
+   "https://www.openstreetmap.org/way/662003493",
+   "https://propsearch.ae/dubai/palace-residences"
+  ],
+  "facts": "Name; Lagoons Phase One; completed Dec 2022; 592 units (fam)",
+  "checked": "2026-12-23",
+  "evidence": "OSM way 662003493 \"Palace Residences\"; Propsearch 21 m away inside it: 9 and 44 storeys, Lagoons Phase One.",
+  "worry": "fam and Emaar pins are wrong. The plot also holds the Palace hotel, which DLD describes as tower 2."
+ },
+ {
+  "number": 2135,
+  "lon": 55.348902,
+  "lat": 25.200823,
+  "sources": [
+   "https://propsearch.ae/dubai/bayshore-at-creek-beach",
+   "https://famproperties.com/buildings/creek-beach-bayshore"
+  ],
+  "facts": "Name (Bayshore); Emaar / Dubai Creek Harbour; 11 and 13 storeys",
+  "checked": "2026-12-23",
+  "evidence": "Propsearch and fam 49 m apart in the same southern cluster. Propsearch pins for buildings 1-4 surround the point; fam is about 30 m from building 1. 10-13 storeys fits DLD.",
+  "worry": "No named OSM outline."
+ },
+ {
+  "number": 2191,
+  "lon": 55.346632,
+  "lat": 25.202982,
+  "sources": [
+   "https://propsearch.ae/dubai/creek-palace",
+   "https://famproperties.com/buildings/creek-palace",
+   "https://www.emaar.com/en/properties/creek-palace"
+  ],
+  "facts": "Name; Lagoons Phase One / Emaar",
+  "checked": "2026-12-23",
+  "evidence": "Emaar pin and Propsearch pin 12 m apart. Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: on the pool podium beside the tower, between 17 Icon Bay and the Palace plot.",
+  "worry": "fam copies the Emaar pin. Point is on the podium, not the tower."
+ },
+ {
+  "number": 2193,
+  "lon": 55.349883,
+  "lat": 25.204843,
+  "sources": [
+   "https://propsearch.ae/dubai/rosewater-at-creek-beach",
+   "https://famproperties.com/buildings/creek-beach-rosewater"
+  ],
+  "facts": "Name (Rosewater); Emaar / Dubai Creek Harbour; 12 and 13 storeys",
+  "checked": "2026-12-23",
+  "evidence": "Propsearch and fam 14 m apart inside a finished cluster; Propsearch pins for buildings 1-3 surround it; 12, 13 and 9 storeys fits DLD.",
+  "worry": "Emaar pin is wrong by several km."
+ },
+ {
+  "number": 2551,
+  "lon": 55.350658,
+  "lat": 25.20436,
+  "sources": [
+   "https://propsearch.ae/dubai/savanna-at-creek-beach",
+   "https://www.emaar.com/en/properties/savanna"
+  ],
+  "facts": "Name (Savanna); Emaar / Dubai Creek Harbour; 9-10 storeys",
+  "checked": "2026-12-23",
+  "evidence": "Propsearch cluster pin; Emaar Savanna pin is 8 m from Propsearch Savanna building 3. 10, 9 and 10 storeys fits the DLD Savanna blocks.",
+  "worry": "Point covers Savanna only (3 of 9 blocks); Cedar and Mangrove lie to the south-east. fam pin is about 150 m off."
+ },
+ {
+  "number": 2614,
+  "lon": 55.347763,
+  "lat": 25.208947,
+  "sources": [
+   "https://www.emaar.com/en/properties/creek-waters",
+   "https://famproperties.com/buildings/creek-waters"
+  ],
+  "facts": "Name; Emaar; 453 units; 2027",
+  "checked": "2026-12-23",
+  "evidence": "Emaar and fam 22 m apart; Propsearch 47 m away at the tower. Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: on the north end of the site under construction. 450-453 units.",
+  "worry": "Point is on the low block, not the tower. Creek Waters 2 is next door to the south."
+ },
+ {
+  "number": 3033,
+  "lon": 55.352411,
+  "lat": 25.208122,
+  "sources": [
+   "https://propsearch.ae/dubai/valo-tower",
+   "https://www.emaar.com/en/properties/valo-at-dubai-creek-harbour",
+   "https://famproperties.com/buildings/valo"
+  ],
+  "facts": "Name (Valo); Emaar; 291 units",
+  "checked": "2026-12-23",
+  "evidence": "Emaar, Propsearch and fam within 17 m; Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: on one tower site under construction. 291 units.",
+  "worry": ""
+ },
+ {
+  "number": 3608,
+  "lon": 55.355951,
+  "lat": 25.205136,
+  "sources": [
+   "https://propsearch.ae/dubai/altan-tower",
+   "https://famproperties.com/buildings/altan"
+  ],
+  "facts": "Name (Altan); Emaar; 479 units; 58 storeys; July 2029",
+  "checked": "2026-12-23",
+  "evidence": "Propsearch and fam 25 m apart; Esri World Imagery (0.5 m, Oct-Nov 2025) with pins and OSM outlines overlaid: both inside one fenced excavation beside the placed Albero. 479 units, 58 storeys as DLD.",
+  "worry": ""
+ },
+ {
+  "number": 20,
+  "lon": 55.261783,
+  "lat": 25.185479,
+  "sources": [
+   "https://www.openstreetmap.org/way/532828992",
+   "https://maps.yango.com/11499/dubai/search/Park%20Lane%20Tower%20Business%20Bay/"
+  ],
+  "facts": "Name Park Lane Tower; OSM 34 levels matches DLD G+3P+30.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 532828992 \"Park Lane Tower\", 34 levels; Yango \"Park Lane Tower\" 19 m away; Propsearch (our check) 17 m, multi-building complex (distances from proposed point).",
+  "worry": "Propsearch calls it multi-building; the point is on the named tower."
+ },
+ {
+  "number": 44,
+  "lon": 55.276899,
+  "lat": 25.185098,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Metropolis%20Tower%20Business%20Bay/",
+   "https://famproperties.com/buildings/the-metropolis"
+  ],
+  "facts": "Name Metropolis; famproperties 332 units = DLD 332, completed 2011.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Metropolis Tower\" 0 m away; fam 30 m, Deyaar, 332 units; Propsearch (our check) 14 m, 27-storey office building (distances from proposed point). OSM also maps \"The Metropolis\", 27 levels, at this point.",
+  "worry": ""
+ },
+ {
+  "number": 57,
+  "lon": 55.279631,
+  "lat": 25.181814,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Fairview%20Residency%20Business%20Bay/",
+   "https://famproperties.com/buildings/fairview"
+  ],
+  "facts": "Name Fairview Residency; 177 units = DLD 177, completed 2014, Deyaar.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Fairview Residency\" 0 m away; fam 4 m, Deyaar, 177 units; Propsearch (our check) 5 m, 22-storey building (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the finished tower west of Canal Crown.",
+  "worry": "OSM outline is unnamed; three portals agree within 5 m."
+ },
+ {
+  "number": 84,
+  "lon": 55.259744,
+  "lat": 25.184105,
+  "sources": [
+   "https://www.openstreetmap.org/way/399875564",
+   "https://maps.yango.com/11499/dubai/search/Al%20Manara%20Tower%20Business%20Bay/",
+   "https://www.cushwake.ae/en/guides/towers/al-manara-tower"
+  ],
+  "facts": "Name Al Manara Tower; 35 storeys matches DLD G+7P+27.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 399875564 \"Al Manara Tower\", 7 levels; Yango \"Eta Star Al Manara Tower\" 8 m away; Propsearch (our check) 4 m, 35-storey office building (distances from proposed point).",
+  "worry": "Portals give different completion years."
+ },
+ {
+  "number": 443,
+  "lon": 55.291716,
+  "lat": 25.185936,
+  "sources": [
+   "https://www.openstreetmap.org/way/341046659",
+   "https://famproperties.com/buildings/damac-towers-by-paramount"
+  ],
+  "facts": "Name; 2,042 units vs DLD 2,041; DAMAC.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 341046659 \"DAMAC Paramount Hotel & Residence Towers\", 68 levels; fam 9 m, DAMAC, 2,042 units; Propsearch (our check) 13 m, multi-building complex (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 449,
+  "lon": 55.28925,
+  "lat": 25.18943,
+  "sources": [
+   "https://emirates.estate/property/the-residences-at-business-central-76629/",
+   "https://famproperties.com/buildings/the-residences-at-business-central"
+  ],
+  "facts": "Name Residences at Business Central; DAMAC; completed 2013.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Emirates.Estate 0 m; fam 19 m, DAMAC, 228 units; Propsearch (our check) 24 m, 23-storey residential building (distances from proposed point). OSM calls it RBC Tower (Residences at Business Central).",
+  "worry": ""
+ },
+ {
+  "number": 480,
+  "lon": 55.272644,
+  "lat": 25.178928,
+  "sources": [
+   "https://www.openstreetmap.org/way/1076132530",
+   "https://famproperties.com/buildings/sobha-ivory-2"
+  ],
+  "facts": "Name Sobha Ivory 2; 92 units = DLD 92.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1076132530 \"Sobha Ivory Tower 2\", 16 levels; fam 6 m, Sobha, 92 units; Propsearch (our check) 5 m, 16-storey office building (distances from proposed point). Separate OSM outline from Sobha Ivory 1, 120 m away.",
+  "worry": ""
+ },
+ {
+  "number": 488,
+  "lon": 55.258683,
+  "lat": 25.184656,
+  "sources": [
+   "https://www.openstreetmap.org/way/525212029",
+   "https://maps.yango.com/11499/dubai/search/The%20Court%20Tower%20Business%20Bay/",
+   "https://www.cushwake.ae/en/guides/towers/the-court-tower"
+  ],
+  "facts": "Name The Court (Tower); completed 2021.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 525212029 \"The Court\", 5 levels; Yango \"Court Tower\" 11 m away; Propsearch (our check) 15 m, 30-storey office building (distances from proposed point).",
+  "worry": "Storeys 30-31 in guides against DLD 39."
+ },
+ {
+  "number": 490,
+  "lon": 55.260422,
+  "lat": 25.186379,
+  "sources": [
+   "https://www.openstreetmap.org/way/532828985",
+   "https://famproperties.com/buildings/the-exchange-tower"
+  ],
+  "facts": "Name The Exchange Tower; completed 2015; OSM 32 levels near DLD 34.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 532828985 \"Exchange Tower\", 32 levels; fam 32 m, Tanmiyat, 212 units; Propsearch (our check) 11 m, 32-storey office building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 503,
+  "lon": 55.264953,
+  "lat": 25.181115,
+  "sources": [
+   "https://famproperties.com/buildings/west-wharf",
+   "https://maps.yango.com/11499/dubai/search/West%20Wharf%20Business%20Bay/"
+  ],
+  "facts": "Name West Wharf; 114 units = DLD 114, completed 2013.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: fam 0 m, Capital Trust Gulf Limited, 114 units; Yango \"West Wharf\" 14 m away; Propsearch (our check) 15 m, 19-storey residential building (distances from proposed point). OSM apartment building here is unnamed.",
+  "worry": "The Quayside is 32 m away."
+ },
+ {
+  "number": 612,
+  "lon": 55.271712,
+  "lat": 25.179636,
+  "sources": [
+   "https://www.openstreetmap.org/way/1529347732",
+   "https://famproperties.com/buildings/sobha-ivory-1"
+  ],
+  "facts": "Name Sobha Ivory 1; 92 units = DLD 92.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1529347732 \"Sobha Ivory 1 Tower\", 16 levels; fam 11 m, Sobha, 92 units; Propsearch (our check) 6 m, 16-storey office building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 1173,
+  "lon": 55.281969,
+  "lat": 25.184672,
+  "sources": [
+   "https://www.openstreetmap.org/way/1109717449",
+   "https://famproperties.com/buildings/the-pad",
+   "https://emirates.estate/property/the-pad-55516/"
+  ],
+  "facts": "Name The Pad; completed 2020.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1109717449 \"The Pad by Omniyat\"; fam 29 m, Beyond, 282 units; Emirates.Estate 12 m; Propsearch (our check) 3 m, 25-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 1175,
+  "lon": 55.264218,
+  "lat": 25.184075,
+  "sources": [
+   "https://www.openstreetmap.org/way/399875079",
+   "https://maps.yango.com/11499/dubai/search/Bayswater%20Tower%20Business%20Bay/",
+   "https://omniyat.com/commercial/bayswater"
+  ],
+  "facts": "Name Bayswater; Omniyat 25 floors matches DLD G+4P+PR+24.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 399875079 \"Bayswater Tower\", 5 levels; Yango \"Bayswater Omniyat Tower\" 18 m away; Propsearch (our check) 29 m, 29-storey office building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 1176,
+  "lon": 55.261755,
+  "lat": 25.187783,
+  "sources": [
+   "https://www.openstreetmap.org/way/399867245",
+   "https://en.wikipedia.org/wiki/One_Business_Bay",
+   "https://maps.yango.com/11499/dubai/search/RBC%20Tower%20Business%20Bay/"
+  ],
+  "facts": "One Business Bay = ONE by Omniyat; 35 storeys matches DLD G+4P+PR+29; completed about 2010-11.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 399867245 \"One by Omniyat\", 6 levels; Yango \"One by Omniyat Business Bay Tower\" 14 m away; Propsearch (our check) 13 m, 35-storey office building (distances from proposed point). Alias confirmed: Propsearch lists it as One Business Bay, 35 storeys, completed Oct 2010, the same month as DLD; Wikipedia gives One Business Bay = ONE by Omniyat with these coordinates.",
+  "worry": ""
+ },
+ {
+  "number": 1371,
+  "lon": 55.275514,
+  "lat": 25.184368,
+  "sources": [
+   "https://www.openstreetmap.org/way/799091692",
+   "https://famproperties.com/buildings/prive-by-damac",
+   "https://emirates.estate/property/damac-maison-prive-48100/"
+  ],
+  "facts": "Name Prive by DAMAC (Damac Maison Prive); 1,056 units = DLD 1,056.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 799091692 \"Damac Maison Prive\", 3 levels; fam 17 m, DAMAC, 1,056 units; Emirates.Estate 15 m; Propsearch (our check) 6 m, multi-building complex (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 1483,
+  "lon": 55.263829,
+  "lat": 25.180089,
+  "sources": [
+   "https://www.openstreetmap.org/way/409272968",
+   "https://famproperties.com/buildings/atria-hotel-apartments",
+   "https://emirates.estate/property/the-atria-478122/"
+  ],
+  "facts": "Name The Atria; Deyaar; completed about 2018.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 409272968 \"Millennium Atria Business Bay\"; fam 50 m, Deyaar, 353 units; Emirates.Estate 61 m; Propsearch (our check) 4 m, multi-building complex (distances from proposed point). Point is inside the two-tower site outline, near the mapped Atria 2 tower.",
+  "worry": "Emirates.Estate pin is 61 m off."
+ },
+ {
+  "number": 1506,
+  "lon": 55.272767,
+  "lat": 25.177053,
+  "sources": [
+   "https://www.openstreetmap.org/way/409272973",
+   "https://famproperties.com/buildings/avanti-tower",
+   "https://maps.yango.com/11499/dubai/search/Avanti%20Tower%20Business%20Bay/",
+   "https://emirates.estate/property/avanti-tower-46817/"
+  ],
+  "facts": "Name Avanti Tower; 161 units = DLD 161, completed 2018.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 409272973 \"Avanti\"; fam 36 m, DAMAC, 161 units; Yango \"Damac Avanti Tower\" 4 m away; Emirates.Estate 22 m; Propsearch (our check) 7 m, 16-storey hotel apartments building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 1518,
+  "lon": 55.282046,
+  "lat": 25.186498,
+  "sources": [
+   "https://www.openstreetmap.org/way/972241673",
+   "https://famproperties.com/buildings/majestine",
+   "https://emirates.estate/property/damac-maison-majestine-46812/"
+  ],
+  "facts": "Name Majestine; 506 units = DLD 506; OSM 19 levels near DLD 17.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 972241673 \"Damac Maison Majestine\", 19 levels; fam 9 m, DAMAC, 506 units; Emirates.Estate 5 m; Propsearch (our check) 3 m, 20-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 1545,
+  "lon": 55.276151,
+  "lat": 25.18021,
+  "sources": [
+   "https://www.openstreetmap.org/way/409272977",
+   "https://maps.yango.com/11499/dubai/search/Safeer%20Tower%202%20Business%20Bay/",
+   "https://famproperties.com/buildings/safeer-tower-2"
+  ],
+  "facts": "Name Safeer Tower 2; OSM 16 levels = DLD 16, built 2017.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 409272977 \"Safeer Tower 2\", 16 levels; Yango \"Safeer Tower 2\" 3 m away; fam 604 m, Al Seeb, 185 units; Propsearch (our check) 8 m, 16-storey residential building (distances from proposed point). famproperties is wrong: its point is on Safeer Tower 1. OSM, Yango and Propsearch agree within 8 m at 16 storeys.",
+  "worry": ""
+ },
+ {
+  "number": 1656,
+  "lon": 55.269192,
+  "lat": 25.179841,
+  "sources": [
+   "https://www.openstreetmap.org/way/1075959487",
+   "https://emirates.estate/property/ag-tower-230975/",
+   "https://maps.yango.com/11499/dubai/search/AG%20Tower%20Business%20Bay/"
+  ],
+  "facts": "Name AG Tower; developer Arabian Gulf Properties.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1075959487 \"AG Tower\", 25 levels; Emirates.Estate 29 m; Yango \"AG Tower\" 16 m away (distances from proposed point). famproperties is wrong: its point is near JLT, where a different AG Tower stands. OSM, Yango and Emirates.Estate agree within 29 m.",
+  "worry": "DLD 30 floors, OSM 25."
+ },
+ {
+  "number": 1680,
+  "lon": 55.260404,
+  "lat": 25.185198,
+  "sources": [
+   "https://www.openstreetmap.org/way/1526166178",
+   "https://famproperties.com/buildings/merano",
+   "https://emirates.estate/property/merano-tower-46815/"
+  ],
+  "facts": "Name Merano Tower; 581 units = DLD 581; OSM 30 levels vs DLD 29.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1526166178 \"Damac Merano Tower\", 30 levels; fam 38 m, DAMAC, 581 units; Emirates.Estate 39 m; Propsearch (our check) 24 m, 30-storey residential building (distances from proposed point).",
+  "worry": "Both portal pins are about 38 m south, outside or at the edge of the outline."
+ },
+ {
+  "number": 1889,
+  "lon": 55.279374,
+  "lat": 25.180797,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Bayz%20Tower%20Business%20Bay/",
+   "https://famproperties.com/buildings/bayz-tower"
+  ],
+  "facts": "Name Bayz Tower; Danube; 463 units = DLD 463.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Bayz Tower\" 0 m away; fam 11 m, Danube, 463 units (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the finished tower. Propsearch bayz-by-danube is 14 m away.",
+  "worry": "OSM outline is unnamed."
+ },
+ {
+  "number": 2014,
+  "lon": 55.269185,
+  "lat": 25.180805,
+  "sources": [
+   "https://www.openstreetmap.org/way/1075959493",
+   "https://maps.yango.com/11499/dubai/search/Millennium%20Binghatti%20Residences%20Business%20Bay/"
+  ],
+  "facts": "Name Millennium Binghatti Residences; completed 2021.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1075959493 \"Millennium Binghatti Residence\", 24 levels; Yango \"Millennium Binghatti Residences Business Bay\" 19 m away; Propsearch (our check) 7 m, 24-storey residential building (distances from proposed point).",
+  "worry": "DLD 28 floors, sources 24. fam point is 267 m off."
+ },
+ {
+  "number": 2018,
+  "lon": 55.283089,
+  "lat": 25.187812,
+  "sources": [
+   "https://www.openstreetmap.org/way/409858344",
+   "https://maps.yango.com/11499/dubai/search/Reva%20Residences%20Business%20Bay/"
+  ],
+  "facts": "Name Reva Residences; famproperties 605 units vs DLD 604.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 409858344 \"Reva Residences\"; Yango \"Reva Residences\" 5 m away (distances from proposed point).",
+  "worry": "fam point is 89 m off."
+ },
+ {
+  "number": 2214,
+  "lon": 55.28641,
+  "lat": 25.186542,
+  "sources": [
+   "https://www.openstreetmap.org/way/399900595",
+   "https://famproperties.com/buildings/15-northside"
+  ],
+  "facts": "Name 15 Northside; Select Group.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 399900595 \"15 Northside\"; fam 7 m, Select Group, 366 units; Propsearch (our check) 27 m, 26-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 2270,
+  "lon": 55.292851,
+  "lat": 25.184818,
+  "sources": [
+   "https://www.openstreetmap.org/way/1115973491",
+   "https://famproperties.com/buildings/regalia",
+   "https://maps.yango.com/11499/dubai/search/Regalia%20by%20Deyaar%20Business%20Bay/"
+  ],
+  "facts": "Name Regalia by Deyaar.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1115973491 \"Regalia By Deyaar\", 6 levels; fam 47 m, Deyaar, 925 units; Yango \"Regalia by Deyaar\" 25 m away; Propsearch (our check) 11 m, 76-storey residential building (distances from proposed point).",
+  "worry": "SLS Dubai is 34 m away, but the outline is separate."
+ },
+ {
+  "number": 2284,
+  "lon": 55.266272,
+  "lat": 25.18471,
+  "sources": [
+   "https://www.openstreetmap.org/way/1145554034",
+   "https://famproperties.com/buildings/peninsula-one"
+  ],
+  "facts": "Name Peninsula One; Select Group; completed 2024.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1145554034 \"Peninsula One\"; fam 13 m, Select Group, 542 units; Propsearch (our check) 25 m, 36-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 2344,
+  "lon": 55.266418,
+  "lat": 25.183606,
+  "sources": [
+   "https://www.openstreetmap.org/way/1494150400",
+   "https://famproperties.com/buildings/peninsula-five"
+  ],
+  "facts": "Name Peninsula Five; OSM 35 levels near DLD 37.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1494150400 \"Five\", 35 levels; fam 22 m, Select Group, 408 units; Propsearch (our check) 27 m, multi-building complex (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 2372,
+  "lon": 55.268819,
+  "lat": 25.185314,
+  "sources": [
+   "https://www.openstreetmap.org/way/1494150406",
+   "https://maps.yango.com/11499/dubai/search/Peninsula%20Three%20Business%20Bay/",
+   "https://famproperties.com/buildings/peninsula-three"
+  ],
+  "facts": "Name Peninsula Three; OSM 49 levels near DLD 51.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1494150406 \"Three\", 49 levels; Yango \"Peninsula Three\" 23 m away; fam 173 m, Select Group, 864 units; Propsearch (our check) 14 m, 50-storey residential building (distances from proposed point). famproperties is wrong: its point is beside Peninsula Four. OSM \"Three\" (49 levels), Yango and Propsearch (50 storeys) agree within 23 m.",
+  "worry": ""
+ },
+ {
+  "number": 2402,
+  "lon": 55.274249,
+  "lat": 25.180225,
+  "sources": [
+   "https://www.openstreetmap.org/way/1494150419",
+   "https://famproperties.com/buildings/the-paragon-by-igo",
+   "https://maps.yango.com/11499/dubai/search/2402%20Paragon%20Business%20Bay/"
+  ],
+  "facts": "Name The Paragon by IGO.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1494150419 \"Paragon\", 24 levels; fam 43 m, Invest Group Overseas, 399 units; Yango \"The Paragon by Igo\" 18 m away; Propsearch (our check) 24 m, 24-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 2547,
+  "lon": 55.265377,
+  "lat": 25.187758,
+  "sources": [
+   "https://www.openstreetmap.org/way/1528707146",
+   "https://famproperties.com/buildings/bugatti-residences-by-binghatti"
+  ],
+  "facts": "Name Bugatti Residences by Binghatti.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1528707146 \"Bugatti Residences\"; fam 40 m, Binghatti, 192 units; Propsearch (our check) 2 m, 48-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 2602,
+  "lon": 55.278663,
+  "lat": 25.183633,
+  "sources": [
+   "https://www.openstreetmap.org/way/1528974544",
+   "https://maps.yango.com/11499/dubai/search/Canal%20Heights%20Business%20Bay/"
+  ],
+  "facts": "Name Canal Heights (1); OSM 48 levels near DLD 50.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1528974544 \"1\", 48 levels; Yango \"Damac Canal Heights\" 21 m away; Propsearch (our check) 8 m, 48-storey residential building (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the western of two separate tower bases in the Canal Heights site; Propsearch canal-heights is 8 m away.",
+  "worry": "OSM name is only \"1\"."
+ },
+ {
+  "number": 2611,
+  "lon": 55.268725,
+  "lat": 25.188902,
+  "sources": [
+   "https://www.openstreetmap.org/way/1541271831",
+   "https://maps.yango.com/11499/dubai/search/The%20Edge%20tower%20Business%20Bay%20Select%20Group/",
+   "https://www.openstreetmap.org/way/1528974541"
+  ],
+  "facts": "Name The Edge; OSM Tower A 46 levels matches DLD Tower A 41F plus G+4P.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1541271831 \"The Edge\", 4 levels; Yango \"The Edge\" 47 m away; OSM 1528974541 \"Tower A\", 46 levels; Propsearch (our check) 17 m, multi-building complex (distances from proposed point). famproperties is a different The Edge. Two OSM outlines (Tower A 46 and Tower B 36 levels, exactly DLD 47 and 36) and Propsearch the-edge-business-bay, 17 m away, confirm it.",
+  "worry": "Two-tower project; point is on the podium by Tower A."
+ },
+ {
+  "number": 2615,
+  "lon": 55.279708,
+  "lat": 25.183795,
+  "sources": [
+   "https://www.openstreetmap.org/way/1528974545",
+   "https://famproperties.com/buildings/canal-heights-2"
+  ],
+  "facts": "Name Canal Heights 2 (OSM \"2\", operator Damac).",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1528974545 \"2\", 4 levels; fam 50 m, DAMAC, 505 units (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the eastern of two separate tower bases. The fam pin (505 units = DLD) is 9 m from the Tower 2 outline but 29 m from Tower 1, and Tower 1 is fixed to the west by Propsearch and Yango.",
+  "worry": "Second source is loose (50 m) and OSM name is only \"2\"."
+ },
+ {
+  "number": 2625,
+  "lon": 55.280259,
+  "lat": 25.18197,
+  "sources": [
+   "https://www.openstreetmap.org/way/1528974543",
+   "https://emirates.estate/property/canal-crown-apartments-273908/"
+  ],
+  "facts": "Name Canal Crown; DAMAC.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1528974543 \"Canal Crown\", 4 levels; Emirates.Estate 21 m; Propsearch (our check) 3 m, 38-storey residential building (distances from proposed point). Propsearch canal-crown 3 m away. Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the tower base.",
+  "worry": "The already placed Canal Crown 2 point (55.279902,25.18211) lies on this same base. Propsearch puts Canal Crown 2 at 55.281218,25.182227, about 130 m east. Please recheck that placed point."
+ },
+ {
+  "number": 2643,
+  "lon": 55.280625,
+  "lat": 25.184006,
+  "sources": [
+   "https://www.openstreetmap.org/way/1124400925",
+   "https://famproperties.com/buildings/trillionaire-residences-by-binghatti"
+  ],
+  "facts": "Name Trillionaire Residences by Binghatti; 369 units = DLD 369.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1124400925 \"Trillionaire Residences\"; fam 21 m, Binghatti, 369 units; Propsearch (our check) 5 m, 23-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 2832,
+  "lon": 55.283875,
+  "lat": 25.187015,
+  "sources": [
+   "https://www.openstreetmap.org/way/1533758095",
+   "https://maps.yango.com/11499/dubai/search/The%20Crestmark%20Business%20Bay/",
+   "https://famproperties.com/buildings/the-crestmark"
+  ],
+  "facts": "Name The Crestmark; OSM 22 levels = DLD 22.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1533758095 \"The Crestmark\", 22 levels; Yango \"The Crestmark\" 19 m away; fam 84 m, Ellington, 191 units; Propsearch (our check) 4 m, 22-storey residential building (distances from proposed point).",
+  "worry": "fam point is 84 m off."
+ },
+ {
+  "number": 2876,
+  "lon": 55.286636,
+  "lat": 25.187401,
+  "sources": [
+   "https://www.openstreetmap.org/way/1540030616",
+   "https://famproperties.com/buildings/regent-residences-dubai-sankari-place"
+  ],
+  "facts": "Name Regent Residences Dubai Sankari Place.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1540030616 \"Regent Residences Dubai Sankari Place\", 3 levels; fam 33 m, Sankari, 65 units; Propsearch (our check) 4 m, multi-building complex (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 3052,
+  "lon": 55.274081,
+  "lat": 25.178587,
+  "sources": [
+   "https://www.openstreetmap.org/way/1529316689",
+   "https://famproperties.com/buildings/onda-by-kasco"
+  ],
+  "facts": "Name Onda by Kasco.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1529316689 \"Onda\"; fam 50 m, Kasco, 352 units; Propsearch (our check) 13 m, 23-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 3220,
+  "lon": 55.28734,
+  "lat": 25.1916,
+  "sources": [
+   "https://www.openstreetmap.org/way/1527936221",
+   "https://famproperties.com/buildings/enara-by-omniyat"
+  ],
+  "facts": "Name Enara by Omniyat.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1527936221 \"Enara\"; fam 36 m, Omniyat, 50 units; Propsearch (our check) 12 m, 22-storey office building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 3349,
+  "lon": 55.273205,
+  "lat": 25.181845,
+  "sources": [
+   "https://www.openstreetmap.org/way/1527435331",
+   "https://famproperties.com/buildings/binghatti-skyrise"
+  ],
+  "facts": "Name Binghatti Skyrise; OSM 56 levels near DLD 61.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1527435331 \"Skyrise\", 56 levels; fam 23 m, Binghatti, 3,358 units; Propsearch (our check) 8 m, multi-building complex (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 3585,
+  "lon": 55.273207,
+  "lat": 25.176532,
+  "sources": [
+   "https://www.openstreetmap.org/way/1537420656",
+   "https://famproperties.com/buildings/binghatti-aquarise"
+  ],
+  "facts": "Name Binghatti Aquarise.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1537420656 \"Aquarise\"; fam 19 m, Binghatti, 1,602 units; Propsearch (our check) 23 m, 28-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 3758,
+  "lon": 55.260761,
+  "lat": 25.190883,
+  "sources": [
+   "https://www.openstreetmap.org/way/1526438748",
+   "https://famproperties.com/buildings/lumena-by-omniyat"
+  ],
+  "facts": "Name Lumena by Omniyat.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1526438748 \"Lumena\"; fam 23 m, Omniyat, 134 units; Propsearch (our check) 37 m, 49-storey commercial building (distances from proposed point). All pins are inside the OSM \"Lumena\" construction outline.",
+  "worry": "Not started; large site."
+ },
+ {
+  "number": 4090,
+  "lon": 55.259233,
+  "lat": 25.189275,
+  "sources": [
+   "https://www.openstreetmap.org/way/1526438749",
+   "https://famproperties.com/buildings/lumena-alta-by-omniyat"
+  ],
+  "facts": "Name Lumena Alta by Omniyat.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 1526438749 \"Lumena Alta\"; fam 57 m, Omniyat, 186 units; Propsearch (our check) 49 m, 72-storey mixed-use building planned for Business Bay, Dubai (distances from proposed point). All three pins are inside the OSM \"Lumena Alta\" construction outline.",
+  "worry": "fam is 57 m away; not started, large site."
+ },
+ {
+  "number": 210,
+  "lon": 55.195274,
+  "lat": 25.047908,
+  "sources": [
+   "https://www.openstreetmap.org/relation/15427232",
+   "https://famproperties.com/buildings/imperial-residence",
+   "https://emirates.estate/ar/property/imperial-residence-48986/",
+   "https://maps.yango.com/11499/dubai/search/Imperial%20Residence%20JVT/"
+  ],
+  "facts": "Name Imperial Residence; Tameer; completed 2014.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 15427232 \"Imperial Residence\", 15 levels; fam 56 m, Tameer, 548 units; Emirates.Estate 20 m; Yango \"Imperial Residence\" 3 m away (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 835,
+  "lon": 55.174498,
+  "lat": 25.033797,
+  "sources": [
+   "https://www.openstreetmap.org/way/360080840",
+   "https://famproperties.com/buildings/silver-stallions"
+  ],
+  "facts": "Name Silver Stallion(s) Towers; developer Stallions.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 360080840 \"Silver Stallion Towers\"; fam 17 m, Stallions, 495 units; Propsearch (our check) 11 m (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the site beside 555 Park Views; Propsearch 11 m away.",
+  "worry": ""
+ },
+ {
+  "number": 1123,
+  "lon": 55.188632,
+  "lat": 25.043018,
+  "sources": [
+   "https://www.openstreetmap.org/node/4515527391",
+   "https://emirates.estate/property/green-park-370820/",
+   "https://famproperties.com/buildings/green-park"
+  ],
+  "facts": "Name Green Park; DAMAC; completed 2013.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 4515527391 \"Green Park building\"; Emirates.Estate 15 m; fam 47 m, DAMAC, 209 units; Propsearch (our check) 14 m, six-storey residential building (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the finished low building; OSM calls the outline Damac Residence.",
+  "worry": "Point is at the building edge."
+ },
+ {
+  "number": 1592,
+  "lon": 55.185701,
+  "lat": 25.041064,
+  "sources": [
+   "https://emirates.estate/property/the-community-58701/",
+   "https://maps.yango.com/11499/dubai/search/The%20Community%20JVT/",
+   "https://www.openstreetmap.org/way/1074999541"
+  ],
+  "facts": "Name The Community; OSM building here has 30 levels = DLD 30.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Emirates.Estate 0 m; Yango \"The Community\" 6 m away; OSM 1074999541 \"unnamed\", 30 levels; Propsearch (our check) 15 m, 30-storey residential building (distances from proposed point). famproperties is not used. Point is on the finished 30-level tower.",
+  "worry": "OSM outline is unnamed."
+ },
+ {
+  "number": 1694,
+  "lon": 55.173231,
+  "lat": 25.033657,
+  "sources": [
+   "https://emirates.estate/property/park-one-58700/",
+   "https://famproperties.com/buildings/park-one"
+  ],
+  "facts": "Name Park One; completed 2018.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Emirates.Estate 0 m; fam 22 m, Swiss Property, 57 units; Propsearch (our check) 26 m, five-storey residential building (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: at the north-west edge of the finished low building; Propsearch is 26 m away on the same building.",
+  "worry": "Point is at the building edge."
+ },
+ {
+  "number": 1706,
+  "lon": 55.193552,
+  "lat": 25.043337,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Al%20Manara%20Tower%20Jumeirah%20Village%20Triangle/",
+   "https://famproperties.com/buildings/al-manara-tower",
+   "https://emirates.estate/property/al-manara-tower-235129/"
+  ],
+  "facts": "Name Al Manara(h) Tower; 259 units = DLD 259, completed 2017; Tiger.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Al Manara Tower by Tiger Properties\" 0 m away; fam 6 m, Eta Star, 259 units; Emirates.Estate 6 m (distances from proposed point). OSM outline here is \"Tiger Tower\", 31 levels; Tiger is the developer.",
+  "worry": "DLD 27 floors. fam and Emirates.Estate pins are 1 m apart, so count as one."
+ },
+ {
+  "number": 1722,
+  "lon": 55.187267,
+  "lat": 25.041644,
+  "sources": [
+   "https://www.openstreetmap.org/way/723231157",
+   "https://famproperties.com/buildings/terhab-hotel-towers-at-jumeirah-village-triangle",
+   "https://maps.yango.com/11499/dubai/search/Novotel%20Jumeirah%20Village%20Triangle/"
+  ],
+  "facts": "Terhab Hotel & Towers = Novotel/Adagio JVT; OSM 56 levels near DLD 57.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: OSM 723231157 \"Novotel Jumeirah Village Triangle\", 56 levels; fam 27 m, Manazil Global, 969 units; Yango \"Novotel Jumeirah Village Triangle\" 43 m away; Propsearch (our check) 1 m (distances from proposed point). Alias supported: the fam page titled Terhab Hotel & Towers (943-969 units, 2021) has its pin 27 m from this tower on the same podium, and OSM maps 56 and 24 level towers here, matching DLD 57 and 26.",
+  "worry": ""
+ },
+ {
+  "number": 2021,
+  "lon": 55.182348,
+  "lat": 25.040097,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Golden%20Wood%20Views%20JVT/",
+   "https://emirates.estate/property/golden-wood-views-249936/"
+  ],
+  "facts": "Name Golden Wood Views; developer Golden Wood; neighbouring plot 6848921 (Enaya) is beside it.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Golden Wood Views\" 0 m away; Emirates.Estate 7 m; Propsearch (our check) 10 m, five-storey residential building (distances from proposed point). Third source, Propsearch golden-wood-views, 10 m away. DLD plots 6848920, 921, 922 run in order: Golden Wood, Enaya, Edmonton Elm. Inside an OSM building outline.",
+  "worry": "Portals give 4-5 storeys, DLD 6."
+ },
+ {
+  "number": 2212,
+  "lon": 55.180451,
+  "lat": 25.038406,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Cloud%20Tower%20Jumeirah%20Village%20Triangle%20Tiger/",
+   "https://famproperties.com/buildings/cloud-tower"
+  ],
+  "facts": "Name Cloud Tower; Tiger; famproperties 467 units near DLD 456.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Cloud Tower\" 0 m away; fam 20 m, Tiger, 467 units (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: the Yango pin is on the street. Point MOVED to the fam pin, 20 m away on the podium of the finished two-tower building. 467 units, Tiger, 33 and 35 floors.",
+  "worry": "Only two portals; no OSM outline."
+ },
+ {
+  "number": 2255,
+  "lon": 55.19482,
+  "lat": 25.059482,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/The%20One%20at%20Jumeirah%20Village%20Triangle/",
+   "https://famproperties.com/buildings/zazen-one"
+  ],
+  "facts": "Name ZaZEN One; 86 units = DLD 86.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"ZazenOne\" 0 m away; fam 42 m, Zazen, 86 units; Propsearch (our check) 4 m, nine-storey residential building (distances from proposed point). Propsearch 4 m away; OSM outline has 9 levels = DLD 9.",
+  "worry": "fam pin is on open sand next door."
+ },
+ {
+  "number": 2307,
+  "lon": 55.192982,
+  "lat": 25.043643,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Golden%20Wood%20Views%201%20JVT/",
+   "https://famproperties.com/buildings/golden-wood-views-1"
+  ],
+  "facts": "Name Golden Wood Views 1; 59 units = DLD 59.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Golden Wood Views 1\" 0 m away; fam 21 m, Golden Wood, 59 units; Propsearch (our check) 10 m, six-storey residential building (distances from proposed point).",
+  "worry": ""
+ },
+ {
+  "number": 2334,
+  "lon": 55.194088,
+  "lat": 25.056112,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Tranquil%20Wellness%20Tower%20JVT/",
+   "https://famproperties.com/buildings/tranquil-wellness-tower"
+  ],
+  "facts": "Name Tranquil Wellness Tower.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Отель Tranquil Wellness Tower\" 0 m away; fam 20 m, Urban Wellness, 282 units (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the finished tower and podium; OSM 36 levels here.",
+  "worry": "Point is on the podium side. fam lists 282 units, DLD 252."
+ },
+ {
+  "number": 2639,
+  "lon": 55.194973,
+  "lat": 25.044668,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Belmont%20Residences%20Ellington%20JVT/",
+   "https://famproperties.com/buildings/belmont-residences"
+  ],
+  "facts": "Name Belmont Residences; Ellington; 70 units vs DLD 69.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Belmont Residences\" 0 m away; fam 23 m, Ellington, 70 units; Propsearch (our check) 47 m, seven-storey residential building (distances from proposed point). Propsearch 47 m from the old point. Esri World Imagery (0.5 m, late 2025) with pins overlaid: the Yango pin is at the building's north edge. Point MOVED to the fam pin, centre of the same finished building and between the other two pins.",
+  "worry": ""
+ },
+ {
+  "number": 2640,
+  "lon": 55.188766,
+  "lat": 25.042076,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Fashionz%20by%20Danube%20JVT/",
+   "https://emirates.estate/property/fashionz-residences-263353/",
+   "https://famproperties.com/buildings/fashionz-1-by-danube"
+  ],
+  "facts": "Name Fashionz by Danube; developer Danube.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Fashionz\" 0 m away; Emirates.Estate 14 m; fam 478 m, Danube, 788 units; Propsearch (our check) 9 m, 62-storey residential building (distances from proposed point). famproperties is wrong: its pin is on villas 478 m away. Yango, Emirates.Estate and Propsearch (62 storeys, 790 units) agree within 14 m. Esri World Imagery (0.5 m, late 2025) with pins overlaid: on a tower construction site.",
+  "worry": ""
+ },
+ {
+  "number": 2715,
+  "lon": 55.193807,
+  "lat": 25.05495,
+  "sources": [
+   "https://famproperties.com/buildings/volga-tower",
+   "https://emirates.estate/property/volga-tower-354012/"
+  ],
+  "facts": "Name Volga Tower; Tiger; 389 units vs DLD 391.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: fam 0 m, Tiger, 389 units; Emirates.Estate 4 m; Propsearch (our check) 13 m, 46-storey residential building (distances from proposed point). Third source, Propsearch volga-tower (46 storeys, 392 units), 13 m away. Esri World Imagery (0.5 m, late 2025) with pins overlaid: on an active tower site.",
+  "worry": "fam and Emirates.Estate pins are 4 m apart, so count as one."
+ },
+ {
+  "number": 2747,
+  "lon": 55.175886,
+  "lat": 25.036095,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Maya%205%20Residences%20JVT/",
+   "https://famproperties.com/buildings/maya-residences-5"
+  ],
+  "facts": "Name Maya Residences 5; 59 units = DLD 59.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Maya 5 Residence\" 0 m away; fam 3 m, London Gate, 59 units; Propsearch (our check) 20 m, eight-storey residential building (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the east end of a finished building across the road from Vivid Tower. Propsearch maya-5, eight storeys, 20 m away.",
+  "worry": "fam and Yango pins are 3 m apart, so count as one. Point is near the building corner."
+ },
+ {
+  "number": 2774,
+  "lon": 55.178231,
+  "lat": 25.036362,
+  "sources": [
+   "https://emirates.estate/property/santorini-residences-598288/",
+   "https://famproperties.com/buildings/santorini-residences-by-loutraki"
+  ],
+  "facts": "Name Santorini Residences; 27 floors = DLD 27.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Emirates.Estate 0 m; fam 23 m, Loutraki, 169 units; Propsearch (our check) 14 m, 27-storey residential building (distances from proposed point). Third source, Propsearch (27 storeys, 169 units), 14 m away. Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the corner construction site between Ashwood and Luminar.",
+  "worry": ""
+ },
+ {
+  "number": 2805,
+  "lon": 55.172464,
+  "lat": 25.032897,
+  "sources": [
+   "https://maps.yango.com/11499/dubai/search/Vision%20Tower%20JVT%20Emerald/",
+   "https://famproperties.com/buildings/emerald-vision-tower"
+  ],
+  "facts": "Name Emerald Vision Tower; 143 units vs DLD 141.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Yango \"Emerald Vision Tower\" 0 m away; fam 30 m, Vision Avenue Homes, 143 units; Propsearch (our check) 5 m, five-storey residential building (distances from proposed point). Propsearch 5 m away. Esri World Imagery (0.5 m, late 2025) with pins overlaid: on the finished low building.",
+  "worry": ""
+ },
+ {
+  "number": 2950,
+  "lon": 55.181836,
+  "lat": 25.039945,
+  "sources": [
+   "https://emirates.estate/property/enaya-700291/",
+   "https://famproperties.com/buildings/enaya-residences"
+  ],
+  "facts": "Name Enaya Residences; developer DV8/Deviate.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Emirates.Estate 0 m; fam 16 m, Deviate, 61 units; Propsearch (our check) 29 m, six-storey residential building (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: the proposed pin and the fam pin are on the street verge. Point MOVED to the Propsearch pin, 29 m away, on the unfinished building between Edmonton Elm and Golden Wood. DLD plots 920, 921, 922 run in that order.",
+  "worry": "DLD progress is 39%."
+ },
+ {
+  "number": 2993,
+  "lon": 55.18081,
+  "lat": 25.03781,
+  "sources": [
+   "https://emirates.estate/property/rosemont-residences-421017/",
+   "https://famproperties.com/buildings/rosemont-residences"
+  ],
+  "facts": "Name Rosemont Residences; Ellington.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Emirates.Estate 0 m; fam 26 m, Ellington, 49 units (distances from proposed point). Esri World Imagery (0.5 m, late 2025) with pins overlaid: both pins on the same construction site, which fits DLD 43%.",
+  "worry": "A second site is next door to the north; point is near the south fence."
+ },
+ {
+  "number": 3015,
+  "lon": 55.18394,
+  "lat": 25.04082,
+  "sources": [
+   "https://emirates.estate/property/milestone-635195/",
+   "https://famproperties.com/buildings/milestone-residences"
+  ],
+  "facts": "Name Milestone Residences; Axiom Prime.",
+  "checked": "2026-12-23",
+  "evidence": "Reopened: Emirates.Estate 0 m; fam 42 m, Axiom Prime, 54 units; Propsearch (our check) 19 m, six-storey residential building (distances from proposed point). Third source, Propsearch milestone-residences, 19 m away. Esri World Imagery (0.5 m, late 2025) with pins overlaid: on a low building nearly finished in late 2025, fitting completion in Feb 2026.",
+  "worry": "fam pin is 42 m off, across the building line."
+ },
+ {
+  "number": 1665,
+  "lon": 55.265305,
+  "lat": 25.193325,
+  "sources": [
+   "https://www.openstreetmap.org/way/1146969101",
+   "https://propsearch.ae/dubai/paramount-tower-hotel-residences",
+   "https://famproperties.com/buildings/paramount-tower-hotel-residences"
+  ],
+  "facts": "Name; 63 to 65 storeys; completed by 2022",
+  "checked": "2026-12-24",
+  "evidence": "OSM outline, Propsearch and fam agree within 25 m.",
+  "worry": "Now also called Paramount Hotel Midtown. A different DAMAC Paramount complex is 2.7 km east."
+ },
+ {
+  "number": 1670,
+  "lon": 55.255791,
+  "lat": 25.183128,
+  "sources": [
+   "https://www.openstreetmap.org/way/403471400",
+   "https://famproperties.com/buildings/amna-tower",
+   "https://famproperties.com/buildings/meera-tower"
+  ],
+  "facts": "Three residential towers on one podium, as DLD describes",
+  "checked": "2026-12-24",
+  "evidence": "OSM outline named Al Habtoor City Residential Towers. The fam points for Amna and Meera towers lie in or beside it.",
+  "worry": "One point stands for three towers."
+ },
+ {
+  "number": 1726,
+  "lon": 55.253224,
+  "lat": 25.181,
+  "sources": [
+   "https://propsearch.ae/dubai/damac-maison-aykon-city-hotel-apartments",
+   "https://www.openstreetmap.org/way/457667701",
+   "https://www.openstreetmap.org/way/1472820681"
+  ],
+  "facts": "Tower B; hotel apartments; 66 storeys",
+  "checked": "2026-12-24",
+  "evidence": "Propsearch gives this tower its own point, 12 m from the northern tower outline in OSM. An open Overture place for the hotel is 22 m away. Floors match DLD Tower B. Then moved a few metres to sit inside the OSM tower outline. Dated photos show the northern tower ahead in 2020 and 2021, which fits news that Tower B was finished before Tower C.",
+  "worry": "The fam pin is beside the southern tower."
+ },
+ {
+  "number": 1746,
+  "lon": 55.252602,
+  "lat": 25.18073,
+  "sources": [
+   "https://propsearch.ae/dubai/aykon-city-luxury-residences",
+   "https://www.openstreetmap.org/way/457667701",
+   "https://www.openstreetmap.org/way/1472820680"
+  ],
+  "facts": "Apartments; 61 storeys",
+  "checked": "2026-12-24",
+  "evidence": "Propsearch gives this tower its own point, 10 m from the southern tower outline in OSM. Floors match DLD: ground, 10 podium and 50. Then moved a few metres to sit inside the OSM tower outline. Dated photos show the northern tower ahead in 2020 and 2021, which fits news that Tower B was finished before Tower C.",
+  "worry": "OSM does not name the two towers separately."
+ },
+ {
+  "number": 2200,
+  "lon": 55.252216,
+  "lat": 25.181611,
+  "sources": [
+   "https://www.openstreetmap.org/way/1528194357",
+   "https://famproperties.com/buildings/aykon-city-3"
+  ],
+  "facts": "Sold as Safa Two; DLD Tower A+D",
+  "checked": "2026-12-24",
+  "evidence": "The fam page for Aykon City 3 is titled Safa Two and lists about the same number of homes as DLD. The OSM outline of Safa Two is on the Aykon City plot, over a construction site. Then moved a few metres to sit inside the outline.",
+  "worry": "The fam pin is 135 m north, on the Al Habtoor Tower site."
+ },
+ {
+  "number": 2656,
+  "lon": 55.253148,
+  "lat": 25.182165,
+  "sources": [
+   "https://www.openstreetmap.org/way/1496576973",
+   "https://propsearch.ae/dubai/al-habtoor-city-tower"
+  ],
+  "facts": "82 to 86 storeys; under construction",
+  "checked": "2026-12-24",
+  "evidence": "OSM outline and Propsearch agree within 14 m. Used instead of the fam pin, which is at the edge of the site.",
+  "worry": "Also called Al Habtoor City Tower.",
+  "instead": true
+ },
+ {
+  "number": 2927,
+  "lon": 55.263295,
+  "lat": 25.191699,
+  "sources": [
+   "https://propsearch.ae/dubai/bayz-101",
+   "https://www.alranimproperties.com/off-plan/bayz-101/"
+  ],
+  "facts": "Name; 1,346 units",
+  "checked": "2026-12-24",
+  "evidence": "Two pages agree within 20 m, on a deep pit. DLD plot 3466893 is next to Downtown Residences, 3466891.",
+  "worry": "The fam pin is 255 m west, beside the metro. OSM draws one outline over this plot and Downtown Residences."
+ },
+ {
+  "number": 3125,
+  "lon": 55.259617,
+  "lat": 25.187399,
+  "sources": [
+   "https://www.openstreetmap.org/way/1526438746",
+   "https://propsearch.ae/dubai/bayz-102-by-danube",
+   "https://famproperties.com/buildings/bayz-102-by-danube"
+  ],
+  "facts": "Name; developer Danube",
+  "checked": "2026-12-24",
+  "evidence": "OSM outline, Propsearch and fam agree within 45 m.",
+  "worry": ""
+ },
+ {
+  "number": 3206,
+  "lon": 55.252117,
+  "lat": 25.180306,
+  "sources": [
+   "https://www.openstreetmap.org/way/1527242506",
+   "https://propsearch.ae/dubai/one-b-tower",
+   "https://famproperties.com/buildings/one-b-tower"
+  ],
+  "facts": "Name; developer Wasl; 54 storeys",
+  "checked": "2026-12-24",
+  "evidence": "OSM outline and fam agree within 30 m, on a construction site.",
+  "worry": "DLD names a Business Bay company as the developer."
+ },
+ {
+  "number": 3777,
+  "lon": 55.263565,
+  "lat": 25.191994,
+  "sources": [
+   "https://www.openstreetmap.org/way/1526438751",
+   "https://propsearch.ae/dubai/downtown-residences"
+  ],
+  "facts": "Name; developer Deyaar",
+  "checked": "2026-12-24",
+  "evidence": "Propsearch point is 26 m from the centre of the OSM outline and inside it, on the ground north of the Bayz 101 pit.",
+  "worry": "The fam pin is 97 m away."
+ },
+ {
+  "number": 4137,
+  "lon": 55.257531,
+  "lat": 25.18745,
+  "sources": [
+   "https://www.openstreetmap.org/way/1527118701",
+   "https://propsearch.ae/dubai/sobha-skyparks",
+   "https://famproperties.com/buildings/sobha-skyparks"
+  ],
+  "facts": "Name; developer Sobha",
+  "checked": "2026-12-24",
+  "evidence": "OSM outline, Propsearch and fam agree within 35 m.",
+  "worry": ""
+ }
+]

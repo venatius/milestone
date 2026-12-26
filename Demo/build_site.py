@@ -1,0 +1,178 @@
+"""Build demo.html from site-template.html and the dated evidence files. Standard library only."""
+import argparse, collections, csv, json, re, statistics
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PROJECT = ROOT.parent
+SNAPSHOT = '2026-11-01'
+EV = {'O': 'named in OpenStreetMap', 'F': 'point published on a project page', 'R': 'registry plot order', 'I': 'checked against dated images'}
+STUDY = {  # id: name, kind, area, developer, registry number, radius, position text
+ 'village': ('Jebel Ali Village', 'Community', 'Jebel Ali Village', 'Nakheel', 2285, 150, 'A point near the central amenity. The circle covers surrounding villas.'),
+ 'frond': ('Palm Jebel Ali Frond F', 'Villas and townhouses', 'Palm Jebel Ali', 'Nakheel', 3354, 120, 'A point on Frond F from a public project page. A second registry project, 4128, covers 44 more plots on the same frond.'),
+ 'naya': ('Naya at District One', 'Apartments', 'District One', 'Nakheel', 2674, 80, 'A point from a public project page.'),
+ 'como': ('Como Residences', 'Apartments', 'Palm Jumeirah', 'Nakheel', 2565, 60, 'Matched to a named object in OpenStreetMap.'),
+ 'mall': ('Dubai Hills Mall', 'Mall', 'Dubai Hills Estate', 'Emaar', None, 120, 'Matched to a named object in OpenStreetMap.'),
+}
+STUDY_LINKS = {'naya': 'https://www.madena.ae/projects/naya', 'como': 'https://www.openstreetmap.org/way/656917025', 'mall': 'https://www.openstreetmap.org/way/797700047', 'frond': 'https://offplan.ae/projects/palm-jebel-ali-villas-frond-f'}
+CASES = {'Palm Jebel Ali · Frond F': 'frond', 'Como Residences': 'como', 'Dubai Hills Mall': 'mall', 'Naya at District One': 'naya', 'Orchid by Azizi': 'af-1513', 'Jebel Ali Village': 'village'}
+SEEN = {  # earlier team image reviews, kept from the previous demo
+ 'af-1513': [('2019-08-29', 'Roof visible', 'Apartment roofs are visible here and in the 2016 capture.'), ('2025-11-23', 'External works', 'Surrounding roads and landscaping are visible.')],
+ 'village': [('2022-09-21', 'Baseline', 'Earlier housing and the central amenity are visible.'), ('2024-01-22', 'New villas rising', 'Open work areas, a changed layout and new rows of building forms are visible.'), ('2025-11-23', 'Roofs and roads', 'Rows of roofed villas and paved roads are visible.')],
+}
+
+
+def load(name):
+    path = PROJECT/'Data'/name
+    if not path.is_file(): raise SystemExit(f'Missing input: {name}')
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def rows(name):
+    with open(PROJECT/'Data'/name, encoding='utf-8-sig', newline='') as h: yield from csv.DictReader(h)
+
+
+def study_records():
+    """The DLD records of the study sites and the size of that export. The public copy has a small saved extract instead of the raw file."""
+    if (PROJECT/'Data'/'projects_2026-11-01_18-17-23_0001.csv').is_file():
+        dld = list(rows('projects_2026-11-01_18-17-23_0001.csv'))
+        return {int(p['project_number']): p for p in dld if p['project_number']}, len(dld)
+    small = load('study-registry-2026-11-01.json')
+    return {int(k): v for k, v in small['projects'].items()}, small['rows']
+
+
+def number(v):
+    try: return float(v)
+    except (TypeError, ValueError): return None
+
+
+def aligned(projects, signals, months):
+    span = list(range(-12, 61)); lines = []
+    for p in projects:
+        if p['kind'] not in ('Apartments', 'Hotel apartments') or p['status'] != 'FINISHED' or not p['point'] or not '2018-02' <= p['start'][:7] <= '2023-12': continue
+        v = [x[0] if x else None for x in signals[p['id']]['radar']]; s = months.index(p['start'][:7])
+        base = [x for x in v[s-12:s] if x is not None]
+        if len(base) < 8: continue
+        b = statistics.mean(base); line = {}
+        for k in span:
+            w = [v[i] for i in (s+k-1, s+k, s+k+1) if 0 <= i < len(v) and v[i] is not None]
+            if s+k < len(v) and w: line[k] = statistics.median(w)-b
+        lines.append(line)
+    out = dict(month=[], med=[], q1=[], q3=[], n=len(lines))
+    for k in span:
+        a = [l[k] for l in lines if k in l]
+        if len(a) < max(6, .6*len(lines)): continue
+        q = statistics.quantiles(a, n=4)
+        out['month'].append(k); out['q1'].append(round(q[0], 2)); out['med'].append(round(q[1], 2)); out['q3'].append(round(q[2], 2))
+    if out['n'] < 6 or 0 not in out['month']: return None   # too few finished projects to describe a pattern
+    at = dict(zip(out['month'], out['med']))
+    pts = [k for k in (12, 24, 36, 48) if k in at]
+    out['text'] = 'Median change from the baseline: ' + ', '.join(f'{at[k]:+.1f} dB after {k//12} year{"s" if k > 12 else ""}' for k in pts) + f'. This describes {len(lines)} finished projects that started between 2018 and 2023. It is a pattern in past sites, not a test of how well radar predicts progress.'
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(PROJECT/'demo.html'))
+    ap.add_argument('--waiting', help='folder with new data that is not published yet'); ap.add_argument('--areas', default='', help='areas to read from that folder')
+    ap.add_argument('--no-photos', action='store_true', help='leave out the Esri photos, which may not be shared. Sentinel images, charts and the live map stay'); args = ap.parse_args()
+    fresh = Path(args.waiting) if args.waiting else None
+    files = {f.name: f for f in (PROJECT/'Data').glob('community-*.json')}   # written by run_pipeline.py
+    files.update({f'community-{a}.json': fresh/f'community-{a}.json' for a in args.areas.split(',') if a})
+    sources = [json.loads(files[n].read_text(encoding='utf-8')) for n in sorted(files)]
+    piped = any(a['slug'] == 'furjan' for a in sources)
+    furjan, sig, fr, case = [] if piped else load('al-furjan-projects-2026-12-22.json'), load('monthly-signals-2026-12-22.json'), load('site-frames-2026-12-22.json'), load('construction-evidence-2026-11-14.json')
+    reg, dld = study_records()
+    out = []
+    for p in furjan:
+        p = dict(p, area='Al Furjan', study=p['number'] == 1513, box='furjan' if p['point'] else None, radius=sig['sites'][p['id']]['radius'] if p['point'] else None)
+        if not p['point']: p['positionText'] = 'Not confirmed.'
+        else:
+            ev = [EV[c] for c in p['evidence']]
+            p['positionText'] = ('Matched using ' if p['match'] == 'good' else 'Approximate, from ') + (', '.join(ev[:-1])+' and '+ev[-1] if len(ev) > 1 else ev[0]) + '. This is a point, not a plot boundary.'
+        p['flags'] = [p['note']] if p['note'] else []
+        if p['status'] == 'ACTIVE' and p['due'] and p['due'] < SNAPSHOT: p['flags'].append(f'The registry end date passed before the {SNAPSHOT[:4]} snapshot, while the project was still active.')
+        if p['status'] == 'FINISHED' and p['percent'] is not None and p['percent'] < 99.5: p['flags'].append('The registry marks this project finished but reports less than 100% progress. Both values are shown as supplied.')
+        p['links'] = [x for x in (('OpenStreetMap object', p['osm']), ('Project page (fam Properties)', p['listing'])) if x[1]]
+        out.append(p)
+    for sid, (name, kind, area, dev, num, radius, text) in STUDY.items():
+        r = reg.get(num, {})
+        x0, y0, x1, y1 = sig['frames'][sig['siteBox'][sid]]['bbox']
+        point = [round((x0+x1)/2, 6), round((y0+y1)/2, 6)]
+        out.append(dict(id=sid, number=num, name=name, arabic=r.get('project_name', ''), kind=kind, area=area, developer=dev, status=r.get('project_status', 'NONE'), percent=number(r.get('percent_completed')),
+            start=r.get('project_start_date', '')[:10], due=r.get('project_end_date', '')[:10], completed=r.get('completion_date', '')[:10], units=int(number(r.get('no_of_units')) or 0), villas=int(number(r.get('no_of_villas')) or 0),
+            description=r.get('project_description_en', '').strip(), escrow=r.get('escrow_agent_name', ''), developerRecord=r.get('developer_name', ''), study=True, box=sig['siteBox'][sid], radius=radius, point=point, match='approximate',
+            positionText=text, flags=[], links=[('Position source', STUDY_LINKS[sid])] if sid in STUDY_LINKS else []))
+    autos = sorted(sources, key=lambda a: a['slug'] != 'furjan')
+    index = {p['id']: p for p in out}
+    names, sats = {'WV01': 'WorldView-1', 'WV02': 'WorldView-2', 'WV03': 'WorldView-3', 'WV03_VNIR': 'WorldView-3', 'WV04': 'WorldView-4', 'GE01': 'GeoEye-1', 'LG01': 'WorldView Legion 1', 'LG02': 'WorldView Legion 2', 'LG04': 'WorldView Legion 4'}, load('capture-satellites-2026-12-22.json')
+    for sid, f in fr['sites'].items():
+        for d in f['dates']:
+            codes = sats.get(('furjan' if sid.startswith('af-') else sid)+' '+d['date'], [])
+            d['satellite'] = ' / '.join(dict.fromkeys(names.get(c, c) for c in codes if c))
+    order, near = fr['thumbs']['order'], load('study-closeups-2026-12-23.json')
+    for sid, c in near['close'].items(): fr['sites'][sid]['close'] = c
+    wide = {k: v for k, v in near['wide'].items() if v}
+    for p in out:
+        f = fr['sites'].get(p['id']); p['frames'] = f; p['thumb'] = order.index(p['id']) if p['id'] in order else None
+        ev = []
+        if p['number'] and p['status'] != 'NONE':
+            src = dict(source='DLD projects export')
+            if p['start']: ev.append(dict(date=p['start'], title='Registry start date', text='Project start recorded by the Dubai Land Department.', **src))
+            if p['completed']: ev.append(dict(date=p['completed'], title='Registry completion date', text='Completion recorded by the Dubai Land Department.', **src))
+            ev.append(dict(date=SNAPSHOT, title='Registry snapshot', text=f"Status {p['status'].replace('_', ' ').lower()}, {p['percent']:g}% reported." if p['percent'] is not None else 'Status recorded.', **src))
+        for d, t, x in SEEN.get(p['id'], []): ev.append(dict(date=d, title=t, text=x, source='Team image review'))
+        p['events'] = ev
+    communities = [] if piped else [dict(name='Al Furjan', box='furjan', intro='A Nakheel master community. ', aligned=None)]
+    if piped: fr['sites'] = {k: v for k, v in fr['sites'].items() if not k.startswith('af-')}
+    months, thumbs, maps, frames, signals = sig['months'], dict(main=fr['thumbs']), dict(fr['maps']), dict(sig['frames']), dict(sig['sites'])
+    scene_list = [k for b in sig['scenes'].values() for k in b.values()]
+    for a in autos:
+        s, ph = a['slug'], a['photos']; months = max(months, a['months'], key=len)
+        for p in a['projects']:
+            f = ph['sites'].get(p['id'])
+            for d in (f or dict(dates=[]))['dates']: d['satellite'] = names.get(d.get('satellite'), d.get('satellite') or '')
+            src = dict(source='DLD projects export'); ev = []
+            if p['start']: ev.append(dict(date=p['start'], title='Registry start date', text='Project start recorded by the Dubai Land Department.', **src))
+            if p['completed']: ev.append(dict(date=p['completed'], title='Registry completion date', text='Completion recorded by the Dubai Land Department.', **src))
+            ev.append(dict(date=p['snap'], title='Registry snapshot', text=f"Status {p['status'].replace('_', ' ').lower()}, {p['percent']:g}% reported." if p['percent'] is not None else 'Status recorded.', **src))
+            for d, t, x in SEEN.get(p['id'], []): ev.append(dict(date=d, title=t, text=x, source='Team image review'))
+            out.append(dict(p, community=s, study=p['id'] == 'af-1513', box=s if p['point'] else None, set=s,  radius=a['signals'][p['id']]['radius'] if p['point'] else None, frames=f,
+                            thumb=ph['thumbs']['order'].index(p['id']) if f else None, events=ev))
+        if ph.get('wide'): wide[s] = ph['wide']
+        thumbs[s] = ph['thumbs']; maps.update(ph['maps']); frames.update(a['frames']); signals.update(a['signals'])
+        scene_list += [k for b in a['scenes'].values() for k in b.values()]
+        communities.append(dict(name=a['name'], box=s, intro=a.get('intro', ''), auto=not a.get('reviewed'), aligned=aligned(a['projects'], a['signals'], a['months'])))
+    if (PROJECT/'Data'/'dubai-map.json').is_file(): maps['dubai'] = load('dubai-map.json')   # the overview photo under the map page
+    index = {p['id']: p for p in out}
+    for c in case['projects']:
+        p = index[CASES[c['name']]]
+        for d, t, x, s in c['events']:
+            if s == 'dld': continue
+            p['events'].append(dict(date=d, title=t, text=x, source=case['sources'][s][0], url=case['sources'][s][1]))
+        if not p.get('completed') and c['stage']: p['summary'] = None
+    for p in out:
+        p['events'].sort(key=lambda e: e['date'] or '0')
+        for k in ('evidence', 'osm', 'listing', 'note', 'masterDeveloper', 'buildings', 'plots', 'summary'): p.pop(k, None)
+    out.sort(key=lambda p: (not p['study'], p['name'].lower()))
+    furjan_out = [p for p in out if p['id'].startswith('af-')]
+    if not piped: communities[0]['aligned'] = aligned(furjan_out, sig['sites'], sig['months'])
+    signals = {k: v for k, v in signals.items() if k in index}
+    scenes = sum(len(k) for k in scene_list)
+    pad = lambda v: v+[None]*(len(months)-len(v))   # areas last updated in different years share one time axis
+    used = {p['box'] for p in out if p['box']}; frames = {k: v for k, v in frames.items() if k in used}
+    data = dict(snapshot=SNAPSHOT, wide=wide, months=months, projects=out, frames=frames, thumbs=thumbs, maps=maps, communities=communities,
+                signals={k: dict(radar=pad(v['radar']), optical=pad(v['optical'])) for k, v in signals.items()},
+                counts=dict(dld=dld, scenes=scenes))
+    if args.no_photos: data.update(photos=False, wide={})
+    esri = set() if args.no_photos else {*(v['file'] for x in (thumbs, maps) for v in x.values()), *(p['frames']['file'] for p in out if p['frames'])}
+    for name in {*(v['file'] for v in frames.values()), *esri}:
+        if not (PROJECT/'Images'/'Satellite'/name).is_file() and not (fresh and (fresh/'images'/name).is_file()): raise SystemExit(f'Missing image: {name}')
+    html = (ROOT/'site-template.html').read_text(encoding='utf-8')
+    if html.count('@@DATA@@') != 1: raise SystemExit('Template placeholder problem')
+    text = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    Path(args.out).write_text(html.replace('@@DATA@@', text), encoding='utf-8')
+    registry = ((fresh or PROJECT/'Data')/'dubai-registry.json').read_text(encoding='utf-8')
+    Path(args.out).with_name('demo-dubai.js').write_text('window.DUBAI='+registry+';\n', encoding='utf-8')
+    print('Built', args.out, len(out), 'projects', scenes, 'scenes', round(Path(args.out).stat().st_size/1e6, 2), 'MB'); print(communities[0]['aligned']['text'])
+
+
+if __name__ == '__main__': main()

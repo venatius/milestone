@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update data | MileStone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+@@STYLE@@
+<style>
+/* Only what the site's own styles do not have */
+.wrap.slim{max-width:960px}header .wrap{height:64px}header a.back{margin-left:auto;color:#c9d2ce}
+.intro{padding:40px 0 4px}.intro p{margin-top:10px;max-width:620px}
+.panel{margin-top:24px}.panel h2{font-size:26px;margin-bottom:8px}
+.drop{display:block;border:2px dashed #9aa49f;border-radius:12px;padding:26px;text-align:center;margin-top:16px;cursor:pointer;background:var(--sand)}
+.drop.over{border-color:var(--green);background:var(--mint)}.drop:focus-within{outline:3px solid #fbbf24;outline-offset:2px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.msg{border-radius:10px;padding:12px 15px;margin-top:16px;background:var(--mint)}.msg.bad{background:#f7e3d6;color:var(--orange)}
+.btn:disabled{opacity:.45;cursor:default}
+.todo{list-style:none;padding:0;margin:16px 0 0}
+.todo .group{font:500 11px var(--mono);text-transform:uppercase;color:var(--soft);padding:18px 0 4px}
+.todo details{padding:0}.todo summary{display:flex;gap:12px;align-items:center;padding:10px 0;font-weight:500;list-style:none}.todo summary::-webkit-details-marker{display:none}
+.todo .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9aa49f;display:grid;place-items:center;font-size:12px;font-weight:700}
+.todo .done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.todo .running .dot{border-color:var(--green);border-top-color:transparent}.todo .running summary{font-weight:700}
+.todo .stopped .dot,.todo .waits .dot{background:var(--orange);border-color:var(--orange);color:#fff}
+.todo .waiting summary{color:var(--soft);cursor:default}.todo .say{margin-left:auto;font:12px var(--mono);color:var(--soft)}
+.todo ul{margin:0 0 12px 34px;padding:0;list-style:none;font-size:13px}.todo li li{padding:2px 0;overflow-wrap:anywhere}
+.todo b.warn,.todo b.stop{color:var(--orange)}
+@media(prefers-reduced-motion:no-preference){.todo .running .dot{animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}}
+.place{padding:14px}.place .photo{aspect-ratio:1}.place h3{margin-top:12px}.place .row{margin-top:10px;flex-wrap:nowrap}.place .btn{flex:1;padding:9px 6px}
+.place .btn.hold[aria-pressed=true]{background:var(--orange)}
+.place .note{margin-top:8px;padding:8px 10px;border-left:3px solid var(--orange);background:#f7ede0;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap slim"><a class="brand" href="/demo.html">MileStone.</a><a class="back" href="/demo.html">Back to the site</a></div></header>
+<main class="wrap slim">
+<div class="intro"><h1>Update data</h1><p>Add the latest Dubai Land Department file. Milestone finds what changed, gets new satellite images, checks everything and updates the site.</p><p class="meta" id="now"></p></div>
+
+<section class="card pad panel" id="p-file"><h2>1. Add the DLD file</h2>
+<p>On the <a href="https://dubailand.gov.ae/en/open-data/real-estate-data/" target="_blank" rel="noopener">DLD open data page</a>, choose <b>Projects</b> and set:</p>
+<dl class="facts" style="margin-top:12px"><div><dt>Date type</dt><dd>Start Date</dd></div><div><dt>From and to</dt><dd>01/01/1990 to 31/12/2035</dd></div><div><dt>Area and status</dt><dd>All</dd></div></dl>
+<p style="margin-top:12px">Use these dates every time, not "since the last download", because older projects can change too. Milestone finds what is new. Then tick "I'm not a robot", search, and download the CSV.</p>
+<label class="drop" id="drop"><input type="file" id="file" accept=".csv,text/csv"><b>Drop the CSV here</b><br><span class="muted">or click to choose it</span></label>
+<div id="filemsg" role="status"></div></section>
+
+<section class="card pad panel"><h2>2. Run the update</h2>
+<p id="runtext"></p>
+<div class="row" style="margin-top:16px"><button class="btn" id="go">Update the site</button><button class="btn alt" id="try">Practice run</button></div>
+<p class="muted" style="margin-top:10px">A practice run does every step and check, and saves the new records, but does not change the site.</p>
+<div id="runmsg" role="status"></div><ol class="todo" id="steps"></ol></section>
+
+<section class="card pad panel" id="p-look" hidden><h2>3. Check the new locations</h2>
+<p>The yellow circle should sit on the project's plot. Hold any that look wrong. Held projects keep their page but show no images.</p>
+<p style="margin-top:8px">Do one area at a time. Your answers are saved in this browser, so you can stop and come back.</p>
+<div class="chips" id="areas" style="margin:14px 0" role="group" aria-label="Area"></div>
+<div class="grid g3" id="places" style="margin-top:16px"></div>
+<div class="row" style="margin-top:18px"><button class="btn alt" id="rest"></button></div>
+<div class="row" style="margin-top:18px"><button class="btn" id="pub" disabled>Publish</button><span class="muted" id="left"></span></div></section>
+
+<section class="card pad panel" id="p-new" hidden><h2>What changed</h2><p id="newtext"></p>
+<div class="chips" id="kinds" style="margin:14px 0"></div>
+<div class="scroll" style="max-height:420px"><table><thead><tr><th>Project</th><th>Community</th><th>Before</th><th>Now</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=d=>d?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not given';
+const num=n=>Number(n).toLocaleString('en-GB');
+const STATUS={ACTIVE:'Active',FINISHED:'Finished',NOT_STARTED:'Not started',PENDING:'Pending',CONDITIONAL_ACTIVATING:'Conditional',FRIEZED:'Frozen',CANCELLED:'Cancelled'};
+const KIND={'new project':'New projects',status:'Status',due:'Due date',percent:'Progress'};
+const show=(f,v)=>v==null||v===''?'Not given':f==='percent'?Number(v).toFixed(0)+'%':f==='due'?day(v):STATUS[v]||v;
+let S=null,kind='',area='',choice={},timer=0,open=new Set(),sent=false;
+
+async function ask(path,body,raw){
+ const r=await fetch('/api/update/'+path,body===undefined?{}:{method:'POST',headers:{'X-Milestone':'update'},body:raw?body:JSON.stringify(body)});
+ const d=await r.json();if(!r.ok)throw Error(d.error||'Something went wrong.');return d;
+}
+const say=(id,text,bad)=>{$(id).innerHTML=text?`<div class="msg${bad?' bad':''}">${text}</div>`:''};
+
+function steps(run){
+ let group='';const secs=Math.max(0,Math.round(((run.ended?new Date(run.ended):new Date())-new Date(run.started))/1000));
+ $('steps').innerHTML=run.steps.map((s,i)=>{
+  const took=s.at==null?'':(s.end??secs)-s.at;
+  const time=took===''?'':took<60?Math.max(0,took)+' s':Math.floor(took/60)+' min '+took%60+' s';
+  const mark={done:'✓',stopped:'!',waits:'!'}[s.state]||'';
+  const head=s.group&&s.group!==group?`<li class="group">${esc(s.group)}</li>`:!s.group&&group?'<li class="group">All communities</li>':'';group=s.group;
+  const word={done:'Done',running:'Working',stopped:'Stopped',waits:'Needs you',waiting:'Waiting'}[s.state];
+  return head+`<li class="${s.state}"><details data-i="${i}"${open.has(i)||s.state==='stopped'?' open':''}><summary><span class="dot" aria-hidden="true">${mark}</span>${esc(s.name)}<span class="say">${word}${time?', '+time:''}</span></summary>${s.checks.length?`<ul>${s.checks.map(([r,t])=>`<li><b class="${r}">${{pass:'Passed',warn:'Note',stop:'Stopped'}[r]}</b> ${esc(t)}</li>`).join('')}</ul>`:''}</details></li>`}).join('');
+ $('steps').querySelectorAll('details').forEach(d=>d.ontoggle=()=>d.open?open.add(+d.dataset.i):open.delete(+d.dataset.i));
+}
+
+const keep=()=>{try{localStorage.setItem('milestone-look',JSON.stringify({look:S.look,choice}))}catch{}};
+function places(){
+ $('p-look').hidden=!S.places.length||S.run?.running;if(!S.places.length)return;
+ try{const k=JSON.parse(localStorage.getItem('milestone-look')||'{}');choice=k.look===S.look?k.choice:{}}catch{choice={}}
+ const names=[...new Set(S.places.map(p=>p.community))];if(!names.includes(area))area=names.find(a=>S.places.some(p=>p.community===a&&!choice[p.number]))||names[0];
+ const P=S.places.filter(p=>p.community===area).sort((a,b)=>(b.note?1+b.note.hold:0)-(a.note?1+a.note.hold:0));
+ $('places').innerHTML=P.map(p=>{const f=p.photo,c=f&&f.columns,r=f&&Math.ceil(f.count/c);
+  const pic=f?`<div class="photo" style="background-image:url('${esc(f.file)}');background-size:${c*100}% ${r*100}%;background-position:${c>1?f.index%c/(c-1)*100:0}% ${r>1?Math.floor(f.index/c)/(r-1)*100:0}%"><span class="stamp">${day(f.date)}</span><i class="target" style="width:${f.ring}%;aspect-ratio:1"></i></div>`:'<div class="photo pad">No photo yet, so it can only be held.</div>';
+  return `<div class="card place">${pic}<h3>${esc(p.name)}</h3><p class="meta">${p.number}, ${esc(p.community)}${p.facts?`<br>${STATUS[p.facts.status]||esc(p.facts.status)}${p.facts.percent==null?'':', '+Number(p.facts.percent).toFixed(0)+'% reported'}`:''}</p>${p.note?`<p class="note"><b>${p.note.hold?'Probably wrong.':'Look closely.'}</b> ${esc(p.note.text)}</p>`:''}<div class="row"><button class="btn alt" data-n="${p.number}" data-v="fine"${f?'':' disabled'} aria-pressed="${choice[p.number]==='fine'}">Looks right</button><button class="btn alt hold" data-n="${p.number}" data-v="hold" aria-pressed="${choice[p.number]==='hold'}">Hold</button></div></div>`}).join('')+'<p class="meta" style="grid-column:1/-1">Photos: Esri World Imagery Wayback, Maxar / Vantor. Local research use.</p>';
+ $('places').querySelectorAll('button').forEach(b=>b.onclick=()=>{choice[b.dataset.n]=b.dataset.v;keep();$('places').querySelectorAll(`[data-n="${b.dataset.n}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));left()});left();
+}
+function left(){
+ $('areas').innerHTML=[...new Set(S.places.map(p=>p.community))].map(a=>{const n=S.places.filter(p=>p.community===a&&!choice[p.number]).length;return `<button class="chip" data-a="${esc(a)}" aria-pressed="${a===area}">${esc(a)} ${n||'✓'}</button>`}).join('');
+ $('areas').querySelectorAll('button').forEach(b=>b.onclick=()=>{area=b.dataset.a;places();$('p-look').scrollIntoView()});
+ const rest=S.places.filter(p=>p.community===area&&p.photo&&!p.note&&!choice[p.number]);$('rest').hidden=!rest.length;$('rest').textContent=`I looked: the other ${rest.length} without a note look right`;
+ $('rest').onclick=()=>{rest.forEach(p=>choice[p.number]='fine');keep();places()};
+ const n=S.places.filter(p=>!choice[p.number]).length;$('pub').disabled=!!n||sent;$('left').textContent=n?`${n} of ${S.places.length} still to check`:'All checked'}
+
+function changes(){
+ const c=S.changes,l=S.latest;$('p-new').hidden=!c||S.run?.running;if($('p-new').hidden)return;
+ $('newtext').textContent=l.previous?`Between the DLD files of ${day(l.previous)} and ${day(l.taken)}.`:'This is the first file, so there is nothing to compare yet.';
+ const have=Object.keys(KIND).filter(k=>c.rows.some(r=>r.field===k));if(!have.includes(kind))kind=have[0]||'';
+ $('kinds').innerHTML=have.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===kind}">${KIND[k]} ${num(c.rows.filter(r=>r.field===k).length)}</button>`).join('');
+ $('kinds').querySelectorAll('button').forEach(b=>b.onclick=()=>{kind=b.dataset.k;changes()});
+ const R=c.rows.filter(r=>r.field===kind);
+ $('rows').innerHTML=R.slice(0,200).map(r=>`<tr><td><a href="/demo.html#/project/${esc(r.page)}">${esc(r.name)}</a></td><td>${esc(r.master||'Not given')}</td><td>${r.field==='new project'?'Not listed':esc(show(r.field,r.old))}</td><td>${esc(show(r.field,r.new))}</td></tr>`).join('')+(R.length>200?`<tr><td colspan="4">Showing the first 200 of ${num(R.length)}.</td></tr>`:'')||'<tr><td colspan="4">No changes.</td></tr>';
+}
+
+function draw(){
+ const {run,file,latest}=S,busy=!!run?.running;
+ $('now').textContent=latest?`Latest DLD file: ${day(latest.taken)}, ${num(latest.projects)} projects${latest.full&&latest.full!==latest.taken?`. Last full file: ${day(latest.full)}`:''}`:'No DLD file has been loaded yet.';
+ $('go').disabled=$('try').disabled=$('file').disabled=busy||sent;
+ if(file){
+  let t=`<b>${esc(file.name)}</b>: ${num(file.projects)} projects, dated ${day(file.taken)}. `;
+  t+=file.known?'A file with this date and at least as many projects is already loaded, so this one will not be read again. You can still run the update for new satellite images.':file.older?'It is older than the latest file, so it only adds history.':file.partial?'Any project that is not in this file keeps its last record.':'This is a full file.';
+  say('filemsg',t);
+ }else if(!$('filemsg').querySelector('.bad'))say('filemsg','');
+ $('runtext').textContent=file&&!file.known?'Your file is ready. It usually takes 2 to 5 minutes, or up to 20 when there is a lot of new data.':'No new file added. You can still run it to get new satellite images.';
+ if(run){
+  steps(run);
+  const why=esc(run.result.replace(/^Stopped\. The live site was not changed\. /,''));
+  const notes=run.steps.flatMap(x=>x.checks).filter(c=>c[0]==='warn').length,fine=`Every required check passed${notes?`, with ${notes} note${notes>1?'s':''}. Open a step to read ${notes>1?'them':'it'}`:''}.`;
+  if(busy)say('runmsg','Working. You can leave this page open and come back.');
+  else say('runmsg',{published:`<b>Done.</b> ${fine} The site is updated. <a href="/demo.html">Open the site</a>`,checked:`<b>Practice run finished.</b> ${fine} The site was not changed.`,review:'<b>Almost done.</b> There are new locations to check below. The site has not changed yet.',stopped:`<b>Stopped.</b> The site was not updated. ${why}`}[run.outcome],run.outcome==='stopped');
+ }else if(S.last)say('runmsg',`Last run: ${esc(S.last.result.split('. ')[0].replace(/\.$/,''))}, ${day(S.last.finished.slice(0,10))} at ${S.last.finished.slice(11,16)}.`);
+ if(!busy){places();changes()}else{$('p-look').hidden=$('p-new').hidden=true}
+ clearTimeout(timer);if(busy)timer=setTimeout(load,1000);
+}
+async function load(){try{S=await ask('state');draw()}catch(e){say('runmsg','The local server is not answering. Start it again with: python serve.py',true);clearTimeout(timer);timer=setTimeout(load,3000)}}
+async function send(path,body){if(sent)return;sent=true;draw();try{S=await ask(path,body);open.clear();choice={}}catch(e){sent=false;draw();say('runmsg',esc(e.message),true);return}sent=false;draw();$('steps').scrollIntoView({block:'center'})}
+async function add(f){if(!f||S?.run?.running)return;say('filemsg','Reading the file…');
+ const d=new Date(f.lastModified),when=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ try{S=await ask('file?'+new URLSearchParams({name:f.name,modified:when}),f,true);draw()}catch(e){if(S)S.file=null;say('filemsg',esc(e.message),true);if(S)draw()}
+ $('file').value=''}
+$('file').onchange=e=>add(e.target.files[0]);
+const drop=$('drop');['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>add(e.dataTransfer.files[0]));['dragover','drop'].forEach(n=>addEventListener(n,e=>e.preventDefault()));
+$('go').onclick=()=>send('run',{publish:true});$('try').onclick=()=>send('run',{publish:false});
+$('pub').onclick=()=>send('publish',{look:S.look,fine:S.places.filter(p=>choice[p.number]==='fine').map(p=>p.number),hold:S.places.filter(p=>choice[p.number]==='hold').map(p=>p.number)});
+load();
+</script>
+</body>
+</html>

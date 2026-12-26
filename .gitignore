@@ -1,21 +1,42 @@
 .env
 .env.*
+!.env.example
 .venv/
 __pycache__/
 *.pyc
-*.db
 *.bak
+*.part
 test_data*
+
+# Built files and local databases
 demo.html
+demo-dubai.js
 demo-before-*.html
+*.db
+
+# Raw DLD downloads. The open data page's file includes escrow account numbers. Never commit them.
+*.csv
+
+# Images. Esri and Google Earth photos may not be shared. Only our Sentinel-2 sheets are allowed.
 *.png
 *.jpg
 *.jpeg
+*.webp
 *.tif
+*.tiff
+*.npz
+!Images/Satellite/ms-s2-*.jpg
+google-earth-*
+wayback-sites-*.json
+weekly-*.json
+village-fresh-*.json
+
+# Documents and packages
 *.pdf
 *.docx
+*.pptx
+*.xlsx
 *.zip
-projects.csv
-land_registry.csv
-weekly-*.json
-*.part
+
+# Private notes stay on the team's own computers
+Notes/

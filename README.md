@@ -1,35 +1,72 @@
 # Milestone
 
-Milestone is a CSIT321 capstone prototype that explores how dated satellite measurements and property registry records can support construction progress review. The demo contains eight Dubai project examples and sourced stage evidence.
+Milestone gives off-plan buyers in Dubai a second opinion on construction progress. For each project it puts the Dubai Land Department (DLD) record next to dated satellite evidence. It is a CSIT321 capstone project by Team Origin, University of Wollongong in Dubai.
 
-## Run locally
+## What the site has now
 
-Python 3.11 or later is sufficient for the chart and registry demo.
+- **A map of Dubai** that you can drag and zoom, with every placed project coloured by its DLD status.
+- **A page for all 3,502 projects** in our DLD files, with what changed between exports.
+- **Nine areas with satellite data:** Al Furjan, Arjan, Business Bay, Dubai Creek Harbour, Jaddaf Waterfront, Jumeirah Garden City, Jumeirah Village Triangle, Majan and Palm Deira. Projects with a checked position get monthly radar and optical charts.
+- **Area timelines** with one Sentinel-2 image a month since 2016, where cloud allows.
+- **A data pipeline** that takes a new DLD file, updates every area, and stops if a check fails.
+
+Positions are points, not plot boundaries. Projects whose position is not proven are listed without a pin. Progress is what DLD reports, not a satellite estimate. There is no construction-stage model or completion forecast yet.
+
+## Open the site
+
+You need Python 3.11 or later. Nothing else has to be installed.
 
 ```sh
-python build_demo.py
-python serve.py --port 4861
+git clone https://github.com/venatius/milestone.git
+cd milestone
+python -X utf8 Demo/build_site.py --no-photos
+python -X utf8 serve.py
 ```
 
-Open [the local demo](http://127.0.0.1:4861/demo.html), or [open Jebel Ali Village directly](http://127.0.0.1:4861/demo.html?site=village). The build includes cached Sentinel measurements and a reduced registry sample. The plot geometry is exploratory and the stage notes are provisional.
+Then open [the local site](http://127.0.0.1:4861/demo.html). The map photos load from Esri, so the map needs internet.
+
+## What is left out, and why
+
+| Not in this repo | Why | Effect |
+|---|---|---|
+| Esri and Google Earth photos | Their terms do not let us share the files | Project pages link to each dated photo on Esri's own site |
+| Raw DLD exports | Large, and one includes escrow account numbers | The project records taken from them are in `Data/` |
+| The project database | Built from the raw exports | A full pipeline run needs these files from the team |
+
+**Never commit these.** `.gitignore` blocks them, but a browser upload to GitHub can get around it, so use `git` instead.
+
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| `Demo/` | The site template, the builder, the pipeline and the tests |
+| `Data/` | Project records, positions and monthly satellite measurements. `researched-positions.json` also holds points still waiting for a check |
+| `Images/Satellite/` | Monthly Sentinel-2 image sheets for each area |
+| `october-demo/` | The earlier eight-project demo and the proof-of-concept slides, unchanged. Run its scripts from inside that folder |
+
+[Project Data Automation](PROJECT-DATA-AUTOMATION.md) explains each pipeline step, its checks and its test results.
+
+## Run the tests
+
+```sh
+pip install -r requirements.txt
+python -X utf8 Demo/test_pipeline.py
+python -X utf8 Demo/test_update_page.py
+```
+
+Without the team's database, 13 of the pipeline tests are skipped.
 
 ## Prototype
 
-The Figma prototype covers browsing, map and amenities, the Village timeline,
-project comparison, and updates. 
-(https://www.figma.com/design/E0cxJWhPE9fMSRJM2v79kf/MileStone.?node-id=0-1&t=GwvbJY4YeoBomKh0-1)
+The [Figma prototype](https://www.figma.com/design/E0cxJWhPE9fMSRJM2v79kf/MileStone.?node-id=0-1&t=GwvbJY4YeoBomKh0-1) covers browsing, map and amenities, the Village timeline, project comparison and updates.
 
-## Data and imagery
+## Data sources
 
-The Village charts show radar, monthly radar change and three Sentinel-2 measures:
-vegetation (NDVI), bare soil (BSI) and visible brightness. The 20 November refresh
-added 14 November radar scenes and 8 November optical scenes for all eight sites.
-See [the imagery notes](IMAGERY.md) for the Village archive dates.
+- Registry: [Dubai Land Department open data](https://dubailand.gov.ae/en/open-data/real-estate-data/)
+- Radar and optical: contains modified Copernicus Sentinel data, read through [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/catalog)
+- Sharp photos and map: Esri World Imagery Wayback, from Vantor (formerly Maxar and DigitalGlobe). See the [export terms](https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/imagery/wayback-export)
+- Position checks: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Overture Maps and public property pages
 
-
-- The registry sample is from [Dubai Land Department open data](https://dubailand.gov.ae/en/open-data/real-estate-data/). For a local refresh, place the official project and land CSVs at `projects.csv` and `land_registry.csv`, then run `python build_registry.py`.
-- The source includes Earth Engine extraction scripts and the dated thumbnail exporter. Install `earthengine-api` and authenticate your authorised Earth Engine account to run the exporter. Use `python export_weekly_frames.py --help` for the required arguments.
-- The local research build can use separately authorised historical imagery with `python build_demo.py --with-local-imagery` and the corresponding local manifests and image files. This public source snapshot excludes cached Esri and Google Earth imagery. See [Esri Wayback export terms](https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/imagery/wayback-export) and [Google's imagery guidelines](https://about.google/brand-resource-center/products-and-services/geo-guidelines/).
-- Sentinel measurements use [Copernicus data through Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) and [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/catalog). The repository does not grant rights to third-party datasets.
+This repository does not grant rights to third-party data.
 
 The prototype was developed by Team Origin with AI coding assistance. The team is responsible for checking data and interpretations.

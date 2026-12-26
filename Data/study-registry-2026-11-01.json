@@ -1,0 +1,58 @@
+{
+ "source": "Dubai Land Department projects export, 1 November 2026",
+ "rows": 3474,
+ "projects": {
+  "2674": {
+   "project_name": "نايا في ديستريكت ون",
+   "project_status": "ACTIVE",
+   "percent_completed": "68.45000",
+   "project_start_date": "2023-10-28",
+   "project_end_date": "2027-09-30",
+   "completion_date": "",
+   "no_of_units": "456",
+   "no_of_villas": "0",
+   "project_description_en": ": NAYA at District One is designed with a  residential building complex consisting of: (Ground podium +  first villas and parking), (Ground building with 12 floors of  residential apartments), (Ground building with 19 floors of  residential apartments), and (Ground building with 16 floors of  residential apartments)",
+   "escrow_agent_name": "بنك دبي الاسلامي (شركة مساهمة عامة)",
+   "developer_name": "الحي الاول - منطقة حرة"
+  },
+  "2565": {
+   "project_name": "كومو ريزيدنسز",
+   "project_status": "ACTIVE",
+   "percent_completed": "24.77000",
+   "project_start_date": "2023-09-27",
+   "project_end_date": "2027-03-27",
+   "completion_date": "",
+   "no_of_units": "81",
+   "no_of_villas": "0",
+   "project_description_en": "Ground + 3 podiums + 72 floors Residential.The project designed to have a concrete structure and block with internal and external finishes.",
+   "escrow_agent_name": "بنك دبي التجاري (ش.م.ع)",
+   "developer_name": "شركة نخيل (ش.م.خ)"
+  },
+  "2285": {
+   "project_name": "قرية جبل علي",
+   "project_status": "FINISHED",
+   "percent_completed": "100.00000",
+   "project_start_date": "2022-04-17",
+   "project_end_date": "2025-12-30",
+   "completion_date": "2026-04-29",
+   "no_of_units": "0",
+   "no_of_villas": "0",
+   "project_description_en": "278 G+1 villas, The project designed to have a concrete structure and block with internal and external finishes.",
+   "escrow_agent_name": "بنك الإمارات دبي الوطني (ش.م.ع)",
+   "developer_name": "شركة نخيل (ش.م.خ)"
+  },
+  "3354": {
+   "project_name": "F نخلة جبل علي - السعفة",
+   "project_status": "ACTIVE",
+   "percent_completed": "11.82000",
+   "project_start_date": "2025-01-14",
+   "project_end_date": "2028-01-17",
+   "completion_date": "",
+   "no_of_units": "0",
+   "no_of_villas": "0",
+   "project_description_en": "Residential project consists of 80 G + 2 villas, including 33 Nos 5-Bedroom and 47 Nos 6-Bedroom.",
+   "escrow_agent_name": "بنك الإمارات دبي الوطني (ش.م.ع)",
+   "developer_name": "شركة نخيل (ش.م.خ)"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+[
+ {"slug": "furjan", "name": "Al Furjan", "master": "Al Furjan", "prefix": "af", "intro": "A Nakheel master community. ", "reviewed": "al-furjan-projects-2026-12-22.json"},
+ {"slug": "arjan", "name": "Arjan", "master": "Arjan", "prefix": "ar"},
+ {"slug": "jumeirah-garden-city", "name": "Jumeirah Garden City", "master": "Jumeirah Garden City", "prefix": "jg", "intro": "In Al Satwa, an older part of Dubai. "},
+ {"slug": "jaddaf-waterfront", "name": "Jaddaf Waterfront", "master": "Jaddaf Waterfront", "prefix": "jw", "intro": "In Al Jaddaf, beside Dubai Creek. "},
+ {"slug": "palm-deira", "name": "Palm Deira", "master": "Palm Deira", "prefix": "pd", "intro": "The islands off Deira, now called Dubai Islands. "},
+ {"slug": "business-bay", "name": "Business Bay", "master": "Business Bay", "prefix": "bb"},
+ {"slug": "dubai-creek-harbour", "name": "Dubai Creek Harbour", "master": "Dubai Creek Harbour", "prefix": "ch"},
+ {"slug": "jumeirah-village-triangle", "name": "Jumeirah Village Triangle", "master": "Jumeirah Village Triangle", "prefix": "jt"},
+ {"slug": "majan", "name": "Majan", "master": "Majan", "prefix": "mj"}
+]
