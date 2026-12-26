@@ -1,0 +1,36 @@
+{
+ "made_on": "2026-12-26",
+ "made_by": "features/example",
+ "projects": [
+  {
+   "number": 138,
+   "start": "2022-09-15",
+   "due": "2024-02-17",
+   "planned_days": 520
+  },
+  {
+   "number": 158,
+   "start": "2008-10-09",
+   "due": "2022-10-31",
+   "planned_days": 5135
+  },
+  {
+   "number": 263,
+   "start": "2025-12-15",
+   "due": "2027-12-15",
+   "planned_days": 730
+  },
+  {
+   "number": 266,
+   "start": "2012-01-01",
+   "due": "2023-01-31",
+   "planned_days": 4048
+  },
+  {
+   "number": 274,
+   "start": "2025-01-31",
+   "due": "2028-12-31",
+   "planned_days": 1430
+  }
+ ]
+}

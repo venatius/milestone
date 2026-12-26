@@ -1,5 +1,5 @@
 """Build demo.html from site-template.html and the dated evidence files. Standard library only."""
-import argparse, collections, csv, json, re, statistics
+import argparse, collections, csv, datetime, json, re, statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -19,6 +19,40 @@ SEEN = {  # earlier team image reviews, kept from the previous demo
  'af-1513': [('2019-08-29', 'Roof visible', 'Apartment roofs are visible here and in the 2016 capture.'), ('2025-11-23', 'External works', 'Surrounding roads and landscaping are visible.')],
  'village': [('2022-09-21', 'Baseline', 'Earlier housing and the central amenity are visible.'), ('2024-01-22', 'New villas rising', 'Open work areas, a changed layout and new rows of building forms are visible.'), ('2025-11-23', 'Roofs and roads', 'Rows of roofed villas and paved roads are visible.')],
 }
+
+FEATURES = {'outlines': 'Project outline', 'stages': 'Construction stage', 'forecast': 'Completion forecast', 'developers': 'Developer record', 'alerts': 'Worth checking', '3d': '3D view'}   # name: title on the project page, in page order
+FOLDERS = {'3d': 'view-3d'}   # folder name when it differs
+
+
+def features(project, numbers, example=False):
+    """The team's features that are ready: each needs Data/feature-<name>.json and features/<folder>/page.js. Returns the data and the page scripts."""
+    data, scripts = [], []
+    places = [(n, t, project/'Data'/f'feature-{n}.json', project/'features'/FOLDERS.get(n, n)/'page.js') for n, t in FEATURES.items()]
+    if example: places.append(('example', 'Example feature', project/'features'/'example'/'feature-example.json', project/'features'/'example'/'page.js'))
+    for name, title, file, page in places:
+        if not file.is_file() and not page.is_file(): continue
+        if not (file.is_file() and page.is_file()):
+            print(f'Not shown yet: {name}. {(page if file.is_file() else file).relative_to(project).as_posix()} is missing'); continue
+        def bad(why): raise SystemExit(f'Feature {name}: {why}')
+        try: got = json.loads(file.read_text(encoding='utf-8'), parse_constant=lambda x: bad(f'{x} is not allowed in {file.name}. Use null'))
+        except ValueError as e: bad(f'{file.name} is not valid JSON ({e})')
+        kind = 'developers' if name == 'developers' else 'projects'
+        if not isinstance(got, dict) or not isinstance(got.get(kind), list): bad(f'{file.name} needs a "{kind}" list')
+        try:
+            if not re.fullmatch(r'\d{4}-\d\d-\d\d', got.get('made_on')): raise ValueError
+            datetime.date.fromisoformat(got['made_on'])
+        except (TypeError, ValueError): bad(f'{file.name} needs "made_on" as a date like 2027-01-20')
+        for r in got[kind]:
+            if not isinstance(r, dict): bad(f'every item in "{kind}" must be a record in curly brackets')
+            ids = r.get('project_numbers') if kind == 'developers' else [r.get('number')]
+            if not isinstance(ids, list) or not ids: bad('every developer needs a "project_numbers" list')
+            for n in ids:
+                if type(n) is not int or n not in numbers: bad(f'{n!r} is not a DLD project number. Write it as a plain number, without quotes')
+        code = page.read_text(encoding='utf-8-sig')
+        if re.search(r'</script|<!--', code, re.I): bad('page.js must not contain </script or <!--')
+        data.append(dict(name=name, title=title, made_on=got['made_on'], records=got[kind]))
+        scripts.append(f'<script data-feature="{name}">(()=>{{\n{code}\n}})()</script>')
+    return data, '\n'.join(scripts)
 
 
 def load(name):
@@ -73,7 +107,8 @@ def aligned(projects, signals, months):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(PROJECT/'demo.html'))
     ap.add_argument('--waiting', help='folder with new data that is not published yet'); ap.add_argument('--areas', default='', help='areas to read from that folder')
-    ap.add_argument('--no-photos', action='store_true', help='leave out the Esri photos, which may not be shared. Sentinel images, charts and the live map stay'); args = ap.parse_args()
+    ap.add_argument('--no-photos', action='store_true', help='leave out the Esri photos, which may not be shared. Sentinel images, charts and the live map stay')
+    ap.add_argument('--example', action='store_true', help='also show features/example, to see how a feature reaches the page'); args = ap.parse_args()
     fresh = Path(args.waiting) if args.waiting else None
     files = {f.name: f for f in (PROJECT/'Data').glob('community-*.json')}   # written by run_pipeline.py
     files.update({f'community-{a}.json': fresh/f'community-{a}.json' for a in args.areas.split(',') if a})
@@ -162,15 +197,16 @@ def main():
     data = dict(snapshot=SNAPSHOT, wide=wide, months=months, projects=out, frames=frames, thumbs=thumbs, maps=maps, communities=communities,
                 signals={k: dict(radar=pad(v['radar']), optical=pad(v['optical'])) for k, v in signals.items()},
                 counts=dict(dld=dld, scenes=scenes))
+    registry = ((fresh or PROJECT/'Data')/'dubai-registry.json').read_text(encoding='utf-8')
+    data['features'], scripts = features(PROJECT, {r[0] for r in json.loads(registry)['rows']}, args.example)
     if args.no_photos: data.update(photos=False, wide={})
     esri = set() if args.no_photos else {*(v['file'] for x in (thumbs, maps) for v in x.values()), *(p['frames']['file'] for p in out if p['frames'])}
     for name in {*(v['file'] for v in frames.values()), *esri}:
         if not (PROJECT/'Images'/'Satellite'/name).is_file() and not (fresh and (fresh/'images'/name).is_file()): raise SystemExit(f'Missing image: {name}')
     html = (ROOT/'site-template.html').read_text(encoding='utf-8')
-    if html.count('@@DATA@@') != 1: raise SystemExit('Template placeholder problem')
+    if html.count('@@DATA@@') != 1 or html.count('@@FEATURES@@') != 1: raise SystemExit('Template placeholder problem')
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
-    Path(args.out).write_text(html.replace('@@DATA@@', text), encoding='utf-8')
-    registry = ((fresh or PROJECT/'Data')/'dubai-registry.json').read_text(encoding='utf-8')
+    Path(args.out).write_text(re.sub('@@(DATA|FEATURES)@@', lambda m: text if m[1] == 'DATA' else scripts, html), encoding='utf-8')
     Path(args.out).with_name('demo-dubai.js').write_text('window.DUBAI='+registry+';\n', encoding='utf-8')
     print('Built', args.out, len(out), 'projects', scenes, 'scenes', round(Path(args.out).stat().st_size/1e6, 2), 'MB'); print(communities[0]['aligned']['text'])
 

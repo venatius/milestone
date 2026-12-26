@@ -1,0 +1,5157 @@
+{
+ "made_on": "2026-12-26",
+ "made_by": "features/outlines",
+ "licence": "Shapes marked OpenStreetMap are © OpenStreetMap contributors, under the Open Database Licence (ODbL). https://www.openstreetmap.org/copyright",
+ "projects": [
+  {
+   "number": 181,
+   "shape": [
+    [
+     55.236391,
+     25.057004
+    ],
+    [
+     55.236252,
+     25.05682
+    ],
+    [
+     55.236204,
+     25.056829
+    ],
+    [
+     55.236155,
+     25.056737
+    ],
+    [
+     55.236512,
+     25.056572
+    ],
+    [
+     55.236559,
+     25.056668
+    ],
+    [
+     55.236537,
+     25.056685
+    ],
+    [
+     55.236621,
+     25.05691
+    ],
+    [
+     55.236508,
+     25.057007
+    ],
+    [
+     55.236391,
+     25.057004
+    ]
+   ],
+   "area_m2": 1294,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/359677330",
+   "source_name": "Siraj Tower",
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 335,
+   "shape": [
+    [
+     55.235741,
+     25.063362
+    ],
+    [
+     55.236093,
+     25.063738
+    ],
+    [
+     55.236133,
+     25.063713
+    ],
+    [
+     55.236134,
+     25.063693
+    ],
+    [
+     55.236146,
+     25.063681
+    ],
+    [
+     55.236169,
+     25.063629
+    ],
+    [
+     55.236153,
+     25.063611
+    ],
+    [
+     55.236173,
+     25.063596
+    ],
+    [
+     55.236175,
+     25.063575
+    ],
+    [
+     55.236142,
+     25.063539
+    ],
+    [
+     55.236206,
+     25.06349
+    ],
+    [
+     55.236148,
+     25.063428
+    ],
+    [
+     55.236087,
+     25.063474
+    ],
+    [
+     55.235972,
+     25.063351
+    ],
+    [
+     55.236083,
+     25.063267
+    ],
+    [
+     55.236139,
+     25.063327
+    ],
+    [
+     55.236205,
+     25.063278
+    ],
+    [
+     55.236148,
+     25.063217
+    ],
+    [
+     55.236212,
+     25.063169
+    ],
+    [
+     55.236185,
+     25.063139
+    ],
+    [
+     55.236202,
+     25.063126
+    ],
+    [
+     55.236149,
+     25.063068
+    ],
+    [
+     55.236136,
+     25.063077
+    ],
+    [
+     55.236107,
+     25.063046
+    ],
+    [
+     55.236007,
+     25.063121
+    ],
+    [
+     55.235991,
+     25.063103
+    ],
+    [
+     55.235892,
+     25.063178
+    ],
+    [
+     55.235741,
+     25.063362
+    ]
+   ],
+   "area_m2": 1760,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/309091420",
+   "source_name": "La Fontana",
+   "source_date": "2023-04-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 474,
+   "shape": [
+    [
+     55.233363,
+     25.063874
+    ],
+    [
+     55.233481,
+     25.063687
+    ],
+    [
+     55.233722,
+     25.063841
+    ],
+    [
+     55.233808,
+     25.063807
+    ],
+    [
+     55.23398,
+     25.063898
+    ],
+    [
+     55.233779,
+     25.064142
+    ],
+    [
+     55.233363,
+     25.063874
+    ]
+   ],
+   "area_m2": 1460,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/359677599",
+   "source_name": "Arjene Greens",
+   "source_date": "2022-07-02",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 638,
+   "shape": [
+    [
+     55.245359,
+     25.066559
+    ],
+    [
+     55.245343,
+     25.06633
+    ],
+    [
+     55.245677,
+     25.06631
+    ],
+    [
+     55.245683,
+     25.066403
+    ],
+    [
+     55.245778,
+     25.066398
+    ],
+    [
+     55.245785,
+     25.066499
+    ],
+    [
+     55.245829,
+     25.066496
+    ],
+    [
+     55.245836,
+     25.066593
+    ],
+    [
+     55.245806,
+     25.066595
+    ],
+    [
+     55.245813,
+     25.066696
+    ],
+    [
+     55.245774,
+     25.066698
+    ],
+    [
+     55.245779,
+     25.066775
+    ],
+    [
+     55.245808,
+     25.066773
+    ],
+    [
+     55.245814,
+     25.066858
+    ],
+    [
+     55.245723,
+     25.066864
+    ],
+    [
+     55.245728,
+     25.066941
+    ],
+    [
+     55.245398,
+     25.066961
+    ],
+    [
+     55.245386,
+     25.066796
+    ],
+    [
+     55.245691,
+     25.066779
+    ],
+    [
+     55.245688,
+     25.066748
+    ],
+    [
+     55.245579,
+     25.066754
+    ],
+    [
+     55.245564,
+     25.066547
+    ],
+    [
+     55.245359,
+     25.066559
+    ]
+   ],
+   "area_m2": 2302,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/309091416",
+   "source_name": "Platinum One",
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 639,
+   "shape": [
+    [
+     55.245403,
+     25.065691
+    ],
+    [
+     55.24541,
+     25.0655
+    ],
+    [
+     55.245612,
+     25.065504
+    ],
+    [
+     55.245624,
+     25.065467
+    ],
+    [
+     55.245505,
+     25.065438
+    ],
+    [
+     55.245591,
+     25.065252
+    ],
+    [
+     55.245459,
+     25.065168
+    ],
+    [
+     55.245549,
+     25.065057
+    ],
+    [
+     55.245829,
+     25.06524
+    ],
+    [
+     55.245852,
+     25.065306
+    ],
+    [
+     55.24576,
+     25.06562
+    ],
+    [
+     55.245675,
+     25.065691
+    ],
+    [
+     55.245403,
+     25.065691
+    ]
+   ],
+   "area_m2": 1887,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/309091413",
+   "source_name": "The Light",
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1370,
+   "shape": [
+    [
+     55.146422,
+     25.034092
+    ],
+    [
+     55.146098,
+     25.033595
+    ],
+    [
+     55.146521,
+     25.033369
+    ],
+    [
+     55.146845,
+     25.033866
+    ],
+    [
+     55.146422,
+     25.034092
+    ]
+   ],
+   "area_m2": 3169,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/498373909",
+   "source_name": "Avenue Residence 1",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1442,
+   "shape": [
+    [
+     55.241538,
+     25.063684
+    ],
+    [
+     55.24115,
+     25.062994
+    ],
+    [
+     55.241165,
+     25.06284
+    ],
+    [
+     55.241219,
+     25.062801
+    ],
+    [
+     55.241406,
+     25.062957
+    ],
+    [
+     55.241756,
+     25.063602
+    ],
+    [
+     55.241538,
+     25.063684
+    ]
+   ],
+   "area_m2": 2319,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/309091434",
+   "source_name": "Manhattan Bldg",
+   "source_date": "2023-01-19",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1443,
+   "shape": [
+    [
+     55.240751,
+     25.062226
+    ],
+    [
+     55.240696,
+     25.062267
+    ],
+    [
+     55.240525,
+     25.062256
+    ],
+    [
+     55.240045,
+     25.061868
+    ],
+    [
+     55.240015,
+     25.061671
+    ],
+    [
+     55.240061,
+     25.061612
+    ],
+    [
+     55.240559,
+     25.061974
+    ],
+    [
+     55.240751,
+     25.062226
+    ]
+   ],
+   "area_m2": 2029,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/309091408",
+   "source_name": "Sheffield Bldg",
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1492,
+   "shape": [
+    [
+     55.336527,
+     25.230171
+    ],
+    [
+     55.336927,
+     25.229884
+    ],
+    [
+     55.337118,
+     25.229879
+    ],
+    [
+     55.337271,
+     25.229875
+    ],
+    [
+     55.337365,
+     25.229872
+    ],
+    [
+     55.337392,
+     25.2305
+    ],
+    [
+     55.338065,
+     25.231171
+    ],
+    [
+     55.338166,
+     25.231403
+    ],
+    [
+     55.338214,
+     25.231451
+    ],
+    [
+     55.338183,
+     25.231475
+    ],
+    [
+     55.338152,
+     25.231456
+    ],
+    [
+     55.338113,
+     25.231488
+    ],
+    [
+     55.338151,
+     25.231519
+    ],
+    [
+     55.338132,
+     25.231535
+    ],
+    [
+     55.338158,
+     25.231557
+    ],
+    [
+     55.338134,
+     25.231578
+    ],
+    [
+     55.337313,
+     25.230776
+    ],
+    [
+     55.337293,
+     25.230791
+    ],
+    [
+     55.337228,
+     25.230733
+    ],
+    [
+     55.337254,
+     25.230716
+    ],
+    [
+     55.337019,
+     25.230487
+    ],
+    [
+     55.336894,
+     25.230584
+    ],
+    [
+     55.336527,
+     25.230171
+    ]
+   ],
+   "area_m2": 8412,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/483146953",
+   "source_name": "Manazel Al Khor",
+   "source_date": "2025-03-19",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1509,
+   "shape": [
+    [
+     55.147423,
+     25.032759
+    ],
+    [
+     55.147067,
+     25.033022
+    ],
+    [
+     55.147463,
+     25.033463
+    ],
+    [
+     55.147819,
+     25.0332
+    ],
+    [
+     55.147423,
+     25.032759
+    ]
+   ],
+   "area_m2": 2920,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921431449",
+   "source_name": "Azizi Feirouz Residence",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1510,
+   "shape": [
+    [
+     55.147023,
+     25.033049
+    ],
+    [
+     55.146847,
+     25.033187
+    ],
+    [
+     55.146659,
+     25.033299
+    ],
+    [
+     55.147064,
+     25.033753
+    ],
+    [
+     55.14742,
+     25.03349
+    ],
+    [
+     55.147023,
+     25.033049
+    ]
+   ],
+   "area_m2": 2916,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921431450",
+   "source_name": "Azizi Yasamine Residence",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1511,
+   "shape": [
+    [
+     55.149852,
+     25.030988
+    ],
+    [
+     55.149395,
+     25.031333
+    ],
+    [
+     55.149803,
+     25.031782
+    ],
+    [
+     55.150231,
+     25.031432
+    ],
+    [
+     55.149852,
+     25.030988
+    ]
+   ],
+   "area_m2": 3738,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921431454",
+   "source_name": "Azizi Liatris Residence",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1512,
+   "shape": [
+    [
+     55.148972,
+     25.031631
+    ],
+    [
+     55.148609,
+     25.031902
+    ],
+    [
+     55.149017,
+     25.03235
+    ],
+    [
+     55.14938,
+     25.032079
+    ],
+    [
+     55.148972,
+     25.031631
+    ]
+   ],
+   "area_m2": 3055,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921431452",
+   "source_name": "Azizi Iris Residence",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1513,
+   "shape": [
+    [
+     55.149362,
+     25.031345
+    ],
+    [
+     55.149136,
+     25.031514
+    ],
+    [
+     55.148999,
+     25.031616
+    ],
+    [
+     55.149407,
+     25.032065
+    ],
+    [
+     55.14977,
+     25.031793
+    ],
+    [
+     55.149362,
+     25.031345
+    ]
+   ],
+   "area_m2": 3058,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921431453",
+   "source_name": "Azizi Orchid Residence",
+   "source_date": "2025-03-10",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1534,
+   "shape": [
+    [
+     55.135873,
+     25.026585
+    ],
+    [
+     55.135884,
+     25.025726
+    ],
+    [
+     55.135841,
+     25.025725
+    ],
+    [
+     55.135862,
+     25.024027
+    ],
+    [
+     55.138402,
+     25.024026
+    ],
+    [
+     55.138373,
+     25.026611
+    ],
+    [
+     55.135873,
+     25.026585
+    ]
+   ],
+   "area_m2": 72656,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/509407454",
+   "source_name": "Dreamz by Danube",
+   "source_date": "2023-05-03",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1569,
+   "shape": [
+    [
+     55.14056,
+     25.037637
+    ],
+    [
+     55.140274,
+     25.038088
+    ],
+    [
+     55.14072,
+     25.03832
+    ],
+    [
+     55.141006,
+     25.037869
+    ],
+    [
+     55.14056,
+     25.037637
+    ]
+   ],
+   "area_m2": 2991,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921431447",
+   "source_name": "Avenue Residence 2",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1572,
+   "shape": [
+    [
+     55.155329,
+     25.026998
+    ],
+    [
+     55.155807,
+     25.026649
+    ],
+    [
+     55.156184,
+     25.02707
+    ],
+    [
+     55.155705,
+     25.027419
+    ],
+    [
+     55.155329,
+     25.026998
+    ]
+   ],
+   "area_m2": 3722,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921433714",
+   "source_name": "Azizi Daisy Residence",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1573,
+   "shape": [
+    [
+     55.155838,
+     25.026627
+    ],
+    [
+     55.156189,
+     25.026369
+    ],
+    [
+     55.156565,
+     25.02679
+    ],
+    [
+     55.156214,
+     25.027048
+    ],
+    [
+     55.155838,
+     25.026627
+    ]
+   ],
+   "area_m2": 2737,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921433713",
+   "source_name": "Azizi Freesia Residence",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1574,
+   "shape": [
+    [
+     55.153132,
+     25.028631
+    ],
+    [
+     55.153496,
+     25.028361
+    ],
+    [
+     55.153852,
+     25.028755
+    ],
+    [
+     55.153488,
+     25.029026
+    ],
+    [
+     55.153132,
+     25.028631
+    ]
+   ],
+   "area_m2": 2682,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921433712",
+   "source_name": "Azizi Tulip Residence",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1691,
+   "shape": [
+    [
+     55.238472,
+     25.066336
+    ],
+    [
+     55.238314,
+     25.066138
+    ],
+    [
+     55.238579,
+     25.065992
+    ],
+    [
+     55.238544,
+     25.065938
+    ],
+    [
+     55.23858,
+     25.065915
+    ],
+    [
+     55.238515,
+     25.065814
+    ],
+    [
+     55.238186,
+     25.065992
+    ],
+    [
+     55.2381,
+     25.066238
+    ],
+    [
+     55.238291,
+     25.066463
+    ],
+    [
+     55.238322,
+     25.066442
+    ],
+    [
+     55.238343,
+     25.066474
+    ],
+    [
+     55.238479,
+     25.066374
+    ],
+    [
+     55.238456,
+     25.06635
+    ],
+    [
+     55.238472,
+     25.066336
+    ]
+   ],
+   "area_m2": 1728,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/700386487",
+   "source_name": null,
+   "source_date": "2024-08-10",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1699,
+   "shape": [
+    [
+     55.141069,
+     25.032263
+    ],
+    [
+     55.140968,
+     25.032105
+    ],
+    [
+     55.140906,
+     25.031984
+    ],
+    [
+     55.140875,
+     25.031922
+    ],
+    [
+     55.140823,
+     25.031807
+    ],
+    [
+     55.140786,
+     25.031724
+    ],
+    [
+     55.140684,
+     25.031459
+    ],
+    [
+     55.140218,
+     25.03158
+    ],
+    [
+     55.140309,
+     25.031885
+    ],
+    [
+     55.140435,
+     25.032119
+    ],
+    [
+     55.140565,
+     25.032359
+    ],
+    [
+     55.140698,
+     25.032551
+    ],
+    [
+     55.141069,
+     25.032263
+    ]
+   ],
+   "area_m2": 5366,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921111594",
+   "source_name": "Starz by Danube",
+   "source_date": "2022-05-12",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1711,
+   "shape": [
+    [
+     55.140154,
+     25.02415
+    ],
+    [
+     55.140614,
+     25.024146
+    ],
+    [
+     55.140612,
+     25.02393
+    ],
+    [
+     55.140612,
+     25.023849
+    ],
+    [
+     55.140151,
+     25.023853
+    ],
+    [
+     55.140152,
+     25.023993
+    ],
+    [
+     55.140154,
+     25.02415
+    ]
+   ],
+   "area_m2": 1529,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1058610642",
+   "source_name": "Murano Residences 1",
+   "source_date": "2026-04-02",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1715,
+   "shape": [
+    [
+     55.232932,
+     25.066325
+    ],
+    [
+     55.23316,
+     25.066146
+    ],
+    [
+     55.232893,
+     25.065867
+    ],
+    [
+     55.232665,
+     25.066047
+    ],
+    [
+     55.232512,
+     25.065888
+    ],
+    [
+     55.232892,
+     25.06559
+    ],
+    [
+     55.233444,
+     25.066167
+    ],
+    [
+     55.233066,
+     25.066464
+    ],
+    [
+     55.232932,
+     25.066325
+    ]
+   ],
+   "area_m2": 3036,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/700386484",
+   "source_name": "Vincitore Palacio",
+   "source_date": "2025-11-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1737,
+   "shape": [
+    [
+     55.157389,
+     25.025495
+    ],
+    [
+     55.157855,
+     25.025157
+    ],
+    [
+     55.158232,
+     25.025578
+    ],
+    [
+     55.157765,
+     25.025916
+    ],
+    [
+     55.157389,
+     25.025495
+    ]
+   ],
+   "area_m2": 3619,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921433716",
+   "source_name": "Candace Acacia Residence",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1738,
+   "shape": [
+    [
+     55.156604,
+     25.026063
+    ],
+    [
+     55.156971,
+     25.025802
+    ],
+    [
+     55.15735,
+     25.026228
+    ],
+    [
+     55.156981,
+     25.02649
+    ],
+    [
+     55.156604,
+     25.026063
+    ]
+   ],
+   "area_m2": 2860,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921433715",
+   "source_name": "Candace Aster Residence",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1739,
+   "shape": [
+    [
+     55.153543,
+     25.028334
+    ],
+    [
+     55.153907,
+     25.028064
+    ],
+    [
+     55.154263,
+     25.028459
+    ],
+    [
+     55.153899,
+     25.028729
+    ],
+    [
+     55.153543,
+     25.028334
+    ]
+   ],
+   "area_m2": 2682,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921433711",
+   "source_name": "Victoria Residency",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1749,
+   "shape": [
+    [
+     55.141267,
+     25.0333
+    ],
+    [
+     55.141648,
+     25.033026
+    ],
+    [
+     55.141869,
+     25.03328
+    ],
+    [
+     55.142026,
+     25.033458
+    ],
+    [
+     55.142246,
+     25.03371
+    ],
+    [
+     55.141866,
+     25.033983
+    ],
+    [
+     55.141267,
+     25.0333
+    ]
+   ],
+   "area_m2": 4736,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921111593",
+   "source_name": "Glamz by Danube",
+   "source_date": "2022-05-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1762,
+   "shape": [
+    [
+     55.155485,
+     25.02206
+    ],
+    [
+     55.155062,
+     25.021588
+    ],
+    [
+     55.155502,
+     25.021265
+    ],
+    [
+     55.155925,
+     25.021737
+    ],
+    [
+     55.155485,
+     25.02206
+    ]
+   ],
+   "area_m2": 3850,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921472022",
+   "source_name": "Roy Mediterranean",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1763,
+   "shape": [
+    [
+     55.129792,
+     25.018294
+    ],
+    [
+     55.129228,
+     25.018299
+    ],
+    [
+     55.129223,
+     25.017781
+    ],
+    [
+     55.129509,
+     25.017778
+    ],
+    [
+     55.129787,
+     25.017776
+    ],
+    [
+     55.129792,
+     25.018294
+    ]
+   ],
+   "area_m2": 3269,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921472028",
+   "source_name": "Montrell by Azizi",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1783,
+   "shape": [
+    [
+     55.140521,
+     25.030628
+    ],
+    [
+     55.140518,
+     25.030024
+    ],
+    [
+     55.140001,
+     25.030026
+    ],
+    [
+     55.140004,
+     25.03063
+    ],
+    [
+     55.140521,
+     25.030628
+    ]
+   ],
+   "area_m2": 3492,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921111595",
+   "source_name": "Shaista by Azizi",
+   "source_date": "2022-05-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1789,
+   "shape": [
+    [
+     55.139187,
+     25.022249
+    ],
+    [
+     55.139201,
+     25.021357
+    ],
+    [
+     55.138733,
+     25.021351
+    ],
+    [
+     55.138719,
+     25.022243
+    ],
+    [
+     55.139187,
+     25.022249
+    ]
+   ],
+   "area_m2": 4669,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921113426",
+   "source_name": "Azizi Plaza",
+   "source_date": "2022-05-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1810,
+   "shape": [
+    [
+     55.13919,
+     25.024396
+    ],
+    [
+     55.139192,
+     25.024255
+    ],
+    [
+     55.139145,
+     25.024254
+    ],
+    [
+     55.139148,
+     25.024114
+    ],
+    [
+     55.139181,
+     25.024115
+    ],
+    [
+     55.139188,
+     25.023783
+    ],
+    [
+     55.138676,
+     25.023774
+    ],
+    [
+     55.138663,
+     25.024387
+    ],
+    [
+     55.13919,
+     25.024396
+    ]
+   ],
+   "area_m2": 3481,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921113427",
+   "source_name": "Azizi Farishta",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1814,
+   "shape": [
+    [
+     55.139145,
+     25.025519
+    ],
+    [
+     55.138668,
+     25.025507
+    ],
+    [
+     55.13865,
+     25.026107
+    ],
+    [
+     55.139127,
+     25.026119
+    ],
+    [
+     55.139145,
+     25.025519
+    ]
+   ],
+   "area_m2": 3203,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921113429",
+   "source_name": "Samia by Azizi",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1822,
+   "shape": [
+    [
+     55.139177,
+     25.025386
+    ],
+    [
+     55.139186,
+     25.02444
+    ],
+    [
+     55.138668,
+     25.024436
+    ],
+    [
+     55.138653,
+     25.025374
+    ],
+    [
+     55.139177,
+     25.025386
+    ]
+   ],
+   "area_m2": 5489,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921113428",
+   "source_name": "Star by Azizi",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1858,
+   "shape": [
+    [
+     55.148981,
+     25.019931
+    ],
+    [
+     55.149015,
+     25.019733
+    ],
+    [
+     55.14932,
+     25.019776
+    ],
+    [
+     55.149248,
+     25.020193
+    ],
+    [
+     55.148943,
+     25.02015
+    ],
+    [
+     55.148981,
+     25.019931
+    ]
+   ],
+   "area_m2": 1456,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921472025",
+   "source_name": "Al Fouad Building",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1918,
+   "shape": [
+    [
+     55.14993,
+     25.020369
+    ],
+    [
+     55.150268,
+     25.020417
+    ],
+    [
+     55.150306,
+     25.020198
+    ],
+    [
+     55.150348,
+     25.020204
+    ],
+    [
+     55.150355,
+     25.020166
+    ],
+    [
+     55.150452,
+     25.02018
+    ],
+    [
+     55.150496,
+     25.019931
+    ],
+    [
+     55.149871,
+     25.019841
+    ],
+    [
+     55.149829,
+     25.02008
+    ],
+    [
+     55.149901,
+     25.02009
+    ],
+    [
+     55.149885,
+     25.020182
+    ],
+    [
+     55.149937,
+     25.020189
+    ],
+    [
+     55.14992,
+     25.020284
+    ],
+    [
+     55.149944,
+     25.020288
+    ],
+    [
+     55.14993,
+     25.020369
+    ]
+   ],
+   "area_m2": 2887,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921472024",
+   "source_name": "Azizi Berton",
+   "source_date": "2024-04-16",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1985,
+   "shape": [
+    [
+     55.156271,
+     25.022893
+    ],
+    [
+     55.156145,
+     25.022758
+    ],
+    [
+     55.156292,
+     25.022647
+    ],
+    [
+     55.156366,
+     25.022726
+    ],
+    [
+     55.156464,
+     25.022651
+    ],
+    [
+     55.156388,
+     25.02257
+    ],
+    [
+     55.15654,
+     25.022454
+    ],
+    [
+     55.156667,
+     25.02259
+    ],
+    [
+     55.156271,
+     25.022893
+    ]
+   ],
+   "area_m2": 876,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921472020",
+   "source_name": "Micasa Avenue",
+   "source_date": "2021-03-23",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2044,
+   "shape": [
+    [
+     55.245785,
+     25.067066
+    ],
+    [
+     55.245435,
+     25.067269
+    ],
+    [
+     55.245537,
+     25.067413
+    ],
+    [
+     55.245745,
+     25.067292
+    ],
+    [
+     55.245889,
+     25.067496
+    ],
+    [
+     55.2457,
+     25.067605
+    ],
+    [
+     55.245806,
+     25.067755
+    ],
+    [
+     55.246137,
+     25.067564
+    ],
+    [
+     55.245785,
+     25.067066
+    ]
+   ],
+   "area_m2": 2031,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1075265017",
+   "source_name": null,
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2078,
+   "shape": [
+    [
+     55.139081,
+     25.029988
+    ],
+    [
+     55.138591,
+     25.029982
+    ],
+    [
+     55.138588,
+     25.030248
+    ],
+    [
+     55.139077,
+     25.030254
+    ],
+    [
+     55.139081,
+     25.029988
+    ]
+   ],
+   "area_m2": 1456,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921113433",
+   "source_name": "Maria Tower",
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2154,
+   "shape": [
+    [
+     55.248193,
+     25.067329
+    ],
+    [
+     55.248016,
+     25.067338
+    ],
+    [
+     55.248046,
+     25.067818
+    ],
+    [
+     55.247439,
+     25.067849
+    ],
+    [
+     55.247378,
+     25.067852
+    ],
+    [
+     55.247388,
+     25.068012
+    ],
+    [
+     55.248233,
+     25.067969
+    ],
+    [
+     55.248193,
+     25.067329
+    ]
+   ],
+   "area_m2": 2468,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1075265016",
+   "source_name": null,
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2173,
+   "shape": [
+    [
+     55.23769,
+     25.067831
+    ],
+    [
+     55.23836,
+     25.067831
+    ],
+    [
+     55.23836,
+     25.067601
+    ],
+    [
+     55.23769,
+     25.067601
+    ],
+    [
+     55.23769,
+     25.067831
+    ]
+   ],
+   "area_m2": 1722,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/723237270",
+   "source_name": "Sunrise Legend",
+   "source_date": "2025-11-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2188,
+   "shape": [
+    [
+     55.347075,
+     25.209991
+    ],
+    [
+     55.347037,
+     25.209743
+    ],
+    [
+     55.346824,
+     25.209459
+    ],
+    [
+     55.346054,
+     25.209557
+    ],
+    [
+     55.346138,
+     25.210108
+    ],
+    [
+     55.347075,
+     25.209991
+    ]
+   ],
+   "area_m2": 5596,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1490454305",
+   "source_name": "Creek Crescent",
+   "source_date": "2026-03-19",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2209,
+   "shape": [
+    [
+     55.140079,
+     25.028165
+    ],
+    [
+     55.140537,
+     25.028169
+    ],
+    [
+     55.140529,
+     25.028839
+    ],
+    [
+     55.140071,
+     25.028834
+    ],
+    [
+     55.140079,
+     25.028165
+    ]
+   ],
+   "area_m2": 3429,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1058610639",
+   "source_name": "Murano Residences 5",
+   "source_date": "2022-05-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2219,
+   "shape": [
+    [
+     55.230397,
+     25.064682
+    ],
+    [
+     55.230548,
+     25.064568
+    ],
+    [
+     55.230878,
+     25.06492
+    ],
+    [
+     55.23091,
+     25.064925
+    ],
+    [
+     55.230961,
+     25.064927
+    ],
+    [
+     55.231001,
+     25.064925
+    ],
+    [
+     55.231062,
+     25.064927
+    ],
+    [
+     55.231114,
+     25.064923
+    ],
+    [
+     55.231273,
+     25.064795
+    ],
+    [
+     55.231413,
+     25.064933
+    ],
+    [
+     55.23116,
+     25.065129
+    ],
+    [
+     55.230794,
+     25.06511
+    ],
+    [
+     55.230397,
+     25.064682
+    ]
+   ],
+   "area_m2": 2353,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1083776010",
+   "source_name": "Joya Blanca Residences",
+   "source_date": "2026-03-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2276,
+   "shape": [
+    [
+     55.145153,
+     25.019076
+    ],
+    [
+     55.145804,
+     25.019242
+    ],
+    [
+     55.145651,
+     25.019734
+    ],
+    [
+     55.145001,
+     25.019568
+    ],
+    [
+     55.145153,
+     25.019076
+    ]
+   ],
+   "area_m2": 3862,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1353182632",
+   "source_name": null,
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2280,
+   "shape": [
+    [
+     55.248237,
+     25.06696
+    ],
+    [
+     55.248232,
+     25.066796
+    ],
+    [
+     55.248308,
+     25.066794
+    ],
+    [
+     55.248293,
+     25.066293
+    ],
+    [
+     55.248207,
+     25.066295
+    ],
+    [
+     55.248202,
+     25.066129
+    ],
+    [
+     55.248337,
+     25.066125
+    ],
+    [
+     55.248473,
+     25.066236
+    ],
+    [
+     55.248481,
+     25.066839
+    ],
+    [
+     55.24837,
+     25.066957
+    ],
+    [
+     55.248237,
+     25.06696
+    ]
+   ],
+   "area_m2": 1784,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1492079521",
+   "source_name": null,
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2313,
+   "shape": [
+    [
+     55.241087,
+     25.056093
+    ],
+    [
+     55.240753,
+     25.056077
+    ],
+    [
+     55.240673,
+     25.055957
+    ],
+    [
+     55.240518,
+     25.056042
+    ],
+    [
+     55.240601,
+     25.056167
+    ],
+    [
+     55.240447,
+     25.056445
+    ],
+    [
+     55.240603,
+     25.056516
+    ],
+    [
+     55.240759,
+     25.056235
+    ],
+    [
+     55.241078,
+     25.056251
+    ],
+    [
+     55.241087,
+     25.056093
+    ]
+   ],
+   "area_m2": 1615,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1492079524",
+   "source_name": null,
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2360,
+   "shape": [
+    [
+     55.243512,
+     25.065051
+    ],
+    [
+     55.244236,
+     25.065051
+    ],
+    [
+     55.244236,
+     25.06451
+    ],
+    [
+     55.243512,
+     25.06451
+    ],
+    [
+     55.243512,
+     25.065051
+    ]
+   ],
+   "area_m2": 4378,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.244107%2C25.065006%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2376,
+   "shape": [
+    [
+     55.154024,
+     25.027991
+    ],
+    [
+     55.154683,
+     25.027519
+    ],
+    [
+     55.154992,
+     25.027879
+    ],
+    [
+     55.154349,
+     25.028363
+    ],
+    [
+     55.154024,
+     25.027991
+    ]
+   ],
+   "area_m2": 4358,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1353185092",
+   "source_name": null,
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2395,
+   "shape": [
+    [
+     55.140055,
+     25.018637
+    ],
+    [
+     55.140996,
+     25.018664
+    ],
+    [
+     55.141016,
+     25.01833
+    ],
+    [
+     55.141125,
+     25.017879
+    ],
+    [
+     55.140055,
+     25.017816
+    ],
+    [
+     55.140055,
+     25.018637
+    ]
+   ],
+   "area_m2": 8908,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14059%2C25.01824%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2416,
+   "shape": [
+    [
+     55.23533,
+     25.063045
+    ],
+    [
+     55.235494,
+     25.062931
+    ],
+    [
+     55.235431,
+     25.062856
+    ],
+    [
+     55.235469,
+     25.06258
+    ],
+    [
+     55.235701,
+     25.062607
+    ],
+    [
+     55.235724,
+     25.062443
+    ],
+    [
+     55.23528,
+     25.062392
+    ],
+    [
+     55.235209,
+     25.062904
+    ],
+    [
+     55.23533,
+     25.063045
+    ]
+   ],
+   "area_m2": 1893,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1448277870",
+   "source_name": null,
+   "source_date": "2025-11-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2427,
+   "shape": [
+    [
+     55.138807,
+     25.031794
+    ],
+    [
+     55.139251,
+     25.03168
+    ],
+    [
+     55.139343,
+     25.031975
+    ],
+    [
+     55.1389,
+     25.032089
+    ],
+    [
+     55.138807,
+     25.031794
+    ]
+   ],
+   "area_m2": 1581,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1070310535",
+   "source_name": null,
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2431,
+   "shape": [
+    [
+     55.13898,
+     25.040103
+    ],
+    [
+     55.13925,
+     25.039894
+    ],
+    [
+     55.138866,
+     25.039482
+    ],
+    [
+     55.138599,
+     25.039696
+    ],
+    [
+     55.13898,
+     25.040103
+    ]
+   ],
+   "area_m2": 2134,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921128597",
+   "source_name": null,
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2446,
+   "shape": [
+    [
+     55.233254,
+     25.06326
+    ],
+    [
+     55.233093,
+     25.063175
+    ],
+    [
+     55.233194,
+     25.063019
+    ],
+    [
+     55.233133,
+     25.062883
+    ],
+    [
+     55.232971,
+     25.062943
+    ],
+    [
+     55.232887,
+     25.062754
+    ],
+    [
+     55.233232,
+     25.062628
+    ],
+    [
+     55.233407,
+     25.063022
+    ],
+    [
+     55.233254,
+     25.06326
+    ]
+   ],
+   "area_m2": 1724,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1448277869",
+   "source_name": null,
+   "source_date": "2025-11-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2472,
+   "shape": [
+    [
+     55.186922,
+     25.042436
+    ],
+    [
+     55.187327,
+     25.042528
+    ],
+    [
+     55.187413,
+     25.042128
+    ],
+    [
+     55.186965,
+     25.042062
+    ],
+    [
+     55.186952,
+     25.042123
+    ],
+    [
+     55.186922,
+     25.042436
+    ]
+   ],
+   "area_m2": 1915,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1591210814",
+   "source_name": "Bali Residences",
+   "source_date": "2026-12-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2474,
+   "shape": [
+    [
+     55.13705,
+     25.040651
+    ],
+    [
+     55.137585,
+     25.040236
+    ],
+    [
+     55.136931,
+     25.039478
+    ],
+    [
+     55.136396,
+     25.039911
+    ],
+    [
+     55.13705,
+     25.040651
+    ]
+   ],
+   "area_m2": 7580,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.13705%2C25.0402%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2485,
+   "shape": [
+    [
+     55.239045,
+     25.062796
+    ],
+    [
+     55.239531,
+     25.063022
+    ],
+    [
+     55.239819,
+     25.063022
+    ],
+    [
+     55.240057,
+     25.062805
+    ],
+    [
+     55.240057,
+     25.062625
+    ],
+    [
+     55.239313,
+     25.062102
+    ],
+    [
+     55.239045,
+     25.062796
+    ]
+   ],
+   "area_m2": 6290,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.239581%2C25.062607%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2491,
+   "shape": [
+    [
+     55.139592,
+     25.033295
+    ],
+    [
+     55.139935,
+     25.033104
+    ],
+    [
+     55.139798,
+     25.032845
+    ],
+    [
+     55.139397,
+     25.033037
+    ],
+    [
+     55.139592,
+     25.033295
+    ]
+   ],
+   "area_m2": 1431,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1147835615",
+   "source_name": "Equiti Arcade",
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2497,
+   "shape": [
+    [
+     55.138677,
+     25.040345
+    ],
+    [
+     55.138947,
+     25.040136
+    ],
+    [
+     55.138563,
+     25.039724
+    ],
+    [
+     55.138295,
+     25.039938
+    ],
+    [
+     55.138677,
+     25.040345
+    ]
+   ],
+   "area_m2": 2137,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1200969812",
+   "source_name": null,
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2499,
+   "shape": [
+    [
+     55.240233,
+     25.064169
+    ],
+    [
+     55.241027,
+     25.06407
+    ],
+    [
+     55.240868,
+     25.063655
+    ],
+    [
+     55.24064,
+     25.063303
+    ],
+    [
+     55.240402,
+     25.063267
+    ],
+    [
+     55.240164,
+     25.063429
+    ],
+    [
+     55.240114,
+     25.063655
+    ],
+    [
+     55.240233,
+     25.064169
+    ]
+   ],
+   "area_m2": 6408,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.240521%2C25.063655%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2504,
+   "shape": [
+    [
+     55.23646,
+     25.064288
+    ],
+    [
+     55.236807,
+     25.064063
+    ],
+    [
+     55.237005,
+     25.063792
+    ],
+    [
+     55.237085,
+     25.063485
+    ],
+    [
+     55.236311,
+     25.063386
+    ],
+    [
+     55.236242,
+     25.06363
+    ],
+    [
+     55.236132,
+     25.063882
+    ],
+    [
+     55.23646,
+     25.064288
+    ]
+   ],
+   "area_m2": 6072,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.23643%2C25.064171%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2531,
+   "shape": [
+    [
+     55.143812,
+     25.019297
+    ],
+    [
+     55.144337,
+     25.019396
+    ],
+    [
+     55.144496,
+     25.018891
+    ],
+    [
+     55.143961,
+     25.018755
+    ],
+    [
+     55.143812,
+     25.019297
+    ]
+   ],
+   "area_m2": 3305,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14404%2C25.01908%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2546,
+   "shape": [
+    [
+     55.152954,
+     25.029274
+    ],
+    [
+     55.152682,
+     25.028971
+    ],
+    [
+     55.153063,
+     25.02869
+    ],
+    [
+     55.153399,
+     25.029065
+    ],
+    [
+     55.153088,
+     25.029294
+    ],
+    [
+     55.152954,
+     25.029274
+    ]
+   ],
+   "area_m2": 2605,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/921790215",
+   "source_name": null,
+   "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2566,
+   "shape": [
+    [
+     55.247347,
+     25.064997
+    ],
+    [
+     55.247082,
+     25.064724
+    ],
+    [
+     55.246832,
+     25.064726
+    ],
+    [
+     55.246835,
+     25.064822
+    ],
+    [
+     55.246866,
+     25.064822
+    ],
+    [
+     55.246867,
+     25.064901
+    ],
+    [
+     55.246981,
+     25.064899
+    ],
+    [
+     55.247212,
+     25.065112
+    ],
+    [
+     55.247347,
+     25.064997
+    ]
+   ],
+   "area_m2": 1080,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1492079522",
+   "source_name": null,
+   "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2587,
+   "shape": [
+    [
+     55.23611,
+     25.062063
+    ],
+    [
+     55.237241,
+     25.062199
+    ],
+    [
+     55.23729,
+     25.061757
+    ],
+    [
+     55.237023,
+     25.061468
+    ],
+    [
+     55.236289,
+     25.061522
+    ],
+    [
+     55.236021,
+     25.061576
+    ],
+    [
+     55.23611,
+     25.062063
+    ]
+   ],
+   "area_m2": 8115,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.236983%2C25.061865%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2608,
+   "shape": [
+    [
+     55.245751,
+     25.064526
+    ],
+    [
+     55.246405,
+     25.064526
+    ],
+    [
+     55.246395,
+     25.063823
+    ],
+    [
+     55.245751,
+     25.063823
+    ],
+    [
+     55.245751,
+     25.064526
+    ]
+   ],
+   "area_m2": 5100,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.246068%2C25.064346%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2613,
+   "shape": [
+    [
+     55.235788,
+     25.067529
+    ],
+    [
+     55.2367,
+     25.067511
+    ],
+    [
+     55.236889,
+     25.06724
+    ],
+    [
+     55.236224,
+     25.066879
+    ],
+    [
+     55.235788,
+     25.067529
+    ]
+   ],
+   "area_m2": 4658,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.236502%2C25.067159%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2621,
+   "shape": [
+    [
+     55.272979,
+     25.183287
+    ],
+    [
+     55.273072,
+     25.183267
+    ],
+    [
+     55.273101,
+     25.183295
+    ],
+    [
+     55.273382,
+     25.183293
+    ],
+    [
+     55.273405,
+     25.183268
+    ],
+    [
+     55.273483,
+     25.183285
+    ],
+    [
+     55.273396,
+     25.182872
+    ],
+    [
+     55.273044,
+     25.182875
+    ],
+    [
+     55.272979,
+     25.183287
+    ]
+   ],
+   "area_m2": 1976,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1529316673",
+   "source_name": "Eywa",
+   "source_date": "2026-06-26",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2624,
+   "shape": [
+    [
+     55.122646,
+     25.018616
+    ],
+    [
+     55.122606,
+     25.018092
+    ],
+    [
+     55.122498,
+     25.018103
+    ],
+    [
+     55.122062,
+     25.018146
+    ],
+    [
+     55.122063,
+     25.018201
+    ],
+    [
+     55.122073,
+     25.018582
+    ],
+    [
+     55.122074,
+     25.01862
+    ],
+    [
+     55.122646,
+     25.018616
+    ]
+   ],
+   "area_m2": 3122,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1585900745",
+   "source_name": "Azizi amber",
+   "source_date": "2026-11-28",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2632,
+   "shape": [
+    [
+     55.236641,
+     25.068129
+    ],
+    [
+     55.237513,
+     25.068129
+    ],
+    [
+     55.237513,
+     25.067507
+    ],
+    [
+     55.23672,
+     25.067507
+    ],
+    [
+     55.236641,
+     25.067606
+    ],
+    [
+     55.236641,
+     25.068129
+    ]
+   ],
+   "area_m2": 6019,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.237325%2C25.067633%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2651,
+   "shape": [
+    [
+     55.231437,
+     25.064812
+    ],
+    [
+     55.23158,
+     25.064698
+    ],
+    [
+     55.231529,
+     25.064646
+    ],
+    [
+     55.231381,
+     25.064494
+    ],
+    [
+     55.231678,
+     25.064257
+    ],
+    [
+     55.231616,
+     25.064194
+    ],
+    [
+     55.231432,
+     25.064174
+    ],
+    [
+     55.231042,
+     25.064485
+    ],
+    [
+     55.23108,
+     25.064525
+    ],
+    [
+     55.231124,
+     25.06449
+    ],
+    [
+     55.231437,
+     25.064812
+    ]
+   ],
+   "area_m2": 1898,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1491454426",
+   "source_name": null,
+   "source_date": "2026-03-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2669,
+   "shape": [
+    [
+     55.247309,
+     25.064672
+    ],
+    [
+     55.247636,
+     25.064915
+    ],
+    [
+     55.248419,
+     25.064897
+    ],
+    [
+     55.248419,
+     25.064158
+    ],
+    [
+     55.248251,
+     25.064013
+    ],
+    [
+     55.247309,
+     25.064013
+    ],
+    [
+     55.247309,
+     25.064672
+    ]
+   ],
+   "area_m2": 10532,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.247854%2C25.064356%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2702,
+   "shape": [
+    [
+     55.236488,
+     25.057765
+    ],
+    [
+     55.237183,
+     25.058081
+    ],
+    [
+     55.237589,
+     25.05726
+    ],
+    [
+     55.237242,
+     25.05699
+    ],
+    [
+     55.237093,
+     25.05699
+    ],
+    [
+     55.236449,
+     25.057513
+    ],
+    [
+     55.236488,
+     25.057765
+    ]
+   ],
+   "area_m2": 8214,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.237014%2C25.057585%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2721,
+   "shape": [
+    [
+     55.157351,
+     25.02622
+    ],
+    [
+     55.157748,
+     25.025913
+    ],
+    [
+     55.157391,
+     25.025507
+    ],
+    [
+     55.156975,
+     25.025805
+    ],
+    [
+     55.157351,
+     25.02622
+    ]
+   ],
+   "area_m2": 3105,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.157282%2C25.025877%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2744,
+   "shape": [
+    [
+     55.151111,
+     25.030797
+    ],
+    [
+     55.151467,
+     25.030545
+    ],
+    [
+     55.151061,
+     25.030076
+    ],
+    [
+     55.150684,
+     25.030328
+    ],
+    [
+     55.151111,
+     25.030797
+    ]
+   ],
+   "area_m2": 3095,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.15117%2C25.03059%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2748,
+   "shape": [
+    [
+     55.148178,
+     25.032242
+    ],
+    [
+     55.147853,
+     25.032478
+    ],
+    [
+     55.148215,
+     25.032887
+    ],
+    [
+     55.148539,
+     25.03265
+    ],
+    [
+     55.148178,
+     25.032242
+    ]
+   ],
+   "area_m2": 2438,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1353327897",
+   "source_name": null,
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2749,
+   "shape": [
+    [
+     55.14781,
+     25.032483
+    ],
+    [
+     55.147452,
+     25.032749
+    ],
+    [
+     55.14782,
+     25.033155
+    ],
+    [
+     55.148177,
+     25.032889
+    ],
+    [
+     55.14781,
+     25.032483
+    ]
+   ],
+   "area_m2": 2716,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1353327898",
+   "source_name": null,
+   "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2814,
+   "shape": [
+    [
+     55.230178,
+     25.064628
+    ],
+    [
+     55.230485,
+     25.064397
+    ],
+    [
+     55.230334,
+     25.064233
+    ],
+    [
+     55.230166,
+     25.06436
+    ],
+    [
+     55.229894,
+     25.064063
+    ],
+    [
+     55.229921,
+     25.063843
+    ],
+    [
+     55.229998,
+     25.063787
+    ],
+    [
+     55.230125,
+     25.06393
+    ],
+    [
+     55.230274,
+     25.063821
+    ],
+    [
+     55.230029,
+     25.063546
+    ],
+    [
+     55.229751,
+     25.063748
+    ],
+    [
+     55.229733,
+     25.064144
+    ],
+    [
+     55.230178,
+     25.064628
+    ]
+   ],
+   "area_m2": 3340,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1491454428",
+   "source_name": null,
+   "source_date": "2026-03-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2815,
+   "shape": [
+    [
+     55.265183,
+     25.180661
+    ],
+    [
+     55.265288,
+     25.181173
+    ],
+    [
+     55.265667,
+     25.181105
+    ],
+    [
+     55.265659,
+     25.181062
+    ],
+    [
+     55.2657,
+     25.181055
+    ],
+    [
+     55.26562,
+     25.180644
+    ],
+    [
+     55.265578,
+     25.18065
+    ],
+    [
+     55.265568,
+     25.180598
+    ],
+    [
+     55.265501,
+     25.180608
+    ],
+    [
+     55.265312,
+     25.18064
+    ],
+    [
+     55.265183,
+     25.180661
+    ]
+   ],
+   "area_m2": 2446,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1529540614",
+   "source_name": "The Quayside",
+   "source_date": "2026-06-15",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2818,
+   "shape": [
+    [
+     55.142664,
+     25.03497
+    ],
+    [
+     55.14313,
+     25.034672
+    ],
+    [
+     55.142951,
+     25.034428
+    ],
+    [
+     55.142475,
+     25.034789
+    ],
+    [
+     55.142664,
+     25.03497
+    ]
+   ],
+   "area_m2": 1797,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.142763%2C25.034672%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2831,
+   "shape": [
+    [
+     55.239102,
+     25.056573
+    ],
+    [
+     55.239281,
+     25.056717
+    ],
+    [
+     55.239568,
+     25.056501
+    ],
+    [
+     55.239796,
+     25.056185
+    ],
+    [
+     55.239915,
+     25.055896
+    ],
+    [
+     55.239796,
+     25.055716
+    ],
+    [
+     55.23935,
+     25.055689
+    ],
+    [
+     55.239301,
+     25.056068
+    ],
+    [
+     55.239102,
+     25.056573
+    ]
+   ],
+   "area_m2": 5267,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.239717%2C25.05623%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": false,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2863,
+   "shape": [
+    [
+     55.138246,
+     25.018569
+    ],
+    [
+     55.139356,
+     25.018605
+    ],
+    [
+     55.139356,
+     25.017757
+    ],
+    [
+     55.138593,
+     25.017703
+    ],
+    [
+     55.138285,
+     25.017856
+    ],
+    [
+     55.138246,
+     25.018569
+    ]
+   ],
+   "area_m2": 10256,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138791%2C25.018235%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2900,
+   "shape": [
+    [
+     55.142857,
+     25.035076
+    ],
+    [
+     55.143204,
+     25.035437
+    ],
+    [
+     55.14359,
+     25.035202
+    ],
+    [
+     55.143243,
+     25.034796
+    ],
+    [
+     55.142857,
+     25.035076
+    ]
+   ],
+   "area_m2": 2654,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.143263%2C25.035121%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": false,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2911,
+   "shape": [
+    [
+     55.145031,
+     25.034562
+    ],
+    [
+     55.145497,
+     25.034445
+    ],
+    [
+     55.145249,
+     25.033885
+    ],
+    [
+     55.144803,
+     25.03403
+    ],
+    [
+     55.145031,
+     25.034562
+    ]
+   ],
+   "area_m2": 3132,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14514%2C25.03421%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2936,
+   "shape": [
+    [
+     55.146075,
+     25.033585
+    ],
+    [
+     55.145666,
+     25.033773
+    ],
+    [
+     55.145955,
+     25.034288
+    ],
+    [
+     55.146364,
+     25.0341
+    ],
+    [
+     55.146075,
+     25.033585
+    ]
+   ],
+   "area_m2": 2962,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1058516180",
+   "source_name": null,
+   "source_date": "2022-05-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2938,
+   "shape": [
+    [
+     55.239098,
+     25.06812
+    ],
+    [
+     55.240079,
+     25.06812
+    ],
+    [
+     55.240079,
+     25.067507
+    ],
+    [
+     55.239098,
+     25.067507
+    ],
+    [
+     55.239098,
+     25.06812
+    ]
+   ],
+   "area_m2": 6722,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.239643%2C25.068012%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2951,
+   "shape": [
+    [
+     55.140059,
+     25.028132
+    ],
+    [
+     55.140584,
+     25.028132
+    ],
+    [
+     55.140584,
+     25.027022
+    ],
+    [
+     55.140059,
+     25.027022
+    ],
+    [
+     55.140059,
+     25.028132
+    ]
+   ],
+   "area_m2": 6516,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140257%2C25.027437%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2988,
+   "shape": [
+    [
+     55.140105,
+     25.022614
+    ],
+    [
+     55.14066,
+     25.022614
+    ],
+    [
+     55.14066,
+     25.02228
+    ],
+    [
+     55.140105,
+     25.02228
+    ],
+    [
+     55.140105,
+     25.022614
+    ]
+   ],
+   "area_m2": 2073,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140333%2C25.022515%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2991,
+   "shape": [
+    [
+     55.194326,
+     25.043269
+    ],
+    [
+     55.194173,
+     25.043614
+    ],
+    [
+     55.194235,
+     25.043639
+    ],
+    [
+     55.1944,
+     25.043712
+    ],
+    [
+     55.194477,
+     25.043754
+    ],
+    [
+     55.194662,
+     25.043412
+    ],
+    [
+     55.194494,
+     25.043335
+    ],
+    [
+     55.194326,
+     25.043269
+    ]
+   ],
+   "area_m2": 1493,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1571554227",
+   "source_name": "W1nner Tower",
+   "source_date": "2026-10-27",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3005,
+   "shape": [
+    [
+     55.140157,
+     25.020902
+    ],
+    [
+     55.140702,
+     25.020902
+    ],
+    [
+     55.140712,
+     25.02056
+    ],
+    [
+     55.140157,
+     25.02056
+    ],
+    [
+     55.140157,
+     25.020902
+    ]
+   ],
+   "area_m2": 2103,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140405%2C25.020695%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3020,
+   "shape": [
+    [
+     55.127212,
+     25.018407
+    ],
+    [
+     55.127886,
+     25.018407
+    ],
+    [
+     55.127886,
+     25.017839
+    ],
+    [
+     55.127212,
+     25.017839
+    ],
+    [
+     55.127212,
+     25.018407
+    ]
+   ],
+   "area_m2": 4281,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.12745%2C25.0182%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3041,
+   "shape": [
+    [
+     55.271511,
+     25.177335
+    ],
+    [
+     55.271174,
+     25.177588
+    ],
+    [
+     55.271205,
+     25.177623
+    ],
+    [
+     55.271213,
+     25.177631
+    ],
+    [
+     55.271188,
+     25.177652
+    ],
+    [
+     55.271187,
+     25.177657
+    ],
+    [
+     55.271308,
+     25.177776
+    ],
+    [
+     55.271314,
+     25.177776
+    ],
+    [
+     55.271331,
+     25.177763
+    ],
+    [
+     55.271368,
+     25.177799
+    ],
+    [
+     55.271433,
+     25.177803
+    ],
+    [
+     55.271707,
+     25.177591
+    ],
+    [
+     55.271705,
+     25.177538
+    ],
+    [
+     55.271511,
+     25.177335
+    ]
+   ],
+   "area_m2": 1587,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1530057093",
+   "source_name": "Urban Life",
+   "source_date": "2026-06-16",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3047,
+   "shape": [
+    [
+     55.138768,
+     25.031784
+    ],
+    [
+     55.139253,
+     25.031666
+    ],
+    [
+     55.139174,
+     25.031314
+    ],
+    [
+     55.138668,
+     25.031423
+    ],
+    [
+     55.138768,
+     25.031784
+    ]
+   ],
+   "area_m2": 2089,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138946%2C25.031567%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3068,
+   "shape": [
+    [
+     55.127927,
+     25.018401
+    ],
+    [
+     55.128432,
+     25.018401
+    ],
+    [
+     55.128432,
+     25.017832
+    ],
+    [
+     55.127927,
+     25.017832
+    ],
+    [
+     55.127927,
+     25.018401
+    ]
+   ],
+   "area_m2": 3213,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.128135%2C25.018121%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3069,
+   "shape": [
+    [
+     55.154099,
+     25.021014
+    ],
+    [
+     55.154495,
+     25.021105
+    ],
+    [
+     55.154634,
+     25.020572
+    ],
+    [
+     55.154218,
+     25.0205
+    ],
+    [
+     55.154099,
+     25.021014
+    ]
+   ],
+   "area_m2": 2494,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.154426%2C25.02087%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3109,
+   "shape": [
+    [
+     55.136041,
+     25.039554
+    ],
+    [
+     55.136368,
+     25.039879
+    ],
+    [
+     55.136874,
+     25.039482
+    ],
+    [
+     55.136537,
+     25.039112
+    ],
+    [
+     55.136041,
+     25.039554
+    ]
+   ],
+   "area_m2": 3504,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.136398%2C25.0395%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3151,
+   "shape": [
+    [
+     55.138624,
+     25.02651
+    ],
+    [
+     55.139159,
+     25.02651
+    ],
+    [
+     55.139159,
+     25.026149
+    ],
+    [
+     55.138624,
+     25.026149
+    ],
+    [
+     55.138624,
+     25.02651
+    ]
+   ],
+   "area_m2": 2159,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138862%2C25.02642%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3163,
+   "shape": [
+    [
+     55.23325,
+     25.067729
+    ],
+    [
+     55.233002,
+     25.067566
+    ],
+    [
+     55.232655,
+     25.067232
+    ],
+    [
+     55.232487,
+     25.067016
+    ],
+    [
+     55.233211,
+     25.066529
+    ],
+    [
+     55.233925,
+     25.067205
+    ],
+    [
+     55.23325,
+     25.067729
+    ]
+   ],
+   "area_m2": 10001,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.233052%2C25.067485%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3191,
+   "shape": [
+    [
+     55.139248,
+     25.039877
+    ],
+    [
+     55.139555,
+     25.03966
+    ],
+    [
+     55.139158,
+     25.039264
+    ],
+    [
+     55.138871,
+     25.039471
+    ],
+    [
+     55.139248,
+     25.039877
+    ]
+   ],
+   "area_m2": 2249,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.139198%2C25.039471%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3203,
+   "shape": [
+    [
+     55.139954,
+     25.0385
+    ],
+    [
+     55.14044,
+     25.038762
+    ],
+    [
+     55.140718,
+     25.038329
+    ],
+    [
+     55.140252,
+     25.038103
+    ],
+    [
+     55.139954,
+     25.0385
+    ]
+   ],
+   "area_m2": 2994,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140311%2C25.038419%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3242,
+   "shape": [
+    [
+     55.136442,
+     25.01847
+    ],
+    [
+     55.137156,
+     25.018479
+    ],
+    [
+     55.137185,
+     25.017956
+    ],
+    [
+     55.136462,
+     25.017929
+    ],
+    [
+     55.136442,
+     25.01847
+    ]
+   ],
+   "area_m2": 4279,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.13665%2C25.018091%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3300,
+   "shape": [
+    [
+     55.140907,
+     25.037141
+    ],
+    [
+     55.141601,
+     25.037041
+    ],
+    [
+     55.141968,
+     25.036599
+    ],
+    [
+     55.141621,
+     25.036239
+    ],
+    [
+     55.141145,
+     25.036744
+    ],
+    [
+     55.140907,
+     25.037141
+    ]
+   ],
+   "area_m2": 5081,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.141472%2C25.036834%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3327,
+   "shape": [
+    [
+     55.24257,
+     25.063497
+    ],
+    [
+     55.242788,
+     25.063001
+    ],
+    [
+     55.242222,
+     25.062676
+    ],
+    [
+     55.241895,
+     25.063109
+    ],
+    [
+     55.24257,
+     25.063497
+    ]
+   ],
+   "area_m2": 4308,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.242391%2C25.063163%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3335,
+   "shape": [
+    [
+     55.13826,
+     25.040695
+    ],
+    [
+     55.138647,
+     25.040388
+    ],
+    [
+     55.13829,
+     25.039955
+    ],
+    [
+     55.137893,
+     25.040271
+    ],
+    [
+     55.13826,
+     25.040695
+    ]
+   ],
+   "area_m2": 3139,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.1383%2C25.040361%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3400,
+   "shape": [
+    [
+     55.133036,
+     25.018375
+    ],
+    [
+     55.133898,
+     25.018393
+    ],
+    [
+     55.133908,
+     25.01787
+    ],
+    [
+     55.133056,
+     25.017824
+    ],
+    [
+     55.133036,
+     25.018375
+    ]
+   ],
+   "area_m2": 5151,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.133343%2C25.018068%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3412,
+   "shape": [
+    [
+     55.126832,
+     25.018422
+    ],
+    [
+     55.127159,
+     25.018422
+    ],
+    [
+     55.127159,
+     25.017845
+    ],
+    [
+     55.126832,
+     25.017845
+    ],
+    [
+     55.126832,
+     25.018422
+    ]
+   ],
+   "area_m2": 2110,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.12703%2C25.017998%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3419,
+   "shape": [
+    [
+     55.150373,
+     25.03135
+    ],
+    [
+     55.150729,
+     25.031089
+    ],
+    [
+     55.150303,
+     25.030629
+    ],
+    [
+     55.149936,
+     25.030881
+    ],
+    [
+     55.150373,
+     25.03135
+    ]
+   ],
+   "area_m2": 3115,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.150323%2C25.031206%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3421,
+   "shape": [
+    [
+     55.241629,
+     25.0646
+    ],
+    [
+     55.242264,
+     25.06451
+    ],
+    [
+     55.242254,
+     25.064267
+    ],
+    [
+     55.242036,
+     25.063626
+    ],
+    [
+     55.241441,
+     25.063816
+    ],
+    [
+     55.24157,
+     25.064176
+    ],
+    [
+     55.241629,
+     25.0646
+    ]
+   ],
+   "area_m2": 6132,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.241897%2C25.063996%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3434,
+   "shape": [
+    [
+     55.140107,
+     25.02193
+    ],
+    [
+     55.140662,
+     25.02193
+    ],
+    [
+     55.140652,
+     25.021578
+    ],
+    [
+     55.140117,
+     25.021578
+    ],
+    [
+     55.140107,
+     25.02193
+    ]
+   ],
+   "area_m2": 2145,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140464%2C25.021623%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3448,
+   "shape": [
+    [
+     55.140075,
+     25.026507
+    ],
+    [
+     55.14061,
+     25.026507
+    ],
+    [
+     55.14061,
+     25.026037
+    ],
+    [
+     55.140085,
+     25.026037
+    ],
+    [
+     55.140075,
+     25.026507
+    ]
+   ],
+   "area_m2": 2785,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140313%2C25.026263%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": false,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3485,
+   "shape": [
+    [
+     55.150725,
+     25.031085
+    ],
+    [
+     55.151101,
+     25.030796
+    ],
+    [
+     55.150675,
+     25.030318
+    ],
+    [
+     55.150298,
+     25.030625
+    ],
+    [
+     55.150725,
+     25.031085
+    ]
+   ],
+   "area_m2": 3395,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.150675%2C25.030778%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3494,
+   "shape": [
+    [
+     55.231945,
+     25.064162
+    ],
+    [
+     55.232461,
+     25.064171
+    ],
+    [
+     55.232779,
+     25.063882
+    ],
+    [
+     55.232322,
+     25.063413
+    ],
+    [
+     55.231836,
+     25.063819
+    ],
+    [
+     55.231836,
+     25.064
+    ],
+    [
+     55.231945,
+     25.064162
+    ]
+   ],
+   "area_m2": 5040,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.232124%2C25.064108%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3509,
+   "shape": [
+    [
+     55.14802,
+     25.020111
+    ],
+    [
+     55.148427,
+     25.020183
+    ],
+    [
+     55.148506,
+     25.019641
+    ],
+    [
+     55.148109,
+     25.019623
+    ],
+    [
+     55.14802,
+     25.020111
+    ]
+   ],
+   "area_m2": 2357,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.148258%2C25.019894%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3511,
+   "shape": [
+    [
+     55.154064,
+     25.021006
+    ],
+    [
+     55.153698,
+     25.020926
+    ],
+    [
+     55.153825,
+     25.020419
+    ],
+    [
+     55.154205,
+     25.020505
+    ],
+    [
+     55.154064,
+     25.021006
+    ]
+   ],
+   "area_m2": 2226,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1471619861",
+   "source_name": "Celeste Heights By Zimaya Properties",
+   "source_date": "2026-02-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3551,
+   "shape": [
+    [
+     55.14462,
+     25.034741
+    ],
+    [
+     55.145017,
+     25.03456
+    ],
+    [
+     55.144759,
+     25.034028
+    ],
+    [
+     55.144343,
+     25.0342
+    ],
+    [
+     55.14462,
+     25.034741
+    ]
+   ],
+   "area_m2": 2966,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14464%2C25.03438%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": false,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3723,
+   "shape": [
+    [
+     55.235246,
+     25.067312
+    ],
+    [
+     55.235405,
+     25.067412
+    ],
+    [
+     55.235821,
+     25.066654
+    ],
+    [
+     55.235623,
+     25.066473
+    ],
+    [
+     55.235375,
+     25.066158
+    ],
+    [
+     55.235295,
+     25.06586
+    ],
+    [
+     55.234363,
+     25.066031
+    ],
+    [
+     55.234562,
+     25.066591
+    ],
+    [
+     55.235246,
+     25.067312
+    ]
+   ],
+   "area_m2": 13628,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.235345%2C25.066744%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": false,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3772,
+   "shape": [
+    [
+     55.243544,
+     25.064459
+    ],
+    [
+     55.244229,
+     25.064459
+    ],
+    [
+     55.244229,
+     25.063873
+    ],
+    [
+     55.243544,
+     25.063819
+    ],
+    [
+     55.243544,
+     25.064459
+    ]
+   ],
+   "area_m2": 4694,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.243951%2C25.064252%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3782,
+   "shape": [
+    [
+     55.155671,
+     25.022305
+    ],
+    [
+     55.156157,
+     25.021944
+    ],
+    [
+     55.155959,
+     25.021763
+    ],
+    [
+     55.155503,
+     25.022115
+    ],
+    [
+     55.155671,
+     25.022305
+    ]
+   ],
+   "area_m2": 1706,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.15582%2C25.022016%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3797,
+   "shape": [
+    [
+     55.231165,
+     25.063476
+    ],
+    [
+     55.23178,
+     25.062971
+    ],
+    [
+     55.231324,
+     25.062502
+    ],
+    [
+     55.230739,
+     25.062998
+    ],
+    [
+     55.231165,
+     25.063476
+    ]
+   ],
+   "area_m2": 5643,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.231215%2C25.062935%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": false,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3826,
+   "shape": [
+    [
+     55.140012,
+     25.029671
+    ],
+    [
+     55.140528,
+     25.029671
+    ],
+    [
+     55.140528,
+     25.029347
+    ],
+    [
+     55.140012,
+     25.029347
+    ],
+    [
+     55.140012,
+     25.029671
+    ]
+   ],
+   "area_m2": 1869,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14029%2C25.029491%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3831,
+   "shape": [
+    [
+     55.138711,
+     25.020389
+    ],
+    [
+     55.139237,
+     25.020389
+    ],
+    [
+     55.139237,
+     25.020074
+    ],
+    [
+     55.138711,
+     25.020074
+    ],
+    [
+     55.138711,
+     25.020389
+    ]
+   ],
+   "area_m2": 1853,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138979%2C25.020209%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4012,
+   "shape": [
+    [
+     55.138583,
+     25.029971
+    ],
+    [
+     55.139109,
+     25.029971
+    ],
+    [
+     55.139109,
+     25.029638
+    ],
+    [
+     55.138583,
+     25.029638
+    ],
+    [
+     55.138583,
+     25.029971
+    ]
+   ],
+   "area_m2": 1958,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.13895%2C25.0298%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4105,
+   "shape": [
+    [
+     55.233965,
+     25.067182
+    ],
+    [
+     55.234659,
+     25.066758
+    ],
+    [
+     55.23456,
+     25.066596
+    ],
+    [
+     55.234362,
+     25.066037
+    ],
+    [
+     55.233568,
+     25.066154
+    ],
+    [
+     55.233271,
+     25.066461
+    ],
+    [
+     55.233965,
+     25.067182
+    ]
+   ],
+   "area_m2": 10579,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.233945%2C25.066551%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4130,
+   "shape": [
+    [
+     55.138529,
+     25.029286
+    ],
+    [
+     55.139114,
+     25.029286
+    ],
+    [
+     55.139114,
+     25.028971
+    ],
+    [
+     55.138529,
+     25.028971
+    ],
+    [
+     55.138529,
+     25.029286
+    ]
+   ],
+   "area_m2": 2060,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138856%2C25.029151%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4488,
+   "shape": [
+    [
+     55.138563,
+     25.030959
+    ],
+    [
+     55.139129,
+     25.030923
+    ],
+    [
+     55.139129,
+     25.030607
+    ],
+    [
+     55.138563,
+     25.030607
+    ],
+    [
+     55.138563,
+     25.030959
+    ]
+   ],
+   "area_m2": 2114,
+   "method": "traced",
+   "drawn_by": "Team Origin, traced from an Esri satellite photo",
+   "source": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138841%2C25.030851%2C18",
+   "source_name": null,
+   "source_date": "2025-11-23",
+   "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  }
+ ]
+}

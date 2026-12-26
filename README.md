@@ -10,7 +10,7 @@ Milestone gives off-plan buyers in Dubai a second opinion on construction progre
 - **Area timelines** with one Sentinel-2 image a month since 2016, where cloud allows.
 - **A data pipeline** that takes a new DLD file, updates every area, and stops if a check fails.
 
-Positions are points, not plot boundaries. Projects whose position is not proven are listed without a pin. Progress is what DLD reports, not a satellite estimate. There is no construction-stage model or completion forecast yet.
+Positions are points, not plot boundaries. 125 projects also have an outline, from OpenStreetMap or traced from dated satellite photos. It is not a legal boundary either. Projects whose position is not proven are listed without a pin. Progress is what DLD reports, not a satellite estimate. There is no construction-stage model or completion forecast yet.
 
 ## Open the site
 
@@ -40,6 +40,7 @@ Then open [the local site](http://127.0.0.1:4861/demo.html). The map photos load
 | Folder | What it holds |
 |---|---|
 | `Demo/` | The site template, the builder, the pipeline and the tests |
+| `features/` | One folder for each team feature. Start from `features/example/` |
 | `Data/` | Project records, positions and monthly satellite measurements. `researched-positions.json` also holds points still waiting for a check |
 | `Images/Satellite/` | Monthly Sentinel-2 image sheets for each area |
 | `october-demo/` | The earlier eight-project demo and the proof-of-concept slides, unchanged. Run its scripts from inside that folder |
@@ -52,9 +53,14 @@ Then open [the local site](http://127.0.0.1:4861/demo.html). The map photos load
 pip install -r requirements.txt
 python -X utf8 Demo/test_pipeline.py
 python -X utf8 Demo/test_update_page.py
+python -X utf8 Demo/test_features.py
 ```
 
 Without the team's database, 13 of the pipeline tests are skipped.
+
+## Working on this project
+
+Never commit or push to `main`. Work on your own branch and open a pull request. It is merged only after the tests pass and a teammate approves it. The [team work guide](TEAM-WORK-GUIDE.md) has the steps and who owns what.
 
 ## Prototype
 
