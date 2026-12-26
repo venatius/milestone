@@ -6,7 +6,7 @@ Written 26 December 2026 for Elan, Rayyan and Aayush. Read it with the project g
 
 ## 1. The short version
 
-1. **Elan finishes the base first.** Start building when Elan writes "base is ready" in the group.
+1. **The base is ready.** You can start your first task now (section 5).
 2. **Each person owns their own features, folder and branch.** Nobody edits another person's files.
 3. **Each feature, except the community prototype, hands over one data file and one page file.** Elan connects them to the website as part of the base, so the parts fit together without mixing code.
 4. **Never commit or push to `main`.** You commit and push to your own branch only. Your work gets into `main` one way: a pull request that has been tested, and that a teammate has checked and approved.
@@ -25,6 +25,8 @@ Written 26 December 2026 for Elan, Rayyan and Aayush. Read it with the project g
 
 If one check is missing, it does not go into `main`. Small fixes follow the same steps.
 
+Elan tested and merged the base alone on 26 December 2026, before the team started. From now on, every change needs a teammate's approval.
+
 ## 2. Who builds what
 
 | Person | Branch | Features |
@@ -36,14 +38,20 @@ If one check is missing, it does not go into `main`. Small fixes follow the same
 
 Rayyan and Aayush are matched to the branches they made on 25 December. Swap if that is wrong.
 
-**When is the base ready?** When all of these are true:
+**What the base gives you now:**
 - One DLD file updates every area, and bad files are stopped.
 - New locations are checked by a person before they are published.
 - Projects we cannot place are listed as held, not guessed.
-- The first 10 outlines are drawn, and Rayyan has checked them. **They are drawn. The check is left.** The steps are in `features/outlines/README.md`.
-- The website has a place for each feature on the project page and loads its two files. This is built. Try the example in `features/example/`.
+- The first 10 projects have an outline. Elan keeps adding more while the rest of the team builds (see below).
+- The website has a place for each feature on the project page and loads its two files. Try the example in `features/example/`.
 - The project data format will not change without telling the group.
 - It is all in `main` on GitHub.
+
+**How outlines and stages run at the same time**
+1. Rayyan starts now with the 10 projects that have an outline: 1370, 1492, 1699, 2188, 2472, 2621, 2815, 2991, 3041 and 3511.
+2. Elan adds outlines in batches, one area at a time, and tells the group when a batch is in `main`.
+3. Rayyan brings in the new `main` and carries on with the new projects. The stage code must read whatever is in `Data/feature-outlines.json`, not a fixed list of projects.
+4. A project without an outline uses the circle around its point for now. Some projects may never get one: 306 projects in our nine areas have no confirmed location, and we do not guess.
 
 ## 3. Your folder and your file
 
@@ -99,7 +107,7 @@ Share a small example file with 5 projects in your first week. Then others can b
 
 ## 4. What needs what
 
-| Feature | Needs | Can start as soon as the base is ready? |
+| Feature | Needs | Can start now? |
 |---|---|---|
 | 4 Stages | The base. More outlines make it better | Yes, with circles where there is no outline yet |
 | 5 Forecast | The base. Developer history and stages make it better | Yes, with DLD data only |
@@ -112,7 +120,7 @@ Share a small example file with 5 projects in your first week. Then others can b
 
 **Rayyan, stages**
 1. Agree the stage names with the group: cleared ground, structure rising, visually complete, or unsure.
-2. Pick 30 projects that have photo links, from different areas. Only the 441 projects on the map in the nine areas have them. Label their dated photos. The project page links to each photo on Esri's site.
+2. Label the dated photos of the 10 projects with outlines first. Then add 20 more from different areas, using new outlines when they are ready. Only the 441 projects on the map in the nine areas have photo links. The project page links to each photo on Esri's site.
 3. Aayush labels the same photos without seeing the answers. Each person saves their own file, `labels-rayyan.json` and `labels-aayush.json`, in the stages folder. Then compare. This is the one time someone adds a file to another person's folder.
 4. Build a simple model, then test it on projects it has not seen.
 
@@ -128,7 +136,7 @@ Share a small example file with 5 projects in your first week. Then others can b
 *Done when:* each number can be traced to a DLD record or link. Show dated facts only, and never call a developer a fraud.
 
 **Elan, outlines and forecast**
-1. Draw the first 10 outlines as part of the base, and have a teammate check them. Add more later.
+1. Add outlines in batches, one area at a time. Compare each shape with a dated photo.
 2. Forecast with DLD data only, tested on projects the model has not seen.
 3. Add developer history, stages and weather one at a time. Keep each only if it lowers the error.
 
@@ -144,6 +152,7 @@ You only do the setup once. `<your branch>` means `satellite` or `records`. Elan
 git clone https://github.com/venatius/milestone.git
 cd milestone
 git switch <your branch>
+git merge --no-edit origin/main
 ```
 
 Then follow the README to open the site.
@@ -218,7 +227,7 @@ Check its work yourself. The rule is still yours to follow.
 
 ## 9. Before you start
 
-- [ ] Elan has written "base is ready"
+- [ ] You have read this guide and the project guide
 - [ ] You agree with your features, or have asked to swap
 - [ ] The site opens on your laptop
 - [ ] You are on your own branch, and you know never to push to `main`

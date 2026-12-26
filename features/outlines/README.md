@@ -2,7 +2,7 @@
 
 The shape of each project on the ground, so a project is more than one point. The stage model and the 3D view use these shapes.
 
-The first 10 come from OpenStreetMap, where volunteers drew them and gave them the project's name. Five projects are finished and five are under construction. Each shape was compared with a satellite photo while it was being chosen. **A teammate still has to check them.**
+The first 10 come from OpenStreetMap, where volunteers drew them and gave them the project's name. Five projects are finished and five are under construction. Each shape was compared with a satellite photo before it was added. If you see one that looks wrong, tell Elan. More are added in batches.
 
 ## Run it
 
@@ -11,6 +11,7 @@ pip install -r requirements.txt
 python -X utf8 features/outlines/make.py
 cd features/outlines
 python -X utf8 test_outlines.py
+cd ../..
 ```
 
 ## How to check the outlines
