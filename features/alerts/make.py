@@ -1,4 +1,4 @@
-"""Worth checking: status and end date changes between saved DLD records, one alert for each change."""
+"""Worth checking: status and end date changes between saved DLD records, and planned end dates that have passed."""
 import collections, datetime, json
 from pathlib import Path
 
@@ -48,18 +48,30 @@ def alerts(registry):
     return out
 
 
+def passed(registry):
+    """One record for each project whose end date is before the date of its own DLD record, while DLD still lists it as under construction."""
+    out = []
+    for r in registry['rows']:
+        number, status, due, taken = r[0], r[4], r[7], r[18]   # columns, as in features/example/make.py
+        if status == 'ACTIVE' and due and taken and due < taken:
+            out.append(dict(number=number, change='end date passed', old=None, new=due, days_moved=None, date=taken, previous_date=None, source=SOURCE, needs_checking=False))
+    return sorted(out, key=lambda a: a['number'])
+
+
 def kind(a):
     """The alert type, for the counts."""
+    if a['change'] == 'end date passed': return 'end date passed'
     if a['change'] == 'status': return 'status changed'
     if a['days_moved'] is None: return 'end date, was or is blank'
     return 'end date later' if a['days_moved'] > 0 else 'end date earlier'
 
 
 def main():
-    out = alerts(json.loads((PROJECT/'Data'/'dubai-registry.json').read_text(encoding='utf-8')))
+    registry = json.loads((PROJECT/'Data'/'dubai-registry.json').read_text(encoding='utf-8'))
+    out = alerts(registry)+passed(registry)
     file = PROJECT/'Data'/'feature-alerts.json'
     file.write_text(json.dumps(dict(made_on=datetime.date.today().isoformat(), made_by='features/alerts', projects=out), indent=1, ensure_ascii=False), encoding='utf-8')
-    print(f"Saved {file.name}: {len(out)} alerts for {len({a['number'] for a in out})} projects")
+    print(f"Saved {file.name}: {len(out)} records for {len({a['number'] for a in out})} projects")
     for name, n in sorted(collections.Counter(map(kind, out)).items()): print(f'  {name}: {n}')
     print(f"  needs_checking: {sum(a['needs_checking'] for a in out)}")
 

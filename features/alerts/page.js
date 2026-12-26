@@ -31,37 +31,44 @@ milestone.show('alerts', (box, records, project, tools) => {
     return why;
   };
 
-  const newest = [...records].sort((a, b) => b.date.localeCompare(a.date));
-  // project.snap is the date of this project's own DLD record. Without it we cannot say that a date has passed.
-  const passed = project.status === 'ACTIVE' && project.due && project.snap && project.due < project.snap;
+  const passed = records.find(r => r.change === 'end date passed'); // make.py decides this. new is the end date, date is the DLD record date
+  const newest = records.filter(r => r !== passed).sort((a, b) => b.date.localeCompare(a.date));
   const moved = newest.find(r => isDate(r) && !isBlank(r) && Math.abs(r.days_moved) >= MAIN_MOVE);
   // What comes first: a moved end date, a passed end date (no main change), a blank end date, a status change, then anything smaller.
   const main = moved || (passed ? null : newest.find(isBlank) || newest.find(r => !isDate(r)) || newest[0]);
   const others = newest.filter(r => r !== main);
   const newer = main && newest.some(r => r.change === main.change && r.date > main.date); // then the main change is not the latest value
-  const still = passed && `DLD still listed the project as under construction on ${full(project.snap)}.`;
-  const itsDate = passed && (main && main.new === project.due ? 'This planned end date' : `The planned end date, ${full(project.due)},`); // name the date when it is not the main change
+  const still = passed && `DLD still listed the project as under construction on ${full(passed.date)}.`;
+  const itsDate = passed && (main && main.new === passed.new ? 'This planned end date' : `The planned end date, ${full(passed.new)},`); // name the date when it is not the main change
+  const progress = project.percent == null ? '' : ` DLD last reported ${tools.num(Math.round(project.percent * 10) / 10)}% progress.`;
+  const old = passed && `${+passed.new.slice(0, 4) + 2}${passed.new.slice(4)}` < passed.date; // more than 2 years before the DLD record
+  const advice = (old ? "This date is more than 2 years old, so DLD's record may not be up to date." : "DLD's date may be out of date.")
+    + (others.some(r => r.needs_checking) ? '' : ' Ask the developer for the current one.'); // an unusual change already says who to ask
 
+  // Safe text, with each date kept on one line.
+  const safe = text => tools.esc(text).replace(/\d{1,2} [A-Z][a-z]+ \d{4}/g, '<span class="wc-date">$&</span>');
   const arrow = '<svg class="wc-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg><span class="wc-read"> to </span>';
-  const side = (label, text) => `<div class="wc-side"><span>${label}</span> <b>${tools.esc(text)}</b></div>`;
+  const side = (label, text) => `<div class="wc-side"><span>${label}</span> <b>${safe(text)}</b></div>`;
   const unusual = r => r.needs_checking ? `<p class="note wc-note"><b>Unusual change.</b> ${tools.esc(reasons(r).join(' '))} Ask DLD or the developer to confirm.</p>` : '';
-  const item = r => `<li><span>${isDate(r) ? tools.esc(headline(r)) : 'Status'}: ${tools.esc(value(r, r.old))} <span aria-hidden="true">→</span><span class="wc-read"> to </span> ${tools.esc(value(r, r.new))}</span>
-    <small>${tools.esc(period(r, 'to'))}</small>${unusual(r)}</li>`;
+  const item = r => `<li><span>${isDate(r) ? tools.esc(headline(r)) : 'Status'}: ${safe(value(r, r.old))} <span aria-hidden="true">→</span><span class="wc-read"> to </span> ${safe(value(r, r.new))}</span>
+    <small>${safe(period(r, 'to'))}</small>${unusual(r)}</li>`;
 
   const top = main ? `<h3>${tools.esc(headline(main))}</h3>
     <div class="wc-pair">${side('Before', value(main, main.old))}${arrow}${side(newer ? 'After' : 'Latest', value(main, main.new))}</div>
-    <p><small>${main.days_moved != null && Math.abs(main.days_moved) >= 60 ? tools.esc(exact(main)) + '. ' : ''}Seen between DLD's ${tools.esc(period(main, 'and'))} records.</small></p>
-    ${passed ? `<p class="wc-passed">${tools.esc(`${itsDate} has passed. ${still}`)}</p>` : ''}${unusual(main)}`
-    : `<h3>Planned end date has passed</h3><div class="wc-pair">${side('Planned end date', full(project.due))}</div><p>${tools.esc(still)}</p>`;
+    <p><small>${main.days_moved != null && Math.abs(main.days_moved) >= 60 ? tools.esc(exact(main)) + '. ' : ''}Seen between DLD's ${safe(period(main, 'and'))} records.</small></p>
+    ${passed ? `<p class="wc-passed">${safe(`${itsDate} has passed. ${still}`)}</p>` : ''}${unusual(main)}`
+    : `<h3>Planned end date has passed</h3><div class="wc-pair">${side('Planned end date', full(passed.new))}</div><p>${safe(still + progress)}</p><p class="wc-passed">${safe(advice)}</p>`;
 
   // Sizes in rem follow the visitor's own text size.
   box.innerHTML = `<style>
-    .wc{font-size:.9375rem;line-height:1.5;overflow-wrap:break-word}
+    .wc{container-type:inline-size;font-size:.9375rem;line-height:1.5;overflow-wrap:break-word}
     .wc h3{font-size:1.375rem;line-height:1.25}
     .wc-pair{display:flex;align-items:center;gap:16px;margin:16px 0 12px}
     .wc-side{flex:0 1 15.625rem;white-space:nowrap;border:1px solid #1c2b2733;border-radius:12px;padding:12px 16px}
-    .wc-side span{display:block;font-size:.8125rem;color:var(--soft)}
+    .wc-side>span{display:block;font-size:.8125rem;color:var(--soft)}
     .wc-side b{display:block;font-size:1.125rem;line-height:1.35}
+    .wc-date{white-space:nowrap;font-size:min(1em,10cqi)} /* shrinks only when a whole date is wider than the box */
+    .wc-side .wc-date{font-size:min(1em,(100cqi - 34px)/9.9)}
     .wc-arrow{flex:none;width:1.75rem;height:.875rem;fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
     .wc-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .wc small{font-size:.8125rem;color:var(--soft)}

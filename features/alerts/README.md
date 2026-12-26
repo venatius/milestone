@@ -1,8 +1,8 @@
 # Worth checking
 
-Shows when a project's status or planned end date changed in the Dubai Land Department (DLD) records. The project page leads with one main change, shown as before and latest, and lists any others below it.
+Shows when a project's status or planned end date changed in the Dubai Land Department (DLD) records, or when the planned end date has passed. The project page leads with one main change, shown as before and latest, and lists any others below it.
 
-It reads `changes` in `Data/dubai-registry.json` and writes `Data/feature-alerts.json`. Changes to progress, start date and completion date, and new projects, are left out.
+It reads `changes` and `rows` in `Data/dubai-registry.json` and writes `Data/feature-alerts.json`. Changes to progress, start date and completion date, and new projects, are left out.
 
 ## Run it
 
@@ -24,7 +24,7 @@ On the site, open **DLD data**, search for a project number, such as 3441, and o
 | Field | Meaning |
 |---|---|
 | `number` | DLD project number |
-| `change` | `status` or `end date` |
+| `change` | `status`, `end date` or `end date passed` |
 | `old`, `new` | The values before and after. A blank value is `null` |
 | `days_moved` | Days the end date moved. Below zero is earlier. `null` for a status change or a blank date |
 | `date` | The saved DLD record where we first saw the change, **not the day it happened** |
@@ -32,19 +32,23 @@ On the site, open **DLD data**, search for a project number, such as 3441, and o
 | `source` | Where the values come from |
 | `needs_checking` | `true` when the change is unusual (see below) |
 
+An `end date passed` record is a current fact, not a change. `new` is the end date, `date` is the project's own DLD record date, and `old`, `days_moved` and `previous_date` are `null`. A project has at most one, listed after all the changes.
+
 ## What the page shows
 
 The headline is the first of these that fits:
 
 1. The end date moved by 30 days or more. The latest such move is used.
-2. The planned end date has passed: it is before the date of the project's own DLD record, and DLD still lists the project as under construction. We use the record date, not today's date.
+2. The planned end date has passed: it is before the date of the project's own DLD record, and DLD still lists the project as under construction. We use the record date, not today's date. `make.py` decides this, and `page.js` only reads the record.
 3. A blank end date was filled in, or an end date was removed.
 4. The status changed.
 5. Any smaller change.
 
 All other changes go in **Other changes**, one line each, newest first. If the end date moved by 30 days or more and has also passed, one line under the main change says so.
 
-The length of a move is rounded to months, and the exact days are in small text. Before and latest sit side by side when they fit in the alert box, and under each other when they do not. The text follows the browser's text size.
+A page that leads with a passed end date also shows the progress DLD last reported, and says that DLD's date may be out of date. If the end date is more than 2 years before the DLD record date, it says that instead. It adds "Ask the developer for the current one", unless an unusual change on the page already says who to ask.
+
+The length of a move is rounded to months, and the exact days are in small text. Before and latest sit side by side when they fit in the alert box, and under each other when they do not. The text follows the browser's text size. A date never splits across two lines: it shrinks if the box is too narrow for it.
 
 ## When a change is marked as unusual
 
