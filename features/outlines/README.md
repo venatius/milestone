@@ -2,9 +2,9 @@
 
 The shape of each project on the ground, so a project is more than one point. The stage model and the 3D view use these shapes.
 
-125 projects have one: 78 of the 105 on the map in Al Furjan, 40 of the 42 on the map in Arjan and 7 in other areas. More are added in batches, one area at a time.
+246 projects have one: 78 of the 105 on the map in Al Furjan, 40 of the 42 on the map in Arjan, 124 of the 133 on the map in Business Bay and 4 in other areas. More are added in batches, one area at a time.
 
-- **68 come from OpenStreetMap**, where volunteers drew them. `make.py` lists them.
+- **189 come from OpenStreetMap**, where volunteers drew them. `make.py` lists them.
 - **57 were traced by the team** from dated satellite photos on Esri's Wayback site, because nobody had mapped them. They are in `traced.json`. `certain` is false for the few where some edges were hard to see.
 
 Every shape was compared with the photo of 23 November 2025 before it was added. If one looks wrong, tell Elan.
@@ -15,6 +15,8 @@ These have no outline yet:
 - **Al Furjan, approximate location only:** 1283, 1959, 2257, 2273, 2337, 2338, 2362, 2570, 2667, 3508, 3779, 3844, 3845, 3873, 4356.
 - **Al Furjan, edges not clear:** 1661, 1686, 2261 and 2262 (villa phases), and 1917 (the public shape covers only part of the building).
 - **Arjan:** 4208 is still empty sand. The point for 2115 sits on a school, so its location needs fixing first.
+- **Business Bay, location or match not proven:** 72, 287 and 2568. The points for 621 and 1309 (The Sterling) look shifted onto the building next door.
+- **Business Bay, no shape of their own:** 1726 and 1746 (Aykon City) share one shape. The shape for 3585 does not match the site. 4489 is still empty sand.
 
 ## Run it
 

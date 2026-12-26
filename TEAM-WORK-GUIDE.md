@@ -42,13 +42,13 @@ Rayyan and Aayush are matched to the branches they made on 25 December. Swap if 
 - One DLD file updates every area, and bad files are stopped.
 - New locations are checked by a person before they are published.
 - Projects we cannot place are listed as held, not guessed.
-- 125 projects have an outline: 78 of the 105 on the map in Al Furjan, 40 of the 42 on the map in Arjan and 7 in other areas. Elan keeps adding more while the rest of the team builds (see below).
+- 246 projects have an outline: 78 of the 105 on the map in Al Furjan, 40 of the 42 on the map in Arjan, 124 of the 133 on the map in Business Bay and 4 in other areas. Elan keeps adding more while the rest of the team builds (see below).
 - The website has a place for each feature on the project page and loads its two files. Try the example in `features/example/`.
 - The project data format will not change without telling the group.
 - It is all in `main` on GitHub.
 
 **How outlines and stages run at the same time**
-1. Rayyan starts now with Al Furjan and Arjan, where 118 projects have an outline.
+1. Rayyan starts now with Al Furjan and Arjan, where 118 projects have an outline. Business Bay is ready next, with 124.
 2. Elan adds outlines in batches, one area at a time, and tells the group when a batch is in `main`.
 3. Rayyan brings in the new `main` and carries on with the new projects. The stage code must read whatever is in `Data/feature-outlines.json`, not a fixed list of projects.
 4. A project without an outline uses the circle around its point for now. Some have no outline because the site is still empty sand or the location is only approximate. 306 projects in our nine areas have no confirmed location, and we do not guess.

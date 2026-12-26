@@ -4,6 +4,926 @@
  "licence": "Shapes marked OpenStreetMap are © OpenStreetMap contributors, under the Open Database Licence (ODbL). https://www.openstreetmap.org/copyright",
  "projects": [
   {
+   "number": 19,
+   "shape": [
+    [
+     55.285256,
+     25.190895
+    ],
+    [
+     55.285286,
+     25.190911
+    ],
+    [
+     55.285462,
+     25.191089
+    ],
+    [
+     55.285582,
+     25.191164
+    ],
+    [
+     55.285707,
+     25.19123
+    ],
+    [
+     55.285481,
+     25.191571
+    ],
+    [
+     55.284995,
+     25.191243
+    ],
+    [
+     55.284922,
+     25.191161
+    ],
+    [
+     55.284926,
+     25.191119
+    ],
+    [
+     55.284997,
+     25.19105
+    ],
+    [
+     55.285111,
+     25.190966
+    ],
+    [
+     55.285221,
+     25.190902
+    ],
+    [
+     55.285256,
+     25.190895
+    ]
+   ],
+   "area_m2": 3009,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409868298",
+   "source_name": "B2B Tower",
+   "source_date": "2026-02-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 20,
+   "shape": [
+    [
+     55.262224,
+     25.185258
+    ],
+    [
+     55.262216,
+     25.185277
+    ],
+    [
+     55.262205,
+     25.185302
+    ],
+    [
+     55.262242,
+     25.185335
+    ],
+    [
+     55.262169,
+     25.18537
+    ],
+    [
+     55.262181,
+     25.185389
+    ],
+    [
+     55.262135,
+     25.185408
+    ],
+    [
+     55.262198,
+     25.185535
+    ],
+    [
+     55.261492,
+     25.185835
+    ],
+    [
+     55.261404,
+     25.18561
+    ],
+    [
+     55.261324,
+     25.18539
+    ],
+    [
+     55.261985,
+     25.185124
+    ],
+    [
+     55.262013,
+     25.185189
+    ],
+    [
+     55.262061,
+     25.185168
+    ],
+    [
+     55.262066,
+     25.185199
+    ],
+    [
+     55.262165,
+     25.185178
+    ],
+    [
+     55.262165,
+     25.185249
+    ],
+    [
+     55.262224,
+     25.185258
+    ]
+   ],
+   "area_m2": 4167,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532828992",
+   "source_name": "Park Lane Tower",
+   "source_date": "2026-06-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 22,
+   "shape": [
+    [
+     55.281448,
+     25.187537
+    ],
+    [
+     55.281551,
+     25.187672
+    ],
+    [
+     55.281234,
+     25.187871
+    ],
+    [
+     55.281304,
+     25.187963
+    ],
+    [
+     55.281154,
+     25.188057
+    ],
+    [
+     55.280601,
+     25.187333
+    ],
+    [
+     55.280758,
+     25.187234
+    ],
+    [
+     55.280799,
+     25.187288
+    ],
+    [
+     55.281109,
+     25.187094
+    ],
+    [
+     55.281214,
+     25.187231
+    ],
+    [
+     55.280899,
+     25.187428
+    ],
+    [
+     55.281133,
+     25.187734
+    ],
+    [
+     55.281448,
+     25.187537
+    ]
+   ],
+   "area_m2": 3240,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/813143608",
+   "source_name": "Tamani Art Offices Tower",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 41,
+   "shape": [
+    [
+     55.284734,
+     25.190173
+    ],
+    [
+     55.284634,
+     25.190189
+    ],
+    [
+     55.284614,
+     25.190203
+    ],
+    [
+     55.284585,
+     25.190218
+    ],
+    [
+     55.28453,
+     25.190236
+    ],
+    [
+     55.284481,
+     25.190243
+    ],
+    [
+     55.284443,
+     25.190245
+    ],
+    [
+     55.284408,
+     25.19024
+    ],
+    [
+     55.284295,
+     25.190256
+    ],
+    [
+     55.284284,
+     25.190179
+    ],
+    [
+     55.284323,
+     25.190175
+    ],
+    [
+     55.284303,
+     25.190087
+    ],
+    [
+     55.284255,
+     25.19009
+    ],
+    [
+     55.284242,
+     25.190013
+    ],
+    [
+     55.284334,
+     25.189996
+    ],
+    [
+     55.284354,
+     25.189974
+    ],
+    [
+     55.284386,
+     25.189959
+    ],
+    [
+     55.284431,
+     25.189948
+    ],
+    [
+     55.28447,
+     25.18994
+    ],
+    [
+     55.284518,
+     25.18994
+    ],
+    [
+     55.284564,
+     25.189942
+    ],
+    [
+     55.284675,
+     25.189924
+    ],
+    [
+     55.284691,
+     25.190005
+    ],
+    [
+     55.284651,
+     25.190012
+    ],
+    [
+     55.284674,
+     25.190103
+    ],
+    [
+     55.28472,
+     25.190098
+    ],
+    [
+     55.284734,
+     25.190173
+    ]
+   ],
+   "area_m2": 1256,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853098",
+   "source_name": "Fifty One Business Bay Tower",
+   "source_date": "2026-02-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 44,
+   "shape": [
+    [
+     55.276775,
+     25.185452
+    ],
+    [
+     55.277168,
+     25.185152
+    ],
+    [
+     55.276822,
+     25.184586
+    ],
+    [
+     55.276277,
+     25.18484
+    ],
+    [
+     55.276715,
+     25.185379
+    ],
+    [
+     55.276775,
+     25.185452
+    ]
+   ],
+   "area_m2": 4392,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399903744",
+   "source_name": "The Metropolis",
+   "source_date": "2026-06-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 45,
+   "shape": [
+    [
+     55.261046,
+     25.183941
+    ],
+    [
+     55.261211,
+     25.183885
+    ],
+    [
+     55.260965,
+     25.183293
+    ],
+    [
+     55.260387,
+     25.18349
+    ],
+    [
+     55.260357,
+     25.183549
+    ],
+    [
+     55.260572,
+     25.184067
+    ],
+    [
+     55.260623,
+     25.184085
+    ],
+    [
+     55.260718,
+     25.184053
+    ],
+    [
+     55.260776,
+     25.184092
+    ],
+    [
+     55.260847,
+     25.184108
+    ],
+    [
+     55.260919,
+     25.184099
+    ],
+    [
+     55.26097,
+     25.184075
+    ],
+    [
+     55.26101,
+     25.184038
+    ],
+    [
+     55.261036,
+     25.183992
+    ],
+    [
+     55.261046,
+     25.183941
+    ]
+   ],
+   "area_m2": 4998,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399875463",
+   "source_name": "The Citadel",
+   "source_date": "2026-11-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 46,
+   "shape": [
+    [
+     55.265395,
+     25.185389
+    ],
+    [
+     55.265301,
+     25.185163
+    ],
+    [
+     55.265268,
+     25.184871
+    ],
+    [
+     55.2653,
+     25.184613
+    ],
+    [
+     55.265107,
+     25.184414
+    ],
+    [
+     55.264417,
+     25.185018
+    ],
+    [
+     55.264702,
+     25.185544
+    ],
+    [
+     55.264963,
+     25.185612
+    ],
+    [
+     55.265117,
+     25.1856
+    ],
+    [
+     55.265395,
+     25.185389
+    ]
+   ],
+   "area_m2": 8005,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399874968",
+   "source_name": "The Burlington",
+   "source_date": "2026-06-04",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 51,
+   "shape": [
+    [
+     55.273172,
+     25.177646
+    ],
+    [
+     55.273475,
+     25.177362
+    ],
+    [
+     55.273455,
+     25.177348
+    ],
+    [
+     55.273432,
+     25.177328
+    ],
+    [
+     55.273356,
+     25.177273
+    ],
+    [
+     55.273396,
+     25.177231
+    ],
+    [
+     55.273192,
+     25.177079
+    ],
+    [
+     55.273145,
+     25.177131
+    ],
+    [
+     55.273028,
+     25.177054
+    ],
+    [
+     55.272803,
+     25.177332
+    ],
+    [
+     55.273172,
+     25.177646
+    ]
+   ],
+   "area_m2": 2398,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399898407",
+   "source_name": "Oxford Tower",
+   "source_date": "2026-07-06",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 52,
+   "shape": [
+    [
+     55.277529,
+     25.181999
+    ],
+    [
+     55.277062,
+     25.182076
+    ],
+    [
+     55.276974,
+     25.181657
+    ],
+    [
+     55.277399,
+     25.181577
+    ],
+    [
+     55.277471,
+     25.181635
+    ],
+    [
+     55.277529,
+     25.181999
+    ]
+   ],
+   "area_m2": 2317,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853110",
+   "source_name": "Mayfair Residency",
+   "source_date": "2026-06-29",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 53,
+   "shape": [
+    [
+     55.278179,
+     25.181991
+    ],
+    [
+     55.278184,
+     25.181551
+    ],
+    [
+     55.277837,
+     25.181548
+    ],
+    [
+     55.277832,
+     25.181988
+    ],
+    [
+     55.278179,
+     25.181991
+    ]
+   ],
+   "area_m2": 1705,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1329306859",
+   "source_name": null,
+   "source_date": "2026-03-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 56,
+   "shape": [
+    [
+     55.286204,
+     25.185782
+    ],
+    [
+     55.285761,
+     25.185926
+    ],
+    [
+     55.285584,
+     25.18561
+    ],
+    [
+     55.285751,
+     25.185535
+    ],
+    [
+     55.285735,
+     25.185503
+    ],
+    [
+     55.285989,
+     25.185399
+    ],
+    [
+     55.286204,
+     25.185782
+    ]
+   ],
+   "area_m2": 2071,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853103",
+   "source_name": "Hamilton Residency",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 57,
+   "shape": [
+    [
+     55.279879,
+     25.18174
+    ],
+    [
+     55.279776,
+     25.18172
+    ],
+    [
+     55.279785,
+     25.181675
+    ],
+    [
+     55.279445,
+     25.181618
+    ],
+    [
+     55.279434,
+     25.181671
+    ],
+    [
+     55.279362,
+     25.181659
+    ],
+    [
+     55.279289,
+     25.18206
+    ],
+    [
+     55.279799,
+     25.182134
+    ],
+    [
+     55.279879,
+     25.18174
+    ]
+   ],
+   "area_m2": 2546,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1329306856",
+   "source_name": null,
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 60,
+   "shape": [
+    [
+     55.282977,
+     25.182783
+    ],
+    [
+     55.282743,
+     25.183146
+    ],
+    [
+     55.282273,
+     25.18293
+    ],
+    [
+     55.282484,
+     25.182552
+    ],
+    [
+     55.28256,
+     25.182587
+    ],
+    [
+     55.282588,
+     25.182536
+    ],
+    [
+     55.282863,
+     25.182661
+    ],
+    [
+     55.282831,
+     25.182717
+    ],
+    [
+     55.282925,
+     25.18276
+    ],
+    [
+     55.282963,
+     25.182777
+    ],
+    [
+     55.282977,
+     25.182783
+    ]
+   ],
+   "area_m2": 2748,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853107",
+   "source_name": "Clayton Residency",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 84,
+   "shape": [
+    [
+     55.259664,
+     25.184503
+    ],
+    [
+     55.259699,
+     25.184486
+    ],
+    [
+     55.259711,
+     25.184507
+    ],
+    [
+     55.259801,
+     25.184464
+    ],
+    [
+     55.259834,
+     25.184507
+    ],
+    [
+     55.260069,
+     25.184394
+    ],
+    [
+     55.260048,
+     25.184343
+    ],
+    [
+     55.260138,
+     25.184299
+    ],
+    [
+     55.260122,
+     25.184273
+    ],
+    [
+     55.260177,
+     25.184245
+    ],
+    [
+     55.259875,
+     25.183703
+    ],
+    [
+     55.259311,
+     25.183967
+    ],
+    [
+     55.259664,
+     25.184503
+    ]
+   ],
+   "area_m2": 4506,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399875564",
+   "source_name": "Al Manara Tower",
+   "source_date": "2026-06-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 127,
+   "shape": [
+    [
+     55.259922,
+     25.186349
+    ],
+    [
+     55.260572,
+     25.185874
+    ],
+    [
+     55.260176,
+     25.185422
+    ],
+    [
+     55.259518,
+     25.185894
+    ],
+    [
+     55.259922,
+     25.186349
+    ]
+   ],
+   "area_m2": 5427,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399874815",
+   "source_name": null,
+   "source_date": "2025-02-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 159,
+   "shape": [
+    [
+     55.271829,
+     25.188401
+    ],
+    [
+     55.271574,
+     25.188292
+    ],
+    [
+     55.271336,
+     25.188157
+    ],
+    [
+     55.27139,
+     25.188019
+    ],
+    [
+     55.271587,
+     25.188036
+    ],
+    [
+     55.271726,
+     25.188101
+    ],
+    [
+     55.271837,
+     25.18819
+    ],
+    [
+     55.271904,
+     25.188276
+    ],
+    [
+     55.271829,
+     25.188401
+    ]
+   ],
+   "area_m2": 1292,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532833841",
+   "source_name": "Prime Tower",
+   "source_date": "2026-01-28",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 181,
    "shape": [
     [
@@ -53,6 +973,297 @@
    "source": "https://www.openstreetmap.org/way/359677330",
    "source_name": "Siraj Tower",
    "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 184,
+   "shape": [
+    [
+     55.285535,
+     25.185513
+    ],
+    [
+     55.285314,
+     25.185162
+    ],
+    [
+     55.285702,
+     25.184961
+    ],
+    [
+     55.285803,
+     25.185121
+    ],
+    [
+     55.285843,
+     25.1851
+    ],
+    [
+     55.285964,
+     25.185291
+    ],
+    [
+     55.285535,
+     25.185513
+    ]
+   ],
+   "area_m2": 2132,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853104",
+   "source_name": "Al Madar Scala Tower",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 192,
+   "shape": [
+    [
+     55.274657,
+     25.177947
+    ],
+    [
+     55.274785,
+     25.178186
+    ],
+    [
+     55.275248,
+     25.17779
+    ],
+    [
+     55.275079,
+     25.177609
+    ],
+    [
+     55.274657,
+     25.177947
+    ]
+   ],
+   "area_m2": 1646,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1076132540",
+   "source_name": "Sobha Saphire",
+   "source_date": "2025-02-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 219,
+   "shape": [
+    [
+     55.264417,
+     25.185018
+    ],
+    [
+     55.265107,
+     25.184414
+    ],
+    [
+     55.264714,
+     25.183988
+    ],
+    [
+     55.26409,
+     25.184524
+    ],
+    [
+     55.264417,
+     25.185018
+    ]
+   ],
+   "area_m2": 5666,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399875015",
+   "source_name": null,
+   "source_date": "2026-07-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 220,
+   "shape": [
+    [
+     55.260808,
+     25.187269
+    ],
+    [
+     55.26147,
+     25.186807
+    ],
+    [
+     55.261025,
+     25.186345
+    ],
+    [
+     55.260356,
+     25.186796
+    ],
+    [
+     55.260808,
+     25.187269
+    ]
+   ],
+   "area_m2": 5760,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399874648",
+   "source_name": null,
+   "source_date": "2025-02-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 266,
+   "shape": [
+    [
+     55.283023,
+     25.18954
+    ],
+    [
+     55.282705,
+     25.189073
+    ],
+    [
+     55.282449,
+     25.189226
+    ],
+    [
+     55.282182,
+     25.189385
+    ],
+    [
+     55.282209,
+     25.189421
+    ],
+    [
+     55.282293,
+     25.189533
+    ],
+    [
+     55.282524,
+     25.189842
+    ],
+    [
+     55.283023,
+     25.18954
+    ]
+   ],
+   "area_m2": 3766,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1126676548",
+   "source_name": "Burj Pacific",
+   "source_date": "2026-07-17",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 274,
+   "shape": [
+    [
+     55.26088,
+     25.185416
+    ],
+    [
+     55.260496,
+     25.184576
+    ],
+    [
+     55.261241,
+     25.184297
+    ],
+    [
+     55.261271,
+     25.18431
+    ],
+    [
+     55.261315,
+     25.184419
+    ],
+    [
+     55.261549,
+     25.185039
+    ],
+    [
+     55.261587,
+     25.185146
+    ],
+    [
+     55.261274,
+     25.185264
+    ],
+    [
+     55.26088,
+     25.185416
+    ]
+   ],
+   "area_m2": 8098,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/406445085",
+   "source_name": "77 Shades of Green",
+   "source_date": "2026-06-26",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 316,
+   "shape": [
+    [
+     55.290745,
+     25.191973
+    ],
+    [
+     55.291008,
+     25.191652
+    ],
+    [
+     55.291133,
+     25.191647
+    ],
+    [
+     55.291861,
+     25.192173
+    ],
+    [
+     55.291788,
+     25.192265
+    ],
+    [
+     55.291839,
+     25.192294
+    ],
+    [
+     55.291672,
+     25.192486
+    ],
+    [
+     55.291624,
+     25.19246
+    ],
+    [
+     55.291561,
+     25.192532
+    ],
+    [
+     55.290762,
+     25.192039
+    ],
+    [
+     55.290745,
+     25.191973
+    ]
+   ],
+   "area_m2": 5669,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/260461301",
+   "source_name": null,
+   "source_date": "2026-03-20",
    "checked_by": null,
    "checked_on": null
   },
@@ -182,6 +1393,546 @@
    "checked_on": null
   },
   {
+   "number": 349,
+   "shape": [
+    [
+     55.261757,
+     25.186345
+    ],
+    [
+     55.26246,
+     25.186026
+    ],
+    [
+     55.262413,
+     25.185938
+    ],
+    [
+     55.262513,
+     25.185892
+    ],
+    [
+     55.262499,
+     25.185809
+    ],
+    [
+     55.262402,
+     25.185634
+    ],
+    [
+     55.262334,
+     25.185587
+    ],
+    [
+     55.26224,
+     25.18562
+    ],
+    [
+     55.262198,
+     25.185535
+    ],
+    [
+     55.261492,
+     25.185835
+    ],
+    [
+     55.261573,
+     25.186001
+    ],
+    [
+     55.26166,
+     25.186159
+    ],
+    [
+     55.261757,
+     25.186345
+    ]
+   ],
+   "area_m2": 5366,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526438741",
+   "source_name": "Ontario Tower",
+   "source_date": "2026-06-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 416,
+   "shape": [
+    [
+     55.26771,
+     25.180831
+    ],
+    [
+     55.267307,
+     25.180843
+    ],
+    [
+     55.267235,
+     25.180371
+    ],
+    [
+     55.267813,
+     25.180356
+    ],
+    [
+     55.26771,
+     25.180831
+    ]
+   ],
+   "area_m2": 2591,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853117",
+   "source_name": null,
+   "source_date": "2023-02-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 421,
+   "shape": [
+    [
+     55.267222,
+     25.187794
+    ],
+    [
+     55.26728,
+     25.187545
+    ],
+    [
+     55.267396,
+     25.187568
+    ],
+    [
+     55.267455,
+     25.187315
+    ],
+    [
+     55.267708,
+     25.187363
+    ],
+    [
+     55.26764,
+     25.18765
+    ],
+    [
+     55.267718,
+     25.187665
+    ],
+    [
+     55.267676,
+     25.187842
+    ],
+    [
+     55.267604,
+     25.187828
+    ],
+    [
+     55.267595,
+     25.187865
+    ],
+    [
+     55.267222,
+     25.187794
+    ]
+   ],
+   "area_m2": 1974,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532829000",
+   "source_name": "DAMAC Maison Cour Jardin",
+   "source_date": "2026-11-06",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 429,
+   "shape": [
+    [
+     55.270804,
+     25.178964
+    ],
+    [
+     55.271105,
+     25.179282
+    ],
+    [
+     55.271435,
+     25.179034
+    ],
+    [
+     55.27141,
+     25.179013
+    ],
+    [
+     55.271352,
+     25.178962
+    ],
+    [
+     55.271391,
+     25.178933
+    ],
+    [
+     55.271213,
+     25.178732
+    ],
+    [
+     55.271173,
+     25.178761
+    ],
+    [
+     55.271137,
+     25.178722
+    ],
+    [
+     55.270804,
+     25.178964
+    ]
+   ],
+   "area_m2": 2108,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1529347726",
+   "source_name": "Park Central",
+   "source_date": "2026-06-15",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 443,
+   "shape": [
+    [
+     55.29154,
+     25.185451
+    ],
+    [
+     55.291376,
+     25.185528
+    ],
+    [
+     55.291249,
+     25.185649
+    ],
+    [
+     55.291171,
+     25.1858
+    ],
+    [
+     55.291151,
+     25.185966
+    ],
+    [
+     55.291191,
+     25.186129
+    ],
+    [
+     55.291287,
+     25.186272
+    ],
+    [
+     55.291429,
+     25.186379
+    ],
+    [
+     55.2916,
+     25.18644
+    ],
+    [
+     55.291789,
+     25.186446
+    ],
+    [
+     55.29197,
+     25.186397
+    ],
+    [
+     55.292122,
+     25.186296
+    ],
+    [
+     55.29223,
+     25.186156
+    ],
+    [
+     55.292281,
+     25.185991
+    ],
+    [
+     55.292269,
+     25.185821
+    ],
+    [
+     55.292195,
+     25.185663
+    ],
+    [
+     55.292069,
+     25.185536
+    ],
+    [
+     55.291904,
+     25.185454
+    ],
+    [
+     55.291722,
+     25.185425
+    ],
+    [
+     55.29154,
+     25.185451
+    ]
+   ],
+   "area_m2": 10009,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/341046659",
+   "source_name": "DAMAC Paramount Hotel & Residence Towers",
+   "source_date": "2026-11-06",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 444,
+   "shape": [
+    [
+     55.288488,
+     25.192522
+    ],
+    [
+     55.288522,
+     25.19259
+    ],
+    [
+     55.288534,
+     25.192611
+    ],
+    [
+     55.28849,
+     25.192629
+    ],
+    [
+     55.288581,
+     25.192705
+    ],
+    [
+     55.288627,
+     25.192686
+    ],
+    [
+     55.288772,
+     25.192804
+    ],
+    [
+     55.288793,
+     25.192784
+    ],
+    [
+     55.288864,
+     25.192845
+    ],
+    [
+     55.288941,
+     25.192911
+    ],
+    [
+     55.289157,
+     25.192687
+    ],
+    [
+     55.288967,
+     25.192524
+    ],
+    [
+     55.288747,
+     25.192313
+    ],
+    [
+     55.288488,
+     25.192522
+    ]
+   ],
+   "area_m2": 2222,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1528194350",
+   "source_name": "Voleo",
+   "source_date": "2026-06-16",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 449,
+   "shape": [
+    [
+     55.289249,
+     25.18896
+    ],
+    [
+     55.289213,
+     25.188973
+    ],
+    [
+     55.289176,
+     25.188858
+    ],
+    [
+     55.289129,
+     25.188731
+    ],
+    [
+     55.288715,
+     25.188886
+    ],
+    [
+     55.288775,
+     25.189038
+    ],
+    [
+     55.288825,
+     25.189229
+    ],
+    [
+     55.288866,
+     25.189443
+    ],
+    [
+     55.288876,
+     25.189652
+    ],
+    [
+     55.289301,
+     25.189656
+    ],
+    [
+     55.289302,
+     25.189555
+    ],
+    [
+     55.289301,
+     25.189469
+    ],
+    [
+     55.289359,
+     25.189462
+    ],
+    [
+     55.289327,
+     25.189212
+    ],
+    [
+     55.2893,
+     25.189213
+    ],
+    [
+     55.289249,
+     25.18896
+    ]
+   ],
+   "area_m2": 4478,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1110706015",
+   "source_name": "RBC Tower",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 467,
+   "shape": [
+    [
+     55.285422,
+     25.192171
+    ],
+    [
+     55.285151,
+     25.192045
+    ],
+    [
+     55.284879,
+     25.191879
+    ],
+    [
+     55.284626,
+     25.191688
+    ],
+    [
+     55.2844,
+     25.191475
+    ],
+    [
+     55.284084,
+     25.191705
+    ],
+    [
+     55.284256,
+     25.191855
+    ],
+    [
+     55.284274,
+     25.191915
+    ],
+    [
+     55.284334,
+     25.191986
+    ],
+    [
+     55.284397,
+     25.192023
+    ],
+    [
+     55.284507,
+     25.192041
+    ],
+    [
+     55.284649,
+     25.192138
+    ],
+    [
+     55.28479,
+     25.192219
+    ],
+    [
+     55.284837,
+     25.1923
+    ],
+    [
+     55.284913,
+     25.192357
+    ],
+    [
+     55.284983,
+     25.19238
+    ],
+    [
+     55.285049,
+     25.192384
+    ],
+    [
+     55.285102,
+     25.192375
+    ],
+    [
+     55.285267,
+     25.192445
+    ],
+    [
+     55.285422,
+     25.192171
+    ]
+   ],
+   "area_m2": 5387,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/484397156",
+   "source_name": "Empire Heights",
+   "source_date": "2026-04-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 474,
    "shape": [
     [
@@ -219,6 +1970,582 @@
    "source": "https://www.openstreetmap.org/way/359677599",
    "source_name": "Arjene Greens",
    "source_date": "2022-07-02",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 480,
+   "shape": [
+    [
+     55.272326,
+     25.178898
+    ],
+    [
+     55.27272,
+     25.178607
+    ],
+    [
+     55.273009,
+     25.178936
+    ],
+    [
+     55.272621,
+     25.17922
+    ],
+    [
+     55.272326,
+     25.178898
+    ]
+   ],
+   "area_m2": 2359,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1076132531",
+   "source_name": null,
+   "source_date": "2023-01-23",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 485,
+   "shape": [
+    [
+     55.26931,
+     25.189324
+    ],
+    [
+     55.270023,
+     25.18922
+    ],
+    [
+     55.269876,
+     25.188606
+    ],
+    [
+     55.269855,
+     25.188511
+    ],
+    [
+     55.269296,
+     25.188578
+    ],
+    [
+     55.26931,
+     25.189324
+    ]
+   ],
+   "area_m2": 5247,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399903682",
+   "source_name": "Sonder Business Bay",
+   "source_date": "2026-02-14",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 487,
+   "shape": [
+    [
+     55.275763,
+     25.18517
+    ],
+    [
+     55.275527,
+     25.185339
+    ],
+    [
+     55.275507,
+     25.185317
+    ],
+    [
+     55.275471,
+     25.18535
+    ],
+    [
+     55.275446,
+     25.185325
+    ],
+    [
+     55.275406,
+     25.185401
+    ],
+    [
+     55.275383,
+     25.185482
+    ],
+    [
+     55.275383,
+     25.185554
+    ],
+    [
+     55.275547,
+     25.185724
+    ],
+    [
+     55.275586,
+     25.185769
+    ],
+    [
+     55.275772,
+     25.185969
+    ],
+    [
+     55.275829,
+     25.185982
+    ],
+    [
+     55.275888,
+     25.185985
+    ],
+    [
+     55.275973,
+     25.185974
+    ],
+    [
+     55.276018,
+     25.185951
+    ],
+    [
+     55.275984,
+     25.185916
+    ],
+    [
+     55.276029,
+     25.185884
+    ],
+    [
+     55.276015,
+     25.185869
+    ],
+    [
+     55.276229,
+     25.185717
+    ],
+    [
+     55.275763,
+     25.18517
+    ]
+   ],
+   "area_m2": 4283,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/406445080",
+   "source_name": "Opal Tower",
+   "source_date": "2026-02-14",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 488,
+   "shape": [
+    [
+     55.259093,
+     25.184827
+    ],
+    [
+     55.258868,
+     25.184977
+    ],
+    [
+     55.258701,
+     25.184954
+    ],
+    [
+     55.258592,
+     25.185016
+    ],
+    [
+     55.258273,
+     25.184558
+    ],
+    [
+     55.258613,
+     25.184363
+    ],
+    [
+     55.258735,
+     25.184296
+    ],
+    [
+     55.259093,
+     25.184827
+    ]
+   ],
+   "area_m2": 3627,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/525212029",
+   "source_name": "The Court",
+   "source_date": "2025-02-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 490,
+   "shape": [
+    [
+     55.260356,
+     25.186796
+    ],
+    [
+     55.261025,
+     25.186345
+    ],
+    [
+     55.260572,
+     25.185874
+    ],
+    [
+     55.259922,
+     25.186349
+    ],
+    [
+     55.260356,
+     25.186796
+    ]
+   ],
+   "area_m2": 5673,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399874655",
+   "source_name": null,
+   "source_date": "2025-02-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 503,
+   "shape": [
+    [
+     55.264799,
+     25.181259
+    ],
+    [
+     55.264703,
+     25.180747
+    ],
+    [
+     55.265183,
+     25.180661
+    ],
+    [
+     55.265288,
+     25.181173
+    ],
+    [
+     55.264799,
+     25.181259
+    ]
+   ],
+   "area_m2": 2867,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853119",
+   "source_name": null,
+   "source_date": "2026-07-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 516,
+   "shape": [
+    [
+     55.269524,
+     25.180101
+    ],
+    [
+     55.269779,
+     25.17946
+    ],
+    [
+     55.269984,
+     25.179529
+    ],
+    [
+     55.270189,
+     25.179605
+    ],
+    [
+     55.27038,
+     25.179688
+    ],
+    [
+     55.270561,
+     25.179772
+    ],
+    [
+     55.270853,
+     25.179917
+    ],
+    [
+     55.271103,
+     25.180054
+    ],
+    [
+     55.271255,
+     25.180161
+    ],
+    [
+     55.271392,
+     25.180274
+    ],
+    [
+     55.271776,
+     25.180551
+    ],
+    [
+     55.271592,
+     25.180713
+    ],
+    [
+     55.271495,
+     25.180641
+    ],
+    [
+     55.271467,
+     25.180691
+    ],
+    [
+     55.271253,
+     25.181086
+    ],
+    [
+     55.270909,
+     25.180853
+    ],
+    [
+     55.270563,
+     25.180622
+    ],
+    [
+     55.270216,
+     25.18046
+    ],
+    [
+     55.269624,
+     25.180242
+    ],
+    [
+     55.269658,
+     25.180136
+    ],
+    [
+     55.269524,
+     25.180101
+    ]
+   ],
+   "area_m2": 17797,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853111",
+   "source_name": "Ubora Towers",
+   "source_date": "2026-11-06",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 523,
+   "shape": [
+    [
+     55.273096,
+     25.186218
+    ],
+    [
+     55.272929,
+     25.186341
+    ],
+    [
+     55.272775,
+     25.186183
+    ],
+    [
+     55.272667,
+     25.186273
+    ],
+    [
+     55.272592,
+     25.186196
+    ],
+    [
+     55.27282,
+     25.186013
+    ],
+    [
+     55.273013,
+     25.185898
+    ],
+    [
+     55.273082,
+     25.185986
+    ],
+    [
+     55.272979,
+     25.186049
+    ],
+    [
+     55.273096,
+     25.186218
+    ]
+   ],
+   "area_m2": 1163,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532829009",
+   "source_name": "Lake Central Tower",
+   "source_date": "2026-03-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 589,
+   "shape": [
+    [
+     55.261249,
+     25.187737
+    ],
+    [
+     55.261773,
+     25.187335
+    ],
+    [
+     55.26189,
+     25.187244
+    ],
+    [
+     55.26147,
+     25.186807
+    ],
+    [
+     55.260808,
+     25.187269
+    ],
+    [
+     55.261249,
+     25.187737
+    ]
+   ],
+   "area_m2": 5591,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399874328",
+   "source_name": null,
+   "source_date": "2026-06-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 612,
+   "shape": [
+    [
+     55.271398,
+     25.179594
+    ],
+    [
+     55.271716,
+     25.179344
+    ],
+    [
+     55.271808,
+     25.179446
+    ],
+    [
+     55.271838,
+     25.179422
+    ],
+    [
+     55.272004,
+     25.179599
+    ],
+    [
+     55.271966,
+     25.179627
+    ],
+    [
+     55.272026,
+     25.179698
+    ],
+    [
+     55.271725,
+     25.179928
+    ],
+    [
+     55.271398,
+     25.179594
+    ]
+   ],
+   "area_m2": 2165,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1529347732",
+   "source_name": "Sobha Ivory 1 Tower",
+   "source_date": "2026-06-14",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 629,
+   "shape": [
+    [
+     55.274923,
+     25.179968
+    ],
+    [
+     55.274642,
+     25.179683
+    ],
+    [
+     55.275069,
+     25.179338
+    ],
+    [
+     55.27535,
+     25.179623
+    ],
+    [
+     55.274923,
+     25.179968
+    ]
+   ],
+   "area_m2": 2442,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1076132543",
+   "source_name": "Sol Avenue",
+   "source_date": "2026-07-06",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 630,
+   "shape": [
+    [
+     55.273341,
+     25.178949
+    ],
+    [
+     55.273611,
+     25.179246
+    ],
+    [
+     55.273041,
+     25.179671
+    ],
+    [
+     55.272771,
+     25.179374
+    ],
+    [
+     55.273341,
+     25.178949
+    ]
+   ],
+   "area_m2": 3172,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1076132536",
+   "source_name": null,
+   "source_date": "2026-07-06",
    "checked_by": null,
    "checked_on": null
   },
@@ -393,6 +2720,491 @@
    "checked_on": null
   },
   {
+   "number": 1071,
+   "shape": [
+    [
+     55.269714,
+     25.181319
+    ],
+    [
+     55.269276,
+     25.181144
+    ],
+    [
+     55.26949,
+     25.180695
+    ],
+    [
+     55.269962,
+     25.180879
+    ],
+    [
+     55.269714,
+     25.181319
+    ]
+   ],
+   "area_m2": 2722,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853112",
+   "source_name": null,
+   "source_date": "2024-10-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1173,
+   "shape": [
+    [
+     55.281822,
+     25.184305
+    ],
+    [
+     55.281532,
+     25.184665
+    ],
+    [
+     55.282105,
+     25.18504
+    ],
+    [
+     55.282405,
+     25.184688
+    ],
+    [
+     55.281822,
+     25.184305
+    ]
+   ],
+   "area_m2": 3546,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1109717449",
+   "source_name": "The Pad by Omniyat",
+   "source_date": "2026-03-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1174,
+   "shape": [
+    [
+     55.267027,
+     25.187719
+    ],
+    [
+     55.266501,
+     25.187448
+    ],
+    [
+     55.266779,
+     25.186398
+    ],
+    [
+     55.266858,
+     25.186408
+    ],
+    [
+     55.266988,
+     25.186419
+    ],
+    [
+     55.267102,
+     25.186408
+    ],
+    [
+     55.267213,
+     25.186394
+    ],
+    [
+     55.267335,
+     25.18638
+    ],
+    [
+     55.267351,
+     25.186676
+    ],
+    [
+     55.267249,
+     25.186996
+    ],
+    [
+     55.267027,
+     25.187719
+    ]
+   ],
+   "area_m2": 8152,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/406445073",
+   "source_name": "The Binary Tower by Omniyat",
+   "source_date": "2026-06-26",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1175,
+   "shape": [
+    [
+     55.26409,
+     25.184524
+    ],
+    [
+     55.264714,
+     25.183988
+    ],
+    [
+     55.264338,
+     25.183628
+    ],
+    [
+     55.263722,
+     25.184139
+    ],
+    [
+     55.26409,
+     25.184524
+    ]
+   ],
+   "area_m2": 4754,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399875079",
+   "source_name": "Bayswater Tower",
+   "source_date": "2026-02-14",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1176,
+   "shape": [
+    [
+     55.261763,
+     25.188231
+    ],
+    [
+     55.262262,
+     25.187855
+    ],
+    [
+     55.261773,
+     25.187335
+    ],
+    [
+     55.261249,
+     25.187737
+    ],
+    [
+     55.261763,
+     25.188231
+    ]
+   ],
+   "area_m2": 5074,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399867245",
+   "source_name": "One by Omniyat",
+   "source_date": "2026-06-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1177,
+   "shape": [
+    [
+     55.266317,
+     25.188738
+    ],
+    [
+     55.266466,
+     25.188151
+    ],
+    [
+     55.26675,
+     25.188261
+    ],
+    [
+     55.266933,
+     25.188333
+    ],
+    [
+     55.267102,
+     25.1884
+    ],
+    [
+     55.267103,
+     25.1884
+    ],
+    [
+     55.267389,
+     25.188513
+    ],
+    [
+     55.267241,
+     25.189104
+    ],
+    [
+     55.266944,
+     25.188992
+    ],
+    [
+     55.266805,
+     25.188937
+    ],
+    [
+     55.26658,
+     25.188848
+    ],
+    [
+     55.266317,
+     25.188738
+    ]
+   ],
+   "area_m2": 6726,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/723560004",
+   "source_name": null,
+   "source_date": "2026-07-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1178,
+   "shape": [
+    [
+     55.262171,
+     25.181564
+    ],
+    [
+     55.262031,
+     25.180999
+    ],
+    [
+     55.26235,
+     25.180804
+    ],
+    [
+     55.262337,
+     25.180714
+    ],
+    [
+     55.262669,
+     25.180427
+    ],
+    [
+     55.26282,
+     25.180326
+    ],
+    [
+     55.263191,
+     25.180246
+    ],
+    [
+     55.263466,
+     25.181495
+    ],
+    [
+     55.262345,
+     25.1817
+    ],
+    [
+     55.262171,
+     25.181564
+    ]
+   ],
+   "area_m2": 15463,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853121",
+   "source_name": null,
+   "source_date": "2026-06-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1280,
+   "shape": [
+    [
+     55.280398,
+     25.18688
+    ],
+    [
+     55.281173,
+     25.18642
+    ],
+    [
+     55.282093,
+     25.185875
+    ],
+    [
+     55.282063,
+     25.18562
+    ],
+    [
+     55.281842,
+     25.185414
+    ],
+    [
+     55.28153,
+     25.185202
+    ],
+    [
+     55.281224,
+     25.185025
+    ],
+    [
+     55.280906,
+     25.184849
+    ],
+    [
+     55.280554,
+     25.18469
+    ],
+    [
+     55.280184,
+     25.18456
+    ],
+    [
+     55.279767,
+     25.184455
+    ],
+    [
+     55.279397,
+     25.184366
+    ],
+    [
+     55.279278,
+     25.184351
+    ],
+    [
+     55.279084,
+     25.184325
+    ],
+    [
+     55.278839,
+     25.184323
+    ],
+    [
+     55.278799,
+     25.18437
+    ],
+    [
+     55.278708,
+     25.184474
+    ],
+    [
+     55.278684,
+     25.184822
+    ],
+    [
+     55.278689,
+     25.184918
+    ],
+    [
+     55.280127,
+     25.186845
+    ],
+    [
+     55.280398,
+     25.18688
+    ]
+   ],
+   "area_m2": 55382,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/382101883",
+   "source_name": "Bay Square",
+   "source_date": "2025-01-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1345,
+   "shape": [
+    [
+     55.269611,
+     25.188069
+    ],
+    [
+     55.26958,
+     25.187849
+    ],
+    [
+     55.269608,
+     25.187702
+    ],
+    [
+     55.26965,
+     25.187589
+    ],
+    [
+     55.269752,
+     25.187519
+    ],
+    [
+     55.269862,
+     25.187526
+    ],
+    [
+     55.269969,
+     25.187605
+    ],
+    [
+     55.270036,
+     25.18771
+    ],
+    [
+     55.270088,
+     25.187838
+    ],
+    [
+     55.270125,
+     25.18797
+    ],
+    [
+     55.270024,
+     25.187994
+    ],
+    [
+     55.269962,
+     25.187841
+    ],
+    [
+     55.269899,
+     25.187735
+    ],
+    [
+     55.269804,
+     25.187683
+    ],
+    [
+     55.269741,
+     25.187752
+    ],
+    [
+     55.269705,
+     25.187845
+    ],
+    [
+     55.269723,
+     25.188057
+    ],
+    [
+     55.269611,
+     25.188069
+    ]
+   ],
+   "area_m2": 1537,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532829006",
+   "source_name": "Bay's Edge Tower",
+   "source_date": "2026-01-28",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 1370,
    "shape": [
     [
@@ -422,6 +3234,124 @@
    "source": "https://www.openstreetmap.org/way/498373909",
    "source_name": "Avenue Residence 1",
    "source_date": "2025-01-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1371,
+   "shape": [
+    [
+     55.276414,
+     25.18416
+    ],
+    [
+     55.276047,
+     25.184305
+    ],
+    [
+     55.27561,
+     25.184513
+    ],
+    [
+     55.275232,
+     25.184744
+    ],
+    [
+     55.27491,
+     25.184964
+    ],
+    [
+     55.27487,
+     25.184915
+    ],
+    [
+     55.274814,
+     25.184953
+    ],
+    [
+     55.274563,
+     25.184663
+    ],
+    [
+     55.274892,
+     25.184434
+    ],
+    [
+     55.275097,
+     25.184307
+    ],
+    [
+     55.275683,
+     25.183999
+    ],
+    [
+     55.275908,
+     25.183901
+    ],
+    [
+     55.276256,
+     25.183772
+    ],
+    [
+     55.276465,
+     25.184092
+    ],
+    [
+     55.276402,
+     25.18412
+    ],
+    [
+     55.276414,
+     25.18416
+    ]
+   ],
+   "area_m2": 9052,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/799091692",
+   "source_name": "Damac Maison Prive",
+   "source_date": "2026-01-28",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1379,
+   "shape": [
+    [
+     55.284211,
+     25.189726
+    ],
+    [
+     55.284658,
+     25.189696
+    ],
+    [
+     55.284588,
+     25.189109
+    ],
+    [
+     55.284527,
+     25.189077
+    ],
+    [
+     55.284178,
+     25.189107
+    ],
+    [
+     55.284128,
+     25.189178
+    ],
+    [
+     55.284211,
+     25.189726
+    ]
+   ],
+   "area_m2": 3152,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409858346",
+   "source_name": "ENI Coral Tower",
+   "source_date": "2025-02-07",
    "checked_by": null,
    "checked_on": null
   },
@@ -508,6 +3438,67 @@
    "source": "https://www.openstreetmap.org/way/309091408",
    "source_name": "Sheffield Bldg",
    "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1483,
+   "shape": [
+    [
+     55.263391,
+     25.180619
+    ],
+    [
+     55.264063,
+     25.180585
+    ],
+    [
+     55.264243,
+     25.180577
+    ],
+    [
+     55.264375,
+     25.180365
+    ],
+    [
+     55.264467,
+     25.180201
+    ],
+    [
+     55.264305,
+     25.180005
+    ],
+    [
+     55.264053,
+     25.179708
+    ],
+    [
+     55.263881,
+     25.179558
+    ],
+    [
+     55.263666,
+     25.179651
+    ],
+    [
+     55.263605,
+     25.179678
+    ],
+    [
+     55.263191,
+     25.179938
+    ],
+    [
+     55.263391,
+     25.180619
+    ]
+   ],
+   "area_m2": 10281,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409272968",
+   "source_name": "Millennium Atria Business Bay",
+   "source_date": "2026-07-03",
    "checked_by": null,
    "checked_on": null
   },
@@ -613,6 +3604,67 @@
    "source": "https://www.openstreetmap.org/way/483146953",
    "source_name": "Manazel Al Khor",
    "source_date": "2025-03-19",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1506,
+   "shape": [
+    [
+     55.272476,
+     25.177135
+    ],
+    [
+     55.272496,
+     25.177146
+    ],
+    [
+     55.272735,
+     25.177284
+    ],
+    [
+     55.272803,
+     25.177332
+    ],
+    [
+     55.273028,
+     25.177054
+    ],
+    [
+     55.273058,
+     25.177017
+    ],
+    [
+     55.27297,
+     25.17697
+    ],
+    [
+     55.273001,
+     25.176934
+    ],
+    [
+     55.272754,
+     25.176775
+    ],
+    [
+     55.272719,
+     25.176817
+    ],
+    [
+     55.272695,
+     25.176803
+    ],
+    [
+     55.272476,
+     25.177135
+    ]
+   ],
+   "area_m2": 1934,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409272973",
+   "source_name": "Avanti",
+   "source_date": "2026-07-06",
    "checked_by": null,
    "checked_on": null
   },
@@ -790,6 +3842,91 @@
    "checked_on": null
   },
   {
+   "number": 1518,
+   "shape": [
+    [
+     55.281748,
+     25.186864
+    ],
+    [
+     55.281719,
+     25.18683
+    ],
+    [
+     55.281668,
+     25.186861
+    ],
+    [
+     55.28148,
+     25.186617
+    ],
+    [
+     55.28154,
+     25.186581
+    ],
+    [
+     55.281521,
+     25.186552
+    ],
+    [
+     55.281672,
+     25.186446
+    ],
+    [
+     55.281834,
+     25.18636
+    ],
+    [
+     55.28194,
+     25.186355
+    ],
+    [
+     55.28202,
+     25.18637
+    ],
+    [
+     55.282069,
+     25.186338
+    ],
+    [
+     55.282014,
+     25.186228
+    ],
+    [
+     55.28213,
+     25.186168
+    ],
+    [
+     55.282272,
+     25.186132
+    ],
+    [
+     55.282385,
+     25.186146
+    ],
+    [
+     55.282522,
+     25.186231
+    ],
+    [
+     55.282612,
+     25.186352
+    ],
+    [
+     55.281748,
+     25.186864
+    ]
+   ],
+   "area_m2": 4304,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/972241673",
+   "source_name": "Damac Maison Majestine",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 1534,
    "shape": [
     [
@@ -827,6 +3964,112 @@
    "source": "https://www.openstreetmap.org/way/509407454",
    "source_name": "Dreamz by Danube",
    "source_date": "2023-05-03",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1545,
+   "shape": [
+    [
+     55.276218,
+     25.18029
+    ],
+    [
+     55.276251,
+     25.180307
+    ],
+    [
+     55.276192,
+     25.180399
+    ],
+    [
+     55.27588,
+     25.180237
+    ],
+    [
+     55.275948,
+     25.18013
+    ],
+    [
+     55.276053,
+     25.180184
+    ],
+    [
+     55.276079,
+     25.180142
+    ],
+    [
+     55.276046,
+     25.180125
+    ],
+    [
+     55.276112,
+     25.180021
+    ],
+    [
+     55.276422,
+     25.180182
+    ],
+    [
+     55.276351,
+     25.180294
+    ],
+    [
+     55.276249,
+     25.180242
+    ],
+    [
+     55.276218,
+     25.18029
+    ]
+   ],
+   "area_m2": 1090,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409272977",
+   "source_name": "Safeer Tower 2",
+   "source_date": "2025-02-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1546,
+   "shape": [
+    [
+     55.271019,
+     25.177591
+    ],
+    [
+     55.27076,
+     25.17733
+    ],
+    [
+     55.270787,
+     25.177053
+    ],
+    [
+     55.271018,
+     25.17691
+    ],
+    [
+     55.271068,
+     25.17687
+    ],
+    [
+     55.271464,
+     25.177254
+    ],
+    [
+     55.271019,
+     25.177591
+    ]
+   ],
+   "area_m2": 3209,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409272971",
+   "source_name": null,
+   "source_date": "2026-06-08",
    "checked_by": null,
    "checked_on": null
   },
@@ -959,6 +4202,222 @@
    "source": "https://www.openstreetmap.org/way/921433712",
    "source_name": "Azizi Tulip Residence",
    "source_date": "2025-01-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1656,
+   "shape": [
+    [
+     55.269779,
+     25.17946
+    ],
+    [
+     55.26943,
+     25.179368
+    ],
+    [
+     55.269014,
+     25.17927
+    ],
+    [
+     55.268746,
+     25.179893
+    ],
+    [
+     55.268859,
+     25.180067
+    ],
+    [
+     55.269473,
+     25.180225
+    ],
+    [
+     55.269524,
+     25.180101
+    ],
+    [
+     55.269779,
+     25.17946
+    ]
+   ],
+   "area_m2": 7144,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1075959486",
+   "source_name": null,
+   "source_date": "2026-08-02",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1665,
+   "shape": [
+    [
+     55.264932,
+     25.193277
+    ],
+    [
+     55.265538,
+     25.193678
+    ],
+    [
+     55.265679,
+     25.193541
+    ],
+    [
+     55.265279,
+     25.192973
+    ],
+    [
+     55.264932,
+     25.193277
+    ]
+   ],
+   "area_m2": 2558,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1146969101",
+   "source_name": "Paramount Hotel Midtown",
+   "source_date": "2026-11-06",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1680,
+   "shape": [
+    [
+     55.260425,
+     25.185596
+    ],
+    [
+     55.260709,
+     25.185483
+    ],
+    [
+     55.260781,
+     25.185454
+    ],
+    [
+     55.260768,
+     25.18543
+    ],
+    [
+     55.260756,
+     25.185397
+    ],
+    [
+     55.260819,
+     25.185373
+    ],
+    [
+     55.260569,
+     25.184804
+    ],
+    [
+     55.260451,
+     25.184852
+    ],
+    [
+     55.260426,
+     25.184799
+    ],
+    [
+     55.260029,
+     25.184954
+    ],
+    [
+     55.260067,
+     25.185003
+    ],
+    [
+     55.259989,
+     25.185034
+    ],
+    [
+     55.260425,
+     25.185596
+    ]
+   ],
+   "area_m2": 4323,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526166178",
+   "source_name": "Damac Merano Tower",
+   "source_date": "2026-06-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1685,
+   "shape": [
+    [
+     55.272013,
+     25.182545
+    ],
+    [
+     55.27215,
+     25.182627
+    ],
+    [
+     55.2722,
+     25.182608
+    ],
+    [
+     55.272317,
+     25.182671
+    ],
+    [
+     55.272319,
+     25.18272
+    ],
+    [
+     55.27244,
+     25.182762
+    ],
+    [
+     55.272267,
+     25.183121
+    ],
+    [
+     55.271735,
+     25.182903
+    ],
+    [
+     55.271322,
+     25.18251
+    ],
+    [
+     55.271639,
+     25.182223
+    ],
+    [
+     55.27174,
+     25.182327
+    ],
+    [
+     55.271794,
+     25.182322
+    ],
+    [
+     55.271882,
+     25.182399
+    ],
+    [
+     55.271867,
+     25.182438
+    ],
+    [
+     55.272013,
+     25.182545
+    ]
+   ],
+   "area_m2": 5107,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1490906297",
+   "source_name": null,
+   "source_date": "2026-06-14",
    "checked_by": null,
    "checked_on": null
   },
@@ -1327,6 +4786,71 @@
    "checked_on": null
   },
   {
+   "number": 1750,
+   "shape": [
+    [
+     55.276248,
+     25.185704
+    ],
+    [
+     55.275776,
+     25.185159
+    ],
+    [
+     55.275852,
+     25.185104
+    ],
+    [
+     55.275814,
+     25.185056
+    ],
+    [
+     55.275862,
+     25.18503
+    ],
+    [
+     55.27593,
+     25.185055
+    ],
+    [
+     55.276277,
+     25.18484
+    ],
+    [
+     55.276715,
+     25.185379
+    ],
+    [
+     55.276617,
+     25.185439
+    ],
+    [
+     55.276677,
+     25.185511
+    ],
+    [
+     55.276641,
+     25.185538
+    ],
+    [
+     55.276554,
+     25.185502
+    ],
+    [
+     55.276248,
+     25.185704
+    ]
+   ],
+   "area_m2": 4715,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/892540609",
+   "source_name": "Marquise Square Tower",
+   "source_date": "2026-07-04",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 1762,
    "shape": [
     [
@@ -1426,6 +4950,67 @@
    "source": "https://www.openstreetmap.org/way/921111595",
    "source_name": "Shaista by Azizi",
    "source_date": "2022-05-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1786,
+   "shape": [
+    [
+     55.282696,
+     25.187502
+    ],
+    [
+     55.28316,
+     25.187321
+    ],
+    [
+     55.28311,
+     25.187215
+    ],
+    [
+     55.283041,
+     25.187053
+    ],
+    [
+     55.282983,
+     25.186953
+    ],
+    [
+     55.282886,
+     25.186776
+    ],
+    [
+     55.282711,
+     25.186508
+    ],
+    [
+     55.282661,
+     25.18653
+    ],
+    [
+     55.282637,
+     25.186488
+    ],
+    [
+     55.282269,
+     25.186728
+    ],
+    [
+     55.282652,
+     25.187409
+    ],
+    [
+     55.282696,
+     25.187502
+    ]
+   ],
+   "area_m2": 5251,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1328787240",
+   "source_name": "Vera Residences",
+   "source_date": "2026-03-20",
    "checked_by": null,
    "checked_on": null
   },
@@ -1615,6 +5200,263 @@
    "checked_on": null
   },
   {
+   "number": 1868,
+   "shape": [
+    [
+     55.265538,
+     25.180126
+    ],
+    [
+     55.265522,
+     25.180039
+    ],
+    [
+     55.265471,
+     25.180049
+    ],
+    [
+     55.265408,
+     25.18006
+    ],
+    [
+     55.26529,
+     25.179475
+    ],
+    [
+     55.265851,
+     25.179378
+    ],
+    [
+     55.265969,
+     25.179974
+    ],
+    [
+     55.265843,
+     25.179994
+    ],
+    [
+     55.265859,
+     25.180076
+    ],
+    [
+     55.265538,
+     25.180126
+    ]
+   ],
+   "area_m2": 4125,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1075959477",
+   "source_name": "Elite Business Bay Residences",
+   "source_date": "2026-07-01",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1886,
+   "shape": [
+    [
+     55.292812,
+     25.184363
+    ],
+    [
+     55.292412,
+     25.183951
+    ],
+    [
+     55.291797,
+     25.184819
+    ],
+    [
+     55.291919,
+     25.18483
+    ],
+    [
+     55.29203,
+     25.184852
+    ],
+    [
+     55.292169,
+     25.184899
+    ],
+    [
+     55.292301,
+     25.184953
+    ],
+    [
+     55.292812,
+     25.184363
+    ]
+   ],
+   "area_m2": 5299,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/525130249",
+   "source_name": "SLS Dubai Hotel & Residences",
+   "source_date": "2026-03-15",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1889,
+   "shape": [
+    [
+     55.27957,
+     25.180439
+    ],
+    [
+     55.278939,
+     25.180304
+    ],
+    [
+     55.278936,
+     25.180849
+    ],
+    [
+     55.279261,
+     25.180904
+    ],
+    [
+     55.279258,
+     25.180969
+    ],
+    [
+     55.279554,
+     25.181025
+    ],
+    [
+     55.27957,
+     25.180439
+    ]
+   ],
+   "area_m2": 3939,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1076132551",
+   "source_name": null,
+   "source_date": "2026-03-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1891,
+   "shape": [
+    [
+     55.28287,
+     25.190277
+    ],
+    [
+     55.283089,
+     25.190187
+    ],
+    [
+     55.283328,
+     25.190023
+    ],
+    [
+     55.283684,
+     25.190538
+    ],
+    [
+     55.283697,
+     25.190585
+    ],
+    [
+     55.283677,
+     25.190629
+    ],
+    [
+     55.283632,
+     25.190664
+    ],
+    [
+     55.283604,
+     25.190684
+    ],
+    [
+     55.283537,
+     25.190718
+    ],
+    [
+     55.283467,
+     25.190747
+    ],
+    [
+     55.283384,
+     25.190771
+    ],
+    [
+     55.283305,
+     25.190783
+    ],
+    [
+     55.283212,
+     25.190781
+    ],
+    [
+     55.28287,
+     25.190277
+    ]
+   ],
+   "area_m2": 3945,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409858343",
+   "source_name": "MAG 318",
+   "source_date": "2026-07-17",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 1913,
+   "shape": [
+    [
+     55.283202,
+     25.18547
+    ],
+    [
+     55.28356,
+     25.185922
+    ],
+    [
+     55.283668,
+     25.186075
+    ],
+    [
+     55.283916,
+     25.186485
+    ],
+    [
+     55.283493,
+     25.186696
+    ],
+    [
+     55.283241,
+     25.186281
+    ],
+    [
+     55.28314,
+     25.186121
+    ],
+    [
+     55.282826,
+     25.185706
+    ],
+    [
+     55.283202,
+     25.18547
+    ]
+   ],
+   "area_m2": 6259,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1109717451",
+   "source_name": "J ONE",
+   "source_date": "2026-03-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 1918,
    "shape": [
     [
@@ -1737,6 +5579,145 @@
    "checked_on": null
   },
   {
+   "number": 2007,
+   "shape": [
+    [
+     55.259093,
+     25.184827
+    ],
+    [
+     55.25922,
+     25.184749
+    ],
+    [
+     55.259285,
+     25.184843
+    ],
+    [
+     55.25957,
+     25.184681
+    ],
+    [
+     55.259507,
+     25.184589
+    ],
+    [
+     55.259664,
+     25.184503
+    ],
+    [
+     55.259311,
+     25.183967
+    ],
+    [
+     55.258735,
+     25.184296
+    ],
+    [
+     55.259093,
+     25.184827
+    ]
+   ],
+   "area_m2": 5103,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526438745",
+   "source_name": "Urban Oasis",
+   "source_date": "2026-06-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2014,
+   "shape": [
+    [
+     55.26949,
+     25.180695
+    ],
+    [
+     55.268952,
+     25.180523
+    ],
+    [
+     55.268822,
+     25.181044
+    ],
+    [
+     55.269276,
+     25.181144
+    ],
+    [
+     55.26949,
+     25.180695
+    ]
+   ],
+   "area_m2": 2948,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1075959492",
+   "source_name": "Millennium Binghatti Residence",
+   "source_date": "2024-10-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2018,
+   "shape": [
+    [
+     55.282696,
+     25.187502
+    ],
+    [
+     55.282773,
+     25.18768
+    ],
+    [
+     55.28286,
+     25.187905
+    ],
+    [
+     55.282936,
+     25.188303
+    ],
+    [
+     55.283165,
+     25.188293
+    ],
+    [
+     55.283481,
+     25.188258
+    ],
+    [
+     55.283371,
+     25.187777
+    ],
+    [
+     55.283256,
+     25.187517
+    ],
+    [
+     55.283188,
+     25.187381
+    ],
+    [
+     55.28316,
+     25.187321
+    ],
+    [
+     55.282696,
+     25.187502
+    ]
+   ],
+   "area_m2": 5371,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409858344",
+   "source_name": "Reva Residences",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2044,
    "shape": [
     [
@@ -1819,6 +5800,55 @@
    "checked_on": null
   },
   {
+   "number": 2087,
+   "shape": [
+    [
+     55.283122,
+     25.182784
+    ],
+    [
+     55.283093,
+     25.182827
+    ],
+    [
+     55.283003,
+     25.182777
+    ],
+    [
+     55.282736,
+     25.183175
+    ],
+    [
+     55.283127,
+     25.18339
+    ],
+    [
+     55.283391,
+     25.182997
+    ],
+    [
+     55.283323,
+     25.18296
+    ],
+    [
+     55.283355,
+     25.182912
+    ],
+    [
+     55.283122,
+     25.182784
+    ]
+   ],
+   "area_m2": 2526,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/532853106",
+   "source_name": "Dolphin Tower",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2154,
    "shape": [
     [
@@ -1860,6 +5890,67 @@
    "source": "https://www.openstreetmap.org/way/1075265016",
    "source_name": null,
    "source_date": "2026-03-24",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2155,
+   "shape": [
+    [
+     55.261315,
+     25.184419
+    ],
+    [
+     55.261386,
+     25.1844
+    ],
+    [
+     55.261445,
+     25.184384
+    ],
+    [
+     55.261423,
+     25.184323
+    ],
+    [
+     55.261679,
+     25.184255
+    ],
+    [
+     55.261905,
+     25.184376
+    ],
+    [
+     55.262046,
+     25.184828
+    ],
+    [
+     55.261809,
+     25.184899
+    ],
+    [
+     55.26183,
+     25.184957
+    ],
+    [
+     55.2616,
+     25.185024
+    ],
+    [
+     55.261549,
+     25.185039
+    ],
+    [
+     55.261315,
+     25.184419
+    ]
+   ],
+   "area_m2": 4038,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1329005885",
+   "source_name": "Damac Zada Tower",
+   "source_date": "2026-06-26",
    "checked_by": null,
    "checked_on": null
   },
@@ -1934,6 +6025,79 @@
    "checked_on": null
   },
   {
+   "number": 2208,
+   "shape": [
+    [
+     55.290226,
+     25.184879
+    ],
+    [
+     55.289649,
+     25.184403
+    ],
+    [
+     55.289771,
+     25.184368
+    ],
+    [
+     55.289913,
+     25.184343
+    ],
+    [
+     55.290261,
+     25.184365
+    ],
+    [
+     55.290413,
+     25.184407
+    ],
+    [
+     55.290554,
+     25.184465
+    ],
+    [
+     55.290658,
+     25.18453
+    ],
+    [
+     55.290723,
+     25.184594
+    ],
+    [
+     55.290763,
+     25.184653
+    ],
+    [
+     55.290664,
+     25.184659
+    ],
+    [
+     55.290542,
+     25.184687
+    ],
+    [
+     55.290424,
+     25.184735
+    ],
+    [
+     55.290321,
+     25.184799
+    ],
+    [
+     55.290226,
+     25.184879
+    ]
+   ],
+   "area_m2": 3411,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1115973490",
+   "source_name": "Nobles Tower",
+   "source_date": "2026-03-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2209,
    "shape": [
     [
@@ -1963,6 +6127,43 @@
    "source": "https://www.openstreetmap.org/way/1058610639",
    "source_name": "Murano Residences 5",
    "source_date": "2022-05-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2214,
+   "shape": [
+    [
+     55.286012,
+     25.186815
+    ],
+    [
+     55.286926,
+     25.186648
+    ],
+    [
+     55.286878,
+     25.186595
+    ],
+    [
+     55.286592,
+     25.18627
+    ],
+    [
+     55.285895,
+     25.186422
+    ],
+    [
+     55.286012,
+     25.186815
+    ]
+   ],
+   "area_m2": 3867,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/399900595",
+   "source_name": "15 Northside",
+   "source_date": "2026-03-20",
    "checked_by": null,
    "checked_on": null
   },
@@ -2028,6 +6229,51 @@
    "source": "https://www.openstreetmap.org/way/1083776010",
    "source_name": "Joya Blanca Residences",
    "source_date": "2026-03-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2270,
+   "shape": [
+    [
+     55.292679,
+     25.185269
+    ],
+    [
+     55.293391,
+     25.184967
+    ],
+    [
+     55.292819,
+     25.184367
+    ],
+    [
+     55.29231,
+     25.184956
+    ],
+    [
+     55.292396,
+     25.185004
+    ],
+    [
+     55.292496,
+     25.185081
+    ],
+    [
+     55.29257,
+     25.185143
+    ],
+    [
+     55.292679,
+     25.185269
+    ]
+   ],
+   "area_m2": 5361,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1115973491",
+   "source_name": "Regalia By Deyaar",
+   "source_date": "2026-03-15",
    "checked_by": null,
    "checked_on": null
   },
@@ -2122,6 +6368,124 @@
    "checked_on": null
   },
   {
+   "number": 2284,
+   "shape": [
+    [
+     55.266355,
+     25.185132
+    ],
+    [
+     55.266683,
+     25.184885
+    ],
+    [
+     55.266588,
+     25.184782
+    ],
+    [
+     55.266675,
+     25.184722
+    ],
+    [
+     55.266378,
+     25.184391
+    ],
+    [
+     55.266286,
+     25.184288
+    ],
+    [
+     55.266183,
+     25.184374
+    ],
+    [
+     55.266132,
+     25.184318
+    ],
+    [
+     55.265861,
+     25.184509
+    ],
+    [
+     55.265908,
+     25.184562
+    ],
+    [
+     55.265861,
+     25.184596
+    ],
+    [
+     55.266204,
+     25.184969
+    ],
+    [
+     55.266355,
+     25.185132
+    ]
+   ],
+   "area_m2": 4262,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1145554034",
+   "source_name": "Peninsula One",
+   "source_date": "2026-06-29",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2302,
+   "shape": [
+    [
+     55.26626,
+     25.187293
+    ],
+    [
+     55.266161,
+     25.187221
+    ],
+    [
+     55.265997,
+     25.187092
+    ],
+    [
+     55.265802,
+     25.186915
+    ],
+    [
+     55.265748,
+     25.186632
+    ],
+    [
+     55.265807,
+     25.186398
+    ],
+    [
+     55.266077,
+     25.186169
+    ],
+    [
+     55.266263,
+     25.186259
+    ],
+    [
+     55.266476,
+     25.18633
+    ],
+    [
+     55.26626,
+     25.187293
+    ]
+   ],
+   "area_m2": 5777,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/406445076",
+   "source_name": null,
+   "source_date": "2026-06-10",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2313,
    "shape": [
     [
@@ -2175,6 +6539,92 @@
    "checked_on": null
   },
   {
+   "number": 2318,
+   "shape": [
+    [
+     55.266704,
+     25.18563
+    ],
+    [
+     55.266738,
+     25.185501
+    ],
+    [
+     55.26655,
+     25.185459
+    ],
+    [
+     55.266227,
+     25.185699
+    ],
+    [
+     55.266374,
+     25.185861
+    ],
+    [
+     55.26642,
+     25.185829
+    ],
+    [
+     55.266511,
+     25.185934
+    ],
+    [
+     55.266593,
+     25.18581
+    ],
+    [
+     55.266704,
+     25.18563
+    ]
+   ],
+   "area_m2": 1420,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1478520269",
+   "source_name": "Two",
+   "source_date": "2026-06-29",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2344,
+   "shape": [
+    [
+     55.266594,
+     25.183772
+    ],
+    [
+     55.266667,
+     25.183559
+    ],
+    [
+     55.266241,
+     25.18344
+    ],
+    [
+     55.26617,
+     25.183659
+    ],
+    [
+     55.266381,
+     25.183715
+    ],
+    [
+     55.266594,
+     25.183772
+    ]
+   ],
+   "area_m2": 1118,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1494150400",
+   "source_name": "Five",
+   "source_date": "2026-07-03",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2360,
    "shape": [
     [
@@ -2205,6 +6655,92 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2366,
+   "shape": [
+    [
+     55.285891,
+     25.186389
+    ],
+    [
+     55.285749,
+     25.186007
+    ],
+    [
+     55.286305,
+     25.185788
+    ],
+    [
+     55.286595,
+     25.186211
+    ],
+    [
+     55.285891,
+     25.186389
+    ]
+   ],
+   "area_m2": 3310,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1109717448",
+   "source_name": "Binghatti Canal",
+   "source_date": "2026-03-20",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2372,
+   "shape": [
+    [
+     55.269124,
+     25.185513
+    ],
+    [
+     55.268662,
+     25.185007
+    ],
+    [
+     55.268565,
+     25.185032
+    ],
+    [
+     55.268514,
+     25.185104
+    ],
+    [
+     55.268704,
+     25.185306
+    ],
+    [
+     55.268781,
+     25.185388
+    ],
+    [
+     55.268984,
+     25.18562
+    ],
+    [
+     55.269076,
+     25.18559
+    ],
+    [
+     55.269097,
+     25.185551
+    ],
+    [
+     55.269124,
+     25.185513
+    ]
+   ],
+   "area_m2": 1390,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1494150406",
+   "source_name": "Three",
+   "source_date": "2026-06-29",
    "checked_by": null,
    "checked_on": null
   },
@@ -2276,6 +6812,63 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2402,
+   "shape": [
+    [
+     55.274624,
+     25.180219
+    ],
+    [
+     55.274519,
+     25.180105
+    ],
+    [
+     55.274391,
+     25.179974
+    ],
+    [
+     55.27432,
+     25.179964
+    ],
+    [
+     55.273887,
+     25.180257
+    ],
+    [
+     55.273884,
+     25.180319
+    ],
+    [
+     55.273874,
+     25.180468
+    ],
+    [
+     55.274281,
+     25.180485
+    ],
+    [
+     55.27435,
+     25.180486
+    ],
+    [
+     55.27461,
+     25.180276
+    ],
+    [
+     55.274624,
+     25.180219
+    ]
+   ],
+   "area_m2": 2875,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1494150419",
+   "source_name": "Paragon",
+   "source_date": "2026-06-29",
    "checked_by": null,
    "checked_on": null
   },
@@ -2395,6 +6988,151 @@
    "checked_on": null
   },
   {
+   "number": 2436,
+   "shape": [
+    [
+     55.265111,
+     25.183407
+    ],
+    [
+     55.265125,
+     25.183407
+    ],
+    [
+     55.265146,
+     25.1834
+    ],
+    [
+     55.2652,
+     25.183363
+    ],
+    [
+     55.265279,
+     25.183281
+    ],
+    [
+     55.265345,
+     25.183196
+    ],
+    [
+     55.265411,
+     25.18311
+    ],
+    [
+     55.265445,
+     25.18302
+    ],
+    [
+     55.265459,
+     25.182949
+    ],
+    [
+     55.265458,
+     25.182916
+    ],
+    [
+     55.265443,
+     25.182898
+    ],
+    [
+     55.265416,
+     25.182887
+    ],
+    [
+     55.265274,
+     25.182871
+    ],
+    [
+     55.265152,
+     25.182852
+    ],
+    [
+     55.265076,
+     25.182838
+    ],
+    [
+     55.26496,
+     25.182799
+    ],
+    [
+     55.264913,
+     25.182789
+    ],
+    [
+     55.264849,
+     25.182789
+    ],
+    [
+     55.264788,
+     25.182803
+    ],
+    [
+     55.264745,
+     25.182819
+    ],
+    [
+     55.264728,
+     25.182826
+    ],
+    [
+     55.264711,
+     25.182843
+    ],
+    [
+     55.264702,
+     25.182863
+    ],
+    [
+     55.264697,
+     25.182914
+    ],
+    [
+     55.264719,
+     25.182966
+    ],
+    [
+     55.264762,
+     25.18301
+    ],
+    [
+     55.264823,
+     25.183076
+    ],
+    [
+     55.264874,
+     25.183137
+    ],
+    [
+     55.264985,
+     25.183245
+    ],
+    [
+     55.265042,
+     25.183308
+    ],
+    [
+     55.265062,
+     25.183344
+    ],
+    [
+     55.265093,
+     25.183399
+    ],
+    [
+     55.265111,
+     25.183407
+    ]
+   ],
+   "area_m2": 3118,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527622188",
+   "source_name": "Jumeirah Living Business Bay",
+   "source_date": "2026-09-03",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2446,
    "shape": [
     [
@@ -2440,6 +7178,100 @@
    "source": "https://www.openstreetmap.org/way/1448277869",
    "source_name": null,
    "source_date": "2025-11-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2460,
+   "shape": [
+    [
+     55.261211,
+     25.183885
+    ],
+    [
+     55.261385,
+     25.183831
+    ],
+    [
+     55.261415,
+     25.183913
+    ],
+    [
+     55.261609,
+     25.183857
+    ],
+    [
+     55.261752,
+     25.183717
+    ],
+    [
+     55.261691,
+     25.183253
+    ],
+    [
+     55.261447,
+     25.183137
+    ],
+    [
+     55.260965,
+     25.183293
+    ],
+    [
+     55.261211,
+     25.183885
+    ]
+   ],
+   "area_m2": 4732,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526417641",
+   "source_name": "Chic Tower",
+   "source_date": "2026-06-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2461,
+   "shape": [
+    [
+     55.268263,
+     25.184666
+    ],
+    [
+     55.268234,
+     25.184427
+    ],
+    [
+     55.268224,
+     25.184342
+    ],
+    [
+     55.267865,
+     25.184377
+    ],
+    [
+     55.267876,
+     25.184503
+    ],
+    [
+     55.267904,
+     25.184701
+    ],
+    [
+     55.267989,
+     25.184692
+    ],
+    [
+     55.268263,
+     25.184666
+    ]
+   ],
+   "area_m2": 1320,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1494150398",
+   "source_name": "Four",
+   "source_date": "2026-07-03",
    "checked_by": null,
    "checked_on": null
   },
@@ -2511,6 +7343,51 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2480,
+   "shape": [
+    [
+     55.293355,
+     25.187029
+    ],
+    [
+     55.292937,
+     25.186401
+    ],
+    [
+     55.292872,
+     25.186499
+    ],
+    [
+     55.292811,
+     25.186575
+    ],
+    [
+     55.292747,
+     25.186637
+    ],
+    [
+     55.292672,
+     25.186691
+    ],
+    [
+     55.293027,
+     25.18722
+    ],
+    [
+     55.293355,
+     25.187029
+    ]
+   ],
+   "area_m2": 2887,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1494150427",
+   "source_name": "Burj Binghatti Jacob & Co Residences",
+   "source_date": "2026-11-05",
    "checked_by": null,
    "checked_on": null
   },
@@ -2786,6 +7663,231 @@
    "checked_on": null
   },
   {
+   "number": 2547,
+   "shape": [
+    [
+     55.265287,
+     25.187235
+    ],
+    [
+     55.265266,
+     25.187234
+    ],
+    [
+     55.265182,
+     25.187227
+    ],
+    [
+     55.265083,
+     25.187223
+    ],
+    [
+     55.265032,
+     25.187234
+    ],
+    [
+     55.264982,
+     25.187267
+    ],
+    [
+     55.264926,
+     25.18733
+    ],
+    [
+     55.264886,
+     25.187395
+    ],
+    [
+     55.264854,
+     25.187464
+    ],
+    [
+     55.26483,
+     25.187543
+    ],
+    [
+     55.264815,
+     25.187618
+    ],
+    [
+     55.264825,
+     25.187688
+    ],
+    [
+     55.264858,
+     25.187746
+    ],
+    [
+     55.264892,
+     25.18779
+    ],
+    [
+     55.264947,
+     25.187836
+    ],
+    [
+     55.264995,
+     25.187856
+    ],
+    [
+     55.265036,
+     25.187865
+    ],
+    [
+     55.265044,
+     25.187864
+    ],
+    [
+     55.265064,
+     25.187874
+    ],
+    [
+     55.265101,
+     25.187889
+    ],
+    [
+     55.265143,
+     25.187899
+    ],
+    [
+     55.26517,
+     25.187905
+    ],
+    [
+     55.265353,
+     25.187901
+    ],
+    [
+     55.265393,
+     25.18791
+    ],
+    [
+     55.265428,
+     25.187941
+    ],
+    [
+     55.265441,
+     25.187966
+    ],
+    [
+     55.265428,
+     25.188051
+    ],
+    [
+     55.26543,
+     25.188075
+    ],
+    [
+     55.265443,
+     25.188103
+    ],
+    [
+     55.26547,
+     25.188128
+    ],
+    [
+     55.265762,
+     25.18829
+    ],
+    [
+     55.26579,
+     25.188292
+    ],
+    [
+     55.265805,
+     25.188266
+    ],
+    [
+     55.265819,
+     25.188229
+    ],
+    [
+     55.265884,
+     25.187921
+    ],
+    [
+     55.265913,
+     25.187874
+    ],
+    [
+     55.265928,
+     25.187816
+    ],
+    [
+     55.265938,
+     25.187712
+    ],
+    [
+     55.265901,
+     25.187622
+    ],
+    [
+     55.265773,
+     25.187509
+    ],
+    [
+     55.265637,
+     25.187391
+    ],
+    [
+     55.265609,
+     25.187378
+    ],
+    [
+     55.265581,
+     25.187375
+    ],
+    [
+     55.265552,
+     25.187376
+    ],
+    [
+     55.265534,
+     25.187382
+    ],
+    [
+     55.265505,
+     25.187377
+    ],
+    [
+     55.26548,
+     25.187372
+    ],
+    [
+     55.26541,
+     25.187356
+    ],
+    [
+     55.265342,
+     25.187321
+    ],
+    [
+     55.265341,
+     25.187294
+    ],
+    [
+     55.265332,
+     25.187262
+    ],
+    [
+     55.265316,
+     25.187245
+    ],
+    [
+     55.265287,
+     25.187235
+    ]
+   ],
+   "area_m2": 7826,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1528707146",
+   "source_name": "Bugatti Residences",
+   "source_date": "2026-07-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2566,
    "shape": [
     [
@@ -2877,6 +7979,79 @@
    "checked_on": null
   },
   {
+   "number": 2602,
+   "shape": [
+    [
+     55.278343,
+     25.183422
+    ],
+    [
+     55.278342,
+     25.183457
+    ],
+    [
+     55.278273,
+     25.183458
+    ],
+    [
+     55.278291,
+     25.183805
+    ],
+    [
+     55.278331,
+     25.183833
+    ],
+    [
+     55.278386,
+     25.183843
+    ],
+    [
+     55.278566,
+     25.183841
+    ],
+    [
+     55.278644,
+     25.18383
+    ],
+    [
+     55.278708,
+     25.183811
+    ],
+    [
+     55.278775,
+     25.183777
+    ],
+    [
+     55.279036,
+     25.183519
+    ],
+    [
+     55.279053,
+     25.18348
+    ],
+    [
+     55.279029,
+     25.183453
+    ],
+    [
+     55.278986,
+     25.183436
+    ],
+    [
+     55.278343,
+     25.183422
+    ]
+   ],
+   "area_m2": 2815,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1528974544",
+   "source_name": "1",
+   "source_date": "2026-06-29",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2608,
    "shape": [
     [
@@ -2911,6 +8086,47 @@
    "checked_on": null
   },
   {
+   "number": 2611,
+   "shape": [
+    [
+     55.268406,
+     25.188705
+    ],
+    [
+     55.268315,
+     25.189094
+    ],
+    [
+     55.269128,
+     25.189102
+    ],
+    [
+     55.269134,
+     25.188841
+    ],
+    [
+     55.26853,
+     25.188827
+    ],
+    [
+     55.268533,
+     25.188703
+    ],
+    [
+     55.268406,
+     25.188705
+    ]
+   ],
+   "area_m2": 2521,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1541271831",
+   "source_name": "The Edge",
+   "source_date": "2026-07-21",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2613,
    "shape": [
     [
@@ -2941,6 +8157,176 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2615,
+   "shape": [
+    [
+     55.279721,
+     25.183525
+    ],
+    [
+     55.279626,
+     25.183534
+    ],
+    [
+     55.279542,
+     25.18357
+    ],
+    [
+     55.279472,
+     25.183614
+    ],
+    [
+     55.279385,
+     25.183694
+    ],
+    [
+     55.27921,
+     25.183841
+    ],
+    [
+     55.279208,
+     25.183865
+    ],
+    [
+     55.279217,
+     25.183889
+    ],
+    [
+     55.279239,
+     25.183903
+    ],
+    [
+     55.279284,
+     25.183914
+    ],
+    [
+     55.279448,
+     25.18394
+    ],
+    [
+     55.27968,
+     25.183982
+    ],
+    [
+     55.280015,
+     25.184065
+    ],
+    [
+     55.280208,
+     25.183632
+    ],
+    [
+     55.279863,
+     25.18355
+    ],
+    [
+     55.279721,
+     25.183525
+    ]
+   ],
+   "area_m2": 3784,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1528974545",
+   "source_name": "2",
+   "source_date": "2026-07-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2616,
+   "shape": [
+    [
+     55.263561,
+     25.181453
+    ],
+    [
+     55.264299,
+     25.181338
+    ],
+    [
+     55.264226,
+     25.180961
+    ],
+    [
+     55.264049,
+     25.180988
+    ],
+    [
+     55.263985,
+     25.180998
+    ],
+    [
+     55.263977,
+     25.180943
+    ],
+    [
+     55.263969,
+     25.180933
+    ],
+    [
+     55.263958,
+     25.180927
+    ],
+    [
+     55.263943,
+     25.180923
+    ],
+    [
+     55.263871,
+     25.180932
+    ],
+    [
+     55.263861,
+     25.180933
+    ],
+    [
+     55.263843,
+     25.180941
+    ],
+    [
+     55.263797,
+     25.180993
+    ],
+    [
+     55.263697,
+     25.181008
+    ],
+    [
+     55.263691,
+     25.181011
+    ],
+    [
+     55.263687,
+     25.181015
+    ],
+    [
+     55.263686,
+     25.181021
+    ],
+    [
+     55.263689,
+     25.181043
+    ],
+    [
+     55.263488,
+     25.181074
+    ],
+    [
+     55.263561,
+     25.181453
+    ]
+   ],
+   "area_m2": 3400,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527242510",
+   "source_name": "DG1 Living",
+   "source_date": "2026-06-22",
    "checked_by": null,
    "checked_on": null
   },
@@ -3039,6 +8425,103 @@
    "checked_on": null
   },
   {
+   "number": 2625,
+   "shape": [
+    [
+     55.280612,
+     25.181873
+    ],
+    [
+     55.280596,
+     25.18185
+    ],
+    [
+     55.280548,
+     25.181829
+    ],
+    [
+     55.280092,
+     25.181712
+    ],
+    [
+     55.280046,
+     25.181725
+    ],
+    [
+     55.28001,
+     25.18175
+    ],
+    [
+     55.279905,
+     25.182074
+    ],
+    [
+     55.279899,
+     25.182097
+    ],
+    [
+     55.279903,
+     25.182123
+    ],
+    [
+     55.279924,
+     25.182138
+    ],
+    [
+     55.279996,
+     25.182156
+    ],
+    [
+     55.280173,
+     25.182152
+    ],
+    [
+     55.280209,
+     25.182195
+    ],
+    [
+     55.28023,
+     25.182209
+    ],
+    [
+     55.280301,
+     25.182226
+    ],
+    [
+     55.28032,
+     25.182227
+    ],
+    [
+     55.280338,
+     25.182216
+    ],
+    [
+     55.280603,
+     25.181965
+    ],
+    [
+     55.280615,
+     25.181939
+    ],
+    [
+     55.280618,
+     25.181904
+    ],
+    [
+     55.280612,
+     25.181873
+    ]
+   ],
+   "area_m2": 2733,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1528974543",
+   "source_name": "Canal Crown",
+   "source_date": "2026-07-01",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2632,
    "shape": [
     [
@@ -3073,6 +8556,59 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2643,
+   "shape": [
+    [
+     55.2811,
+     25.183895
+    ],
+    [
+     55.280833,
+     25.183783
+    ],
+    [
+     55.28058,
+     25.183694
+    ],
+    [
+     55.280348,
+     25.183619
+    ],
+    [
+     55.280149,
+     25.184145
+    ],
+    [
+     55.280379,
+     25.184211
+    ],
+    [
+     55.280584,
+     25.184285
+    ],
+    [
+     55.280852,
+     25.184392
+    ],
+    [
+     55.280884,
+     25.184328
+    ],
+    [
+     55.2811,
+     25.183895
+    ]
+   ],
+   "area_m2": 4806,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1124400925",
+   "source_name": "Trillionaire Residences",
+   "source_date": "2026-06-14",
    "checked_by": null,
    "checked_on": null
   },
@@ -3130,6 +8666,140 @@
    "source": "https://www.openstreetmap.org/way/1491454426",
    "source_name": null,
    "source_date": "2026-03-22",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2654,
+   "shape": [
+    [
+     55.275654,
+     25.179463
+    ],
+    [
+     55.275861,
+     25.179614
+    ],
+    [
+     55.27609,
+     25.179746
+    ],
+    [
+     55.276694,
+     25.179082
+    ],
+    [
+     55.276312,
+     25.178794
+    ],
+    [
+     55.275654,
+     25.179463
+    ]
+   ],
+   "area_m2": 5096,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527435325",
+   "source_name": null,
+   "source_date": "2026-06-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2656,
+   "shape": [
+    [
+     55.253723,
+     25.182144
+    ],
+    [
+     55.253719,
+     25.182119
+    ],
+    [
+     55.253707,
+     25.182099
+    ],
+    [
+     55.253327,
+     25.181688
+    ],
+    [
+     55.253306,
+     25.181671
+    ],
+    [
+     55.253286,
+     25.181663
+    ],
+    [
+     55.253262,
+     25.181666
+    ],
+    [
+     55.253239,
+     25.181676
+    ],
+    [
+     55.252591,
+     25.182178
+    ],
+    [
+     55.252578,
+     25.182193
+    ],
+    [
+     55.252573,
+     25.182211
+    ],
+    [
+     55.252574,
+     25.182232
+    ],
+    [
+     55.252583,
+     25.182252
+    ],
+    [
+     55.252952,
+     25.182641
+    ],
+    [
+     55.252977,
+     25.182659
+    ],
+    [
+     55.253003,
+     25.182668
+    ],
+    [
+     55.253033,
+     25.182666
+    ],
+    [
+     55.253062,
+     25.182658
+    ],
+    [
+     55.253704,
+     25.182185
+    ],
+    [
+     55.253717,
+     25.182164
+    ],
+    [
+     55.253723,
+     25.182144
+    ]
+   ],
+   "area_m2": 6982,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1496576973",
+   "source_name": "Al Habtoor Tower",
+   "source_date": "2026-06-25",
    "checked_by": null,
    "checked_on": null
   },
@@ -3248,6 +8918,63 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2727,
+   "shape": [
+    [
+     55.273846,
+     25.177638
+    ],
+    [
+     55.273775,
+     25.177559
+    ],
+    [
+     55.273693,
+     25.177472
+    ],
+    [
+     55.273612,
+     25.177399
+    ],
+    [
+     55.273556,
+     25.177441
+    ],
+    [
+     55.273475,
+     25.177362
+    ],
+    [
+     55.273172,
+     25.177646
+    ],
+    [
+     55.273509,
+     25.178
+    ],
+    [
+     55.273855,
+     25.177755
+    ],
+    [
+     55.273784,
+     25.177679
+    ],
+    [
+     55.273846,
+     25.177638
+    ]
+   ],
+   "area_m2": 2704,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1535497431",
+   "source_name": "VYB",
+   "source_date": "2026-07-05",
    "checked_by": null,
    "checked_on": null
   },
@@ -3558,6 +9285,39 @@
    "checked_on": null
   },
   {
+   "number": 2832,
+   "shape": [
+    [
+     55.28354,
+     25.186818
+    ],
+    [
+     55.283775,
+     25.187365
+    ],
+    [
+     55.284211,
+     25.187211
+    ],
+    [
+     55.283976,
+     25.186665
+    ],
+    [
+     55.28354,
+     25.186818
+    ]
+   ],
+   "area_m2": 3064,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1533758095",
+   "source_name": "The Crestmark",
+   "source_date": "2026-06-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 2863,
    "shape": [
     [
@@ -3592,6 +9352,192 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2876,
+   "shape": [
+    [
+     55.286488,
+     25.187184
+    ],
+    [
+     55.286389,
+     25.187248
+    ],
+    [
+     55.286291,
+     25.187407
+    ],
+    [
+     55.286262,
+     25.187532
+    ],
+    [
+     55.286446,
+     25.187615
+    ],
+    [
+     55.286546,
+     25.187518
+    ],
+    [
+     55.286589,
+     25.187416
+    ],
+    [
+     55.286722,
+     25.187468
+    ],
+    [
+     55.286755,
+     25.18759
+    ],
+    [
+     55.286898,
+     25.187618
+    ],
+    [
+     55.286977,
+     25.187522
+    ],
+    [
+     55.28701,
+     25.187281
+    ],
+    [
+     55.286828,
+     25.187237
+    ],
+    [
+     55.286776,
+     25.187309
+    ],
+    [
+     55.286649,
+     25.187256
+    ],
+    [
+     55.286488,
+     25.187184
+    ]
+   ],
+   "area_m2": 2272,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1540030616",
+   "source_name": "Regent Residences Dubai Sankari Place",
+   "source_date": "2026-07-17",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2885,
+   "shape": [
+    [
+     55.290258,
+     25.1901
+    ],
+    [
+     55.289953,
+     25.190177
+    ],
+    [
+     55.289897,
+     25.190324
+    ],
+    [
+     55.289852,
+     25.190459
+    ],
+    [
+     55.289845,
+     25.190478
+    ],
+    [
+     55.289788,
+     25.190608
+    ],
+    [
+     55.289721,
+     25.190736
+    ],
+    [
+     55.289635,
+     25.190896
+    ],
+    [
+     55.289611,
+     25.190932
+    ],
+    [
+     55.289606,
+     25.190963
+    ],
+    [
+     55.28962,
+     25.19099
+    ],
+    [
+     55.289703,
+     25.191082
+    ],
+    [
+     55.289726,
+     25.191095
+    ],
+    [
+     55.289752,
+     25.191101
+    ],
+    [
+     55.289779,
+     25.19109
+    ],
+    [
+     55.290401,
+     25.190764
+    ],
+    [
+     55.290435,
+     25.19074
+    ],
+    [
+     55.290447,
+     25.190715
+    ],
+    [
+     55.290447,
+     25.190685
+    ],
+    [
+     55.29035,
+     25.190248
+    ],
+    [
+     55.29034,
+     25.190198
+    ],
+    [
+     55.29032,
+     25.190157
+    ],
+    [
+     55.290293,
+     25.190123
+    ],
+    [
+     55.290258,
+     25.1901
+    ]
+   ],
+   "area_m2": 5416,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1530057091",
+   "source_name": "Vela Viento",
+   "source_date": "2026-06-30",
    "checked_by": null,
    "checked_on": null
   },
@@ -3660,6 +9606,103 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2929,
+   "shape": [
+    [
+     55.260529,
+     25.182037
+    ],
+    [
+     55.260613,
+     25.182022
+    ],
+    [
+     55.261568,
+     25.181852
+    ],
+    [
+     55.261636,
+     25.18184
+    ],
+    [
+     55.26163,
+     25.181806
+    ],
+    [
+     55.261626,
+     25.18178
+    ],
+    [
+     55.261579,
+     25.181514
+    ],
+    [
+     55.261563,
+     25.181419
+    ],
+    [
+     55.26156,
+     25.181398
+    ],
+    [
+     55.261549,
+     25.18138
+    ],
+    [
+     55.26153,
+     25.181364
+    ],
+    [
+     55.261505,
+     25.181355
+    ],
+    [
+     55.261481,
+     25.181353
+    ],
+    [
+     55.261463,
+     25.181355
+    ],
+    [
+     55.261444,
+     25.181362
+    ],
+    [
+     55.26095,
+     25.181629
+    ],
+    [
+     55.260558,
+     25.181849
+    ],
+    [
+     55.260503,
+     25.181881
+    ],
+    [
+     55.260495,
+     25.181885
+    ],
+    [
+     55.260511,
+     25.181956
+    ],
+    [
+     55.260529,
+     25.182037
+    ]
+   ],
+   "area_m2": 4391,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527242507",
+   "source_name": "One River Point",
+   "source_date": "2026-06-08",
    "checked_by": null,
    "checked_on": null
   },
@@ -3761,6 +9804,47 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 2966,
+   "shape": [
+    [
+     55.274516,
+     25.181097
+    ],
+    [
+     55.275079,
+     25.181625
+    ],
+    [
+     55.275175,
+     25.181655
+    ],
+    [
+     55.275657,
+     25.18148
+    ],
+    [
+     55.275383,
+     25.18077
+    ],
+    [
+     55.275105,
+     25.180866
+    ],
+    [
+     55.274516,
+     25.181097
+    ]
+   ],
+   "area_m2": 6315,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527435322",
+   "source_name": "Rove Home Marasi Drive",
+   "source_date": "2026-07-06",
    "checked_by": null,
    "checked_on": null
   },
@@ -3912,6 +9996,51 @@
    "checked_on": null
   },
   {
+   "number": 3030,
+   "shape": [
+    [
+     55.293366,
+     25.184996
+    ],
+    [
+     55.293413,
+     25.185079
+    ],
+    [
+     55.293431,
+     25.18555
+    ],
+    [
+     55.292829,
+     25.18556
+    ],
+    [
+     55.292776,
+     25.185417
+    ],
+    [
+     55.292694,
+     25.185279
+    ],
+    [
+     55.293015,
+     25.185145
+    ],
+    [
+     55.293366,
+     25.184996
+    ]
+   ],
+   "area_m2": 3220,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1534273213",
+   "source_name": "Century Tower",
+   "source_date": "2026-07-01",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 3041,
    "shape": [
     [
@@ -4015,6 +10144,87 @@
    "checked_on": null
   },
   {
+   "number": 3052,
+   "shape": [
+    [
+     55.273687,
+     25.178623
+    ],
+    [
+     55.273698,
+     25.17865
+    ],
+    [
+     55.273949,
+     25.178919
+    ],
+    [
+     55.273975,
+     25.178935
+    ],
+    [
+     55.274008,
+     25.178936
+    ],
+    [
+     55.274028,
+     25.178926
+    ],
+    [
+     55.274463,
+     25.178593
+    ],
+    [
+     55.274475,
+     25.178569
+    ],
+    [
+     55.274474,
+     25.178545
+    ],
+    [
+     55.274461,
+     25.178524
+    ],
+    [
+     55.274208,
+     25.178253
+    ],
+    [
+     55.274192,
+     25.178242
+    ],
+    [
+     55.274164,
+     25.178237
+    ],
+    [
+     55.274141,
+     25.178247
+    ],
+    [
+     55.273707,
+     25.17858
+    ],
+    [
+     55.273692,
+     25.1786
+    ],
+    [
+     55.273687,
+     25.178623
+    ]
+   ],
+   "area_m2": 3367,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1529316689",
+   "source_name": "Onda",
+   "source_date": "2026-06-29",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 3068,
    "shape": [
     [
@@ -4083,6 +10293,107 @@
    "checked_on": null
   },
   {
+   "number": 3107,
+   "shape": [
+    [
+     55.263696,
+     25.184152
+    ],
+    [
+     55.264338,
+     25.183628
+    ],
+    [
+     55.264327,
+     25.183617
+    ],
+    [
+     55.264258,
+     25.183573
+    ],
+    [
+     55.264272,
+     25.183557
+    ],
+    [
+     55.264189,
+     25.183496
+    ],
+    [
+     55.264201,
+     25.183482
+    ],
+    [
+     55.264099,
+     25.183412
+    ],
+    [
+     55.264112,
+     25.183398
+    ],
+    [
+     55.264018,
+     25.183319
+    ],
+    [
+     55.264029,
+     25.183304
+    ],
+    [
+     55.263925,
+     25.183229
+    ],
+    [
+     55.263939,
+     25.183214
+    ],
+    [
+     55.263842,
+     25.183143
+    ],
+    [
+     55.263855,
+     25.183127
+    ],
+    [
+     55.26384,
+     25.183111
+    ],
+    [
+     55.263062,
+     25.183864
+    ],
+    [
+     55.263166,
+     25.183894
+    ],
+    [
+     55.263274,
+     25.183931
+    ],
+    [
+     55.263501,
+     25.184032
+    ],
+    [
+     55.2636,
+     25.184083
+    ],
+    [
+     55.263696,
+     25.184152
+    ]
+   ],
+   "area_m2": 6996,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527304287",
+   "source_name": "One by Binghatti",
+   "source_date": "2026-06-26",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 3109,
    "shape": [
     [
@@ -4113,6 +10424,55 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3125,
+   "shape": [
+    [
+     55.259128,
+     25.187433
+    ],
+    [
+     55.259255,
+     25.187525
+    ],
+    [
+     55.259773,
+     25.187787
+    ],
+    [
+     55.260107,
+     25.187539
+    ],
+    [
+     55.259824,
+     25.187218
+    ],
+    [
+     55.259785,
+     25.187129
+    ],
+    [
+     55.259748,
+     25.187049
+    ],
+    [
+     55.259705,
+     25.18701
+    ],
+    [
+     55.259128,
+     25.187433
+    ]
+   ],
+   "area_m2": 4197,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526438746",
+   "source_name": "Bayz 102",
+   "source_date": "2026-06-26",
    "checked_by": null,
    "checked_on": null
   },
@@ -4261,6 +10621,95 @@
    "checked_on": null
   },
   {
+   "number": 3220,
+   "shape": [
+    [
+     55.286631,
+     25.191526
+    ],
+    [
+     55.286546,
+     25.191808
+    ],
+    [
+     55.286709,
+     25.191985
+    ],
+    [
+     55.286991,
+     25.191985
+    ],
+    [
+     55.287283,
+     25.191951
+    ],
+    [
+     55.287597,
+     25.191885
+    ],
+    [
+     55.28783,
+     25.191798
+    ],
+    [
+     55.288032,
+     25.191708
+    ],
+    [
+     55.288134,
+     25.191635
+    ],
+    [
+     55.288037,
+     25.191521
+    ],
+    [
+     55.288083,
+     25.191492
+    ],
+    [
+     55.287869,
+     25.19124
+    ],
+    [
+     55.287738,
+     25.191215
+    ],
+    [
+     55.287533,
+     25.19132
+    ],
+    [
+     55.287297,
+     25.191366
+    ],
+    [
+     55.286986,
+     25.191422
+    ],
+    [
+     55.286813,
+     25.191438
+    ],
+    [
+     55.286661,
+     25.191424
+    ],
+    [
+     55.286631,
+     25.191526
+    ]
+   ],
+   "area_m2": 8949,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527936221",
+   "source_name": "Enara",
+   "source_date": "2026-06-09",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 3242,
    "shape": [
     [
@@ -4397,6 +10846,195 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3349,
+   "shape": [
+    [
+     55.272199,
+     25.181899
+    ],
+    [
+     55.2723,
+     25.181999
+    ],
+    [
+     55.272441,
+     25.182105
+    ],
+    [
+     55.272622,
+     25.182208
+    ],
+    [
+     55.272661,
+     25.182228
+    ],
+    [
+     55.272824,
+     25.18229
+    ],
+    [
+     55.272982,
+     25.182332
+    ],
+    [
+     55.273212,
+     25.182375
+    ],
+    [
+     55.273435,
+     25.182368
+    ],
+    [
+     55.273653,
+     25.182323
+    ],
+    [
+     55.273707,
+     25.182311
+    ],
+    [
+     55.273861,
+     25.182258
+    ],
+    [
+     55.274014,
+     25.182192
+    ],
+    [
+     55.274146,
+     25.182112
+    ],
+    [
+     55.274198,
+     25.182067
+    ],
+    [
+     55.27431,
+     25.181975
+    ],
+    [
+     55.274318,
+     25.181964
+    ],
+    [
+     55.274324,
+     25.18195
+    ],
+    [
+     55.274321,
+     25.181932
+    ],
+    [
+     55.274311,
+     25.181915
+    ],
+    [
+     55.274222,
+     25.181824
+    ],
+    [
+     55.274124,
+     25.181722
+    ],
+    [
+     55.273904,
+     25.181548
+    ],
+    [
+     55.273812,
+     25.181487
+    ],
+    [
+     55.273735,
+     25.181448
+    ],
+    [
+     55.2736,
+     25.181399
+    ],
+    [
+     55.273509,
+     25.181373
+    ],
+    [
+     55.273496,
+     25.18137
+    ],
+    [
+     55.273381,
+     25.181346
+    ],
+    [
+     55.273234,
+     25.181321
+    ],
+    [
+     55.273077,
+     25.181316
+    ],
+    [
+     55.272925,
+     25.18132
+    ],
+    [
+     55.272812,
+     25.18134
+    ],
+    [
+     55.272721,
+     25.181367
+    ],
+    [
+     55.272686,
+     25.181383
+    ],
+    [
+     55.272519,
+     25.181442
+    ],
+    [
+     55.272375,
+     25.181511
+    ],
+    [
+     55.272218,
+     25.181623
+    ],
+    [
+     55.272102,
+     25.181706
+    ],
+    [
+     55.272089,
+     25.181725
+    ],
+    [
+     55.272086,
+     25.181743
+    ],
+    [
+     55.272088,
+     25.18176
+    ],
+    [
+     55.272094,
+     25.181775
+    ],
+    [
+     55.272199,
+     25.181899
+    ]
+   ],
+   "area_m2": 18302,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527435331",
+   "source_name": "Skyrise",
+   "source_date": "2026-06-27",
    "checked_by": null,
    "checked_on": null
   },
@@ -4613,6 +11251,43 @@
    "checked_on": null
   },
   {
+   "number": 3467,
+   "shape": [
+    [
+     55.267782,
+     25.190873
+    ],
+    [
+     55.267492,
+     25.191237
+    ],
+    [
+     55.268002,
+     25.191805
+    ],
+    [
+     55.268375,
+     25.191224
+    ],
+    [
+     55.267939,
+     25.190962
+    ],
+    [
+     55.267782,
+     25.190873
+    ]
+   ],
+   "area_m2": 4624,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527936223",
+   "source_name": "Elire",
+   "source_date": "2026-07-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 3485,
    "shape": [
     [
@@ -4685,6 +11360,127 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3504,
+   "shape": [
+    [
+     55.275831,
+     25.180678
+    ],
+    [
+     55.275809,
+     25.180707
+    ],
+    [
+     55.27581,
+     25.180746
+    ],
+    [
+     55.275984,
+     25.18129
+    ],
+    [
+     55.276005,
+     25.18132
+    ],
+    [
+     55.276044,
+     25.181337
+    ],
+    [
+     55.27608,
+     25.181339
+    ],
+    [
+     55.276163,
+     25.181321
+    ],
+    [
+     55.276166,
+     25.181328
+    ],
+    [
+     55.276172,
+     25.181334
+    ],
+    [
+     55.276182,
+     25.181338
+    ],
+    [
+     55.27619,
+     25.181337
+    ],
+    [
+     55.276354,
+     25.181302
+    ],
+    [
+     55.276366,
+     25.181298
+    ],
+    [
+     55.276372,
+     25.181292
+    ],
+    [
+     55.276376,
+     25.181284
+    ],
+    [
+     55.276375,
+     25.181274
+    ],
+    [
+     55.276455,
+     25.181257
+    ],
+    [
+     55.276486,
+     25.181241
+    ],
+    [
+     55.276501,
+     25.181219
+    ],
+    [
+     55.276502,
+     25.181189
+    ],
+    [
+     55.276336,
+     25.180605
+    ],
+    [
+     55.276316,
+     25.180582
+    ],
+    [
+     55.276278,
+     25.180572
+    ],
+    [
+     55.276247,
+     25.180571
+    ],
+    [
+     55.275863,
+     25.180669
+    ],
+    [
+     55.275831,
+     25.180678
+    ]
+   ],
+   "area_m2": 4239,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1529316685",
+   "source_name": "Skyhall",
+   "source_date": "2026-06-29",
    "checked_by": null,
    "checked_on": null
   },
@@ -4790,6 +11586,47 @@
    "checked_on": null
   },
   {
+   "number": 3659,
+   "shape": [
+    [
+     55.266642,
+     25.180008
+    ],
+    [
+     55.267256,
+     25.179926
+    ],
+    [
+     55.267213,
+     25.179115
+    ],
+    [
+     55.266519,
+     25.179197
+    ],
+    [
+     55.266508,
+     25.179278
+    ],
+    [
+     55.266615,
+     25.179874
+    ],
+    [
+     55.266642,
+     25.180008
+    ]
+   ],
+   "area_m2": 6114,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/409272969",
+   "source_name": "Burj Capital",
+   "source_date": "2026-06-08",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 3723,
    "shape": [
     [
@@ -4840,6 +11677,67 @@
    "checked_on": null
   },
   {
+   "number": 3758,
+   "shape": [
+    [
+     55.26012,
+     25.190481
+    ],
+    [
+     55.260131,
+     25.1904
+    ],
+    [
+     55.260519,
+     25.190088
+    ],
+    [
+     55.260646,
+     25.190086
+    ],
+    [
+     55.260957,
+     25.190446
+    ],
+    [
+     55.261037,
+     25.190614
+    ],
+    [
+     55.261376,
+     25.191535
+    ],
+    [
+     55.2614,
+     25.191616
+    ],
+    [
+     55.261403,
+     25.19168
+    ],
+    [
+     55.261164,
+     25.191596
+    ],
+    [
+     55.261109,
+     25.191566
+    ],
+    [
+     55.26012,
+     25.190481
+    ]
+   ],
+   "area_m2": 9469,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526438748",
+   "source_name": "Lumena",
+   "source_date": "2026-06-06",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 3772,
    "shape": [
     [
@@ -4870,6 +11768,47 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 3777,
+   "shape": [
+    [
+     55.262884,
+     25.191724
+    ],
+    [
+     55.262968,
+     25.191827
+    ],
+    [
+     55.2634,
+     25.192285
+    ],
+    [
+     55.263507,
+     25.19228
+    ],
+    [
+     55.263913,
+     25.191979
+    ],
+    [
+     55.263358,
+     25.191358
+    ],
+    [
+     55.262884,
+     25.191724
+    ]
+   ],
+   "area_m2": 5468,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526438751",
+   "source_name": "DWTN Residences",
+   "source_date": "2026-06-05",
    "checked_by": null,
    "checked_on": null
   },
@@ -5044,6 +11983,212 @@
    "checked_on": null
   },
   {
+   "number": 4071,
+   "shape": [
+    [
+     55.262934,
+     25.183972
+    ],
+    [
+     55.262783,
+     25.183933
+    ],
+    [
+     55.262652,
+     25.183904
+    ],
+    [
+     55.26263,
+     25.183862
+    ],
+    [
+     55.262332,
+     25.183798
+    ],
+    [
+     55.26224,
+     25.18305
+    ],
+    [
+     55.262349,
+     25.18295
+    ],
+    [
+     55.262815,
+     25.182874
+    ],
+    [
+     55.263232,
+     25.182836
+    ],
+    [
+     55.263551,
+     25.182832
+    ],
+    [
+     55.263827,
+     25.183098
+    ],
+    [
+     55.262934,
+     25.183972
+    ]
+   ],
+   "area_m2": 13532,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/406445077",
+   "source_name": "Wedyan The Canal",
+   "source_date": "2026-06-05",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4090,
+   "shape": [
+    [
+     55.259705,
+     25.190096
+    ],
+    [
+     55.259762,
+     25.190104
+    ],
+    [
+     55.259821,
+     25.190088
+    ],
+    [
+     55.25989,
+     25.19005
+    ],
+    [
+     55.259989,
+     25.189982
+    ],
+    [
+     55.260045,
+     25.189933
+    ],
+    [
+     55.260151,
+     25.189842
+    ],
+    [
+     55.260253,
+     25.189753
+    ],
+    [
+     55.260267,
+     25.189715
+    ],
+    [
+     55.26025,
+     25.189675
+    ],
+    [
+     55.2601,
+     25.189493
+    ],
+    [
+     55.259981,
+     25.18938
+    ],
+    [
+     55.259858,
+     25.189294
+    ],
+    [
+     55.259598,
+     25.189121
+    ],
+    [
+     55.25935,
+     25.188985
+    ],
+    [
+     55.259097,
+     25.188853
+    ],
+    [
+     55.258857,
+     25.18873
+    ],
+    [
+     55.258648,
+     25.18863
+    ],
+    [
+     55.258516,
+     25.188566
+    ],
+    [
+     55.258421,
+     25.18852
+    ],
+    [
+     55.258341,
+     25.188484
+    ],
+    [
+     55.258281,
+     25.188457
+    ],
+    [
+     55.258244,
+     25.188446
+    ],
+    [
+     55.25821,
+     25.188466
+    ],
+    [
+     55.258199,
+     25.1885
+    ],
+    [
+     55.258225,
+     25.188562
+    ],
+    [
+     55.258266,
+     25.188643
+    ],
+    [
+     55.258334,
+     25.188731
+    ],
+    [
+     55.258412,
+     25.18882
+    ],
+    [
+     55.25879,
+     25.189165
+    ],
+    [
+     55.258951,
+     25.189322
+    ],
+    [
+     55.259651,
+     25.190063
+    ],
+    [
+     55.259705,
+     25.190096
+    ]
+   ],
+   "area_m2": 12766,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526438749",
+   "source_name": "Lumena Alta",
+   "source_date": "2026-06-18",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
    "number": 4105,
    "shape": [
     [
@@ -5116,6 +12261,150 @@
    "source_name": null,
    "source_date": "2025-11-23",
    "certain": true,
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4137,
+   "shape": [
+    [
+     55.257522,
+     25.187833
+    ],
+    [
+     55.257948,
+     25.187516
+    ],
+    [
+     55.257539,
+     25.187066
+    ],
+    [
+     55.257113,
+     25.187383
+    ],
+    [
+     55.257522,
+     25.187833
+    ]
+   ],
+   "area_m2": 3588,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527118701",
+   "source_name": "Skyparks",
+   "source_date": "2026-06-11",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4227,
+   "shape": [
+    [
+     55.261085,
+     25.190203
+    ],
+    [
+     55.261845,
+     25.189639
+    ],
+    [
+     55.261651,
+     25.189429
+    ],
+    [
+     55.261476,
+     25.18941
+    ],
+    [
+     55.26088,
+     25.189858
+    ],
+    [
+     55.260874,
+     25.189974
+    ],
+    [
+     55.261085,
+     25.190203
+    ]
+   ],
+   "area_m2": 4123,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1527118700",
+   "source_name": "Avarra by Palace",
+   "source_date": "2026-06-07",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4253,
+   "shape": [
+    [
+     55.269141,
+     25.17887
+    ],
+    [
+     55.269111,
+     25.177833
+    ],
+    [
+     55.269598,
+     25.177822
+    ],
+    [
+     55.269612,
+     25.178315
+    ],
+    [
+     55.269628,
+     25.178859
+    ],
+    [
+     55.269141,
+     25.17887
+    ]
+   ],
+   "area_m2": 5642,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1533862958",
+   "source_name": "House of Tenet",
+   "source_date": "2026-06-30",
+   "checked_by": null,
+   "checked_on": null
+  },
+  {
+   "number": 4312,
+   "shape": [
+    [
+     55.262884,
+     25.191724
+    ],
+    [
+     55.263358,
+     25.191358
+    ],
+    [
+     55.262601,
+     25.190516
+    ],
+    [
+     55.262522,
+     25.190577
+    ],
+    [
+     55.262884,
+     25.191724
+    ]
+   ],
+   "area_m2": 4404,
+   "method": "OpenStreetMap",
+   "drawn_by": "OpenStreetMap contributors",
+   "source": "https://www.openstreetmap.org/way/1526438752",
+   "source_name": "RP One",
+   "source_date": "2026-06-07",
    "checked_by": null,
    "checked_on": null
   },
