@@ -31,5 +31,5 @@ PULL_TO_ZERO = 1.0           # keeps the weights small, because 20 projects is v
 UNSURE_BELOW = 0.5           # below this the other stages together are as likely as the best one
 MIN_STAGE_PHOTOS = 10        # fewer photos than this cannot show how well one stage is recognised
 MIN_STAGE_PROJECTS = 3       # photos of one project look alike, so several projects are needed too
-# Set to True or False after reading evaluate.py on the 20 building projects. make.py and --final stop while it is None.
-USE_CHANGE_FROM_START = None
+# Chosen from evaluate.py on the 20 building projects: both versions did about equally well across the stages, so the simpler one is used. Fixed before the final test.
+USE_CHANGE_FROM_START = False
