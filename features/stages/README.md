@@ -133,6 +133,15 @@ This says how often the model matches our labels, not real-world accuracy. **It 
 
 `make.py` covers every project with a location, with or without an outline, and lists what it skipped and why.
 
+## Known problems
+
+These are in the `Data/feature-stages.json` made on 27 December 2026:
+
+- **48 projects that DLD lists as active show `visually complete`** as their latest stage. Some may be right, but the model also gives this answer for buildings that are still going up. The project page warns about it.
+- **40 of the 441 projects go from `visually complete` back to `cleared ground`** on a later photo. At least one of those stages may be wrong, and the project page says so.
+- **Most `structure rising` photos are missed:** the model found 3 of 16 in the final test.
+- **For the alerts:** do not treat a backwards change as real. It is more likely a mistake by the model than a change on the site.
+
 ## Limits
 
 - **Signals come from a circle around the project point, not the outline.** The circle is usually 30 m in radius, so it can include a neighbour or miss part of the site.
