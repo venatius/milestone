@@ -1,4 +1,7 @@
-"""Check one label file: python -X utf8 features/stages/labels.py labels-rayyan.json"""
+"""Check one label file: python -X utf8 features/stages/labels.py features/stages/labels-building.json
+
+Messages never quote a stage or an answer, so the test file can be checked without showing its labels.
+"""
 import sys
 from collections import Counter
 from pathlib import Path
@@ -7,6 +10,8 @@ import settings as cfg
 import sites
 
 BARE = 'cleared ground'
+NAME = 'stage-labels'   # the "name" of the two finished files, labels-building.json and labels-test.json
+TOP = {'name', 'owner', 'definitions', 'labels'}   # owner is who is responsible for the file, and may be left out
 FIELDS = {'number', 'photo_date', 'release', 'stage', 'sign_of_work'}
 
 
@@ -20,6 +25,8 @@ def problems(file, listed, name=None):
     """What is wrong with a label file, in plain words. An empty list means every label in it is valid."""
     if not isinstance(file, dict) or not isinstance(file.get('labels'), list): return ['This is not a label file']
     out, known, seen = [], expected(listed), Counter()
+    if set(file)-TOP: out.append(f'The file may only have these parts: {", ".join(sorted(TOP))}')
+    if 'owner' in file and not (isinstance(file['owner'], str) and file['owner'].strip()): out.append('The owner is empty')
     if name and file.get('name') != name: out.append(f"The file says it belongs to {file.get('name')!r}, not {name!r}")
     if file.get('definitions') != cfg.DEFINITIONS: out.append('The stage definitions changed after these labels were made. Label the photos again')
     for i, r in enumerate(file['labels'], 1):
@@ -28,10 +35,8 @@ def problems(file, listed, name=None):
         if key(r) not in known: out.append(f'{where}: not in projects.json'); continue
         seen[key(r)] += 1
         if seen[key(r)] == 2: out.append(f'{where}: labelled twice')
-        if r['stage'] not in cfg.STAGES: out.append(f"{where}: {r['stage']!r} is not a stage")
-        # An agreed file may hold null here, when two people gave different answers to this side question.
-        allowed = cfg.WORK_ANSWERS+([None] if file.get('name') == 'agreed' else []) if r['stage'] == BARE else [None]
-        if r['sign_of_work'] not in allowed: out.append(f"{where}: {r['sign_of_work']!r} does not fit \"{cfg.WORK_QUESTION}\"")
+        if r['stage'] not in cfg.STAGES: out.append(f'{where}: not one of the four stages')
+        if r['sign_of_work'] not in (cfg.WORK_ANSWERS if r['stage'] == BARE else [None]): out.append(f'{where}: the answer to "{cfg.WORK_QUESTION}" does not fit the stage')
     return out
 
 
@@ -48,7 +53,7 @@ def load(path, listed, name=None):
 def main():
     if len(sys.argv) != 2: raise SystemExit(__doc__)
     path, listed = Path(sys.argv[1]), sites.read(sites.PROJECT_LIST)['projects']
-    got, want = load(path, listed, next((n for n in cfg.LABELLERS if path.name.startswith(f'labels-{n}')), None)), expected(listed)
+    got, want = load(path, listed), expected(listed)
     pilot = [k for k, p in want.items() if p['pilot']]
     print(f'Every label is valid. {len(got)} of {len(want)} photos are labelled, and {sum(k in got for k in pilot)} of the {len(pilot)} pilot photos.')
     for p in listed:
