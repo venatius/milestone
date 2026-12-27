@@ -1,0 +1,2 @@
+# Label files stay on each person's laptop until both people have finished. Rayyan then adds them on purpose with git add -f.
+labels-*.json

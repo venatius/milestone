@@ -1,0 +1,1596 @@
+{
+ "made_on": "2026-12-27",
+ "made_by": "features/stages/choose.py",
+ "projects": [
+  {
+   "number": 2504,
+   "area": "Arjan",
+   "split": "building",
+   "pilot": true,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.23643%2C25.064171%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.23643%2C25.064171%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.23643%2C25.064171%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.23643%2C25.064171%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.23643%2C25.064171%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.23643%2C25.064171%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.23643%2C25.064171%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.23643%2C25.064171%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.23643%2C25.064171%2C18"
+    }
+   ]
+  },
+  {
+   "number": 4105,
+   "area": "Arjan",
+   "split": "building",
+   "pilot": true,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.233945%2C25.066551%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.233945%2C25.066551%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.233945%2C25.066551%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.233945%2C25.066551%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.233945%2C25.066551%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.233945%2C25.066551%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.233945%2C25.066551%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.233945%2C25.066551%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.233945%2C25.066551%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2491,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": true,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.139663%2C25.033115%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.139663%2C25.033115%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.139663%2C25.033115%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.139663%2C25.033115%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.139663%2C25.033115%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.139663%2C25.033115%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.139663%2C25.033115%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.139663%2C25.033115%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.139663%2C25.033115%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2209,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.140259%2C25.028434%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.140259%2C25.028434%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.140259%2C25.028434%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.140259%2C25.028434%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.140259%2C25.028434%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.140259%2C25.028434%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.140259%2C25.028434%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.140259%2C25.028434%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140259%2C25.028434%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2936,
+   "area": "Al Furjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.14606%2C25.034073%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.14606%2C25.034073%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.14606%2C25.034073%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.14606%2C25.034073%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.14606%2C25.034073%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.14606%2C25.034073%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.14606%2C25.034073%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.14606%2C25.034073%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14606%2C25.034073%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3400,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.133343%2C25.018068%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.133343%2C25.018068%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.133343%2C25.018068%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.133343%2C25.018068%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.133343%2C25.018068%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.133343%2C25.018068%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.133343%2C25.018068%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.133343%2C25.018068%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.133343%2C25.018068%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2863,
+   "area": "Al Furjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.138791%2C25.018235%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.138791%2C25.018235%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.138791%2C25.018235%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.138791%2C25.018235%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.138791%2C25.018235%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.138791%2C25.018235%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.138791%2C25.018235%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.138791%2C25.018235%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138791%2C25.018235%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3203,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.140311%2C25.038419%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.140311%2C25.038419%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.140311%2C25.038419%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.140311%2C25.038419%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.140311%2C25.038419%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.140311%2C25.038419%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.140311%2C25.038419%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.140311%2C25.038419%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.140311%2C25.038419%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3020,
+   "area": "Al Furjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.12745%2C25.0182%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.12745%2C25.0182%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.12745%2C25.0182%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.12745%2C25.0182%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.12745%2C25.0182%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.12745%2C25.0182%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.12745%2C25.0182%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.12745%2C25.0182%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.12745%2C25.0182%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2531,
+   "area": "Al Furjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.14404%2C25.01908%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.14404%2C25.01908%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.14404%2C25.01908%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.14404%2C25.01908%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.14404%2C25.01908%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.14404%2C25.01908%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.14404%2C25.01908%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.14404%2C25.01908%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14404%2C25.01908%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3069,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.154426%2C25.02087%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.154426%2C25.02087%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.154426%2C25.02087%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.154426%2C25.02087%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.154426%2C25.02087%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.154426%2C25.02087%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.154426%2C25.02087%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.154426%2C25.02087%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.154426%2C25.02087%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3494,
+   "area": "Arjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.232124%2C25.064108%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.232124%2C25.064108%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.232124%2C25.064108%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.232124%2C25.064108%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.232124%2C25.064108%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.232124%2C25.064108%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.232124%2C25.064108%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.232124%2C25.064108%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.232124%2C25.064108%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2702,
+   "area": "Arjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.237014%2C25.057585%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.237014%2C25.057585%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.237014%2C25.057585%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.237014%2C25.057585%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.237014%2C25.057585%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.237014%2C25.057585%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.237014%2C25.057585%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.237014%2C25.057585%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.237014%2C25.057585%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2814,
+   "area": "Arjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.230258%2C25.064176%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.230258%2C25.064176%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.230258%2C25.064176%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.230258%2C25.064176%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.230258%2C25.064176%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.230258%2C25.064176%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.230258%2C25.064176%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.230258%2C25.064176%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.230258%2C25.064176%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2154,
+   "area": "Arjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.247927%2C25.067713%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.247927%2C25.067713%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.247927%2C25.067713%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.247927%2C25.067713%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.247927%2C25.067713%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.247927%2C25.067713%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.247927%2C25.067713%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.247927%2C25.067713%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.247927%2C25.067713%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3151,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.138862%2C25.02642%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.138862%2C25.02642%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.138862%2C25.02642%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.138862%2C25.02642%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.138862%2C25.02642%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.138862%2C25.02642%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.138862%2C25.02642%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.138862%2C25.02642%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138862%2C25.02642%2C18"
+    }
+   ]
+  },
+  {
+   "number": 4488,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.138841%2C25.030851%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.138841%2C25.030851%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.138841%2C25.030851%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.138841%2C25.030851%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.138841%2C25.030851%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.138841%2C25.030851%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.138841%2C25.030851%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.138841%2C25.030851%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138841%2C25.030851%2C18"
+    }
+   ]
+  },
+  {
+   "number": 1510,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.147006%2C25.033305%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.147006%2C25.033305%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.147006%2C25.033305%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.147006%2C25.033305%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.147006%2C25.033305%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.147006%2C25.033305%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.147006%2C25.033305%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.147006%2C25.033305%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.147006%2C25.033305%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3419,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.150323%2C25.031206%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.150323%2C25.031206%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.150323%2C25.031206%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.150323%2C25.031206%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.150323%2C25.031206%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.150323%2C25.031206%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.150323%2C25.031206%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.150323%2C25.031206%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.150323%2C25.031206%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3109,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.136398%2C25.0395%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.136398%2C25.0395%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.136398%2C25.0395%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.136398%2C25.0395%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.136398%2C25.0395%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.136398%2C25.0395%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.136398%2C25.0395%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.136398%2C25.0395%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.136398%2C25.0395%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2173,
+   "area": "Arjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.238025%2C25.067716%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.238025%2C25.067716%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.238025%2C25.067716%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.238025%2C25.067716%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.238025%2C25.067716%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.238025%2C25.067716%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.238025%2C25.067716%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.238025%2C25.067716%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.238025%2C25.067716%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2044,
+   "area": "Arjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.245718%2C25.067255%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.245718%2C25.067255%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.245718%2C25.067255%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.245718%2C25.067255%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.245718%2C25.067255%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.245718%2C25.067255%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.245718%2C25.067255%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.245718%2C25.067255%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.245718%2C25.067255%2C18"
+    }
+   ]
+  },
+  {
+   "number": 1711,
+   "area": "Al Furjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.14035%2C25.02401%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.14035%2C25.02401%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.14035%2C25.02401%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.14035%2C25.02401%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.14035%2C25.02401%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.14035%2C25.02401%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.14035%2C25.02401%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.14035%2C25.02401%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.14035%2C25.02401%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2624,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.12225%2C25.01825%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.12225%2C25.01825%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.12225%2C25.01825%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.12225%2C25.01825%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.12225%2C25.01825%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.12225%2C25.01825%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.12225%2C25.01825%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.12225%2C25.01825%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.12225%2C25.01825%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2376,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.15467%2C25.027811%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.15467%2C25.027811%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.15467%2C25.027811%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.15467%2C25.027811%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.15467%2C25.027811%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.15467%2C25.027811%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.15467%2C25.027811%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.15467%2C25.027811%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.15467%2C25.027811%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2608,
+   "area": "Arjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.246068%2C25.064346%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.246068%2C25.064346%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.246068%2C25.064346%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.246068%2C25.064346%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.246068%2C25.064346%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.246068%2C25.064346%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.246068%2C25.064346%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.246068%2C25.064346%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.246068%2C25.064346%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2669,
+   "area": "Arjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.247854%2C25.064356%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.247854%2C25.064356%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.247854%2C25.064356%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.247854%2C25.064356%2C18"
+    },
+    {
+     "photo_date": "2022-03-17",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.247854%2C25.064356%2C18"
+    },
+    {
+     "photo_date": "2022-10-23",
+     "release": "2025-01-30",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=36557&mapCenter=55.247854%2C25.064356%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.247854%2C25.064356%2C18"
+    },
+    {
+     "photo_date": "2025-04-08",
+     "release": "2026-01-29",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=22252&mapCenter=55.247854%2C25.064356%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.247854%2C25.064356%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3047,
+   "area": "Al Furjan",
+   "split": "building",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.138946%2C25.031567%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.138946%2C25.031567%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.138946%2C25.031567%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.138946%2C25.031567%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.138946%2C25.031567%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.138946%2C25.031567%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.138946%2C25.031567%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.138946%2C25.031567%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138946%2C25.031567%2C18"
+    }
+   ]
+  },
+  {
+   "number": 3782,
+   "area": "Al Furjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.15582%2C25.022016%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.15582%2C25.022016%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.15582%2C25.022016%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.15582%2C25.022016%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.15582%2C25.022016%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.15582%2C25.022016%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.15582%2C25.022016%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.15582%2C25.022016%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.15582%2C25.022016%2C18"
+    }
+   ]
+  },
+  {
+   "number": 2497,
+   "area": "Al Furjan",
+   "split": "test",
+   "pilot": false,
+   "photos": [
+    {
+     "photo_date": "2019-01-26",
+     "release": "2020-02-20",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=8495&mapCenter=55.138754%2C25.040141%2C17"
+    },
+    {
+     "photo_date": "2019-08-29",
+     "release": "2021-01-13",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=1049&mapCenter=55.138754%2C25.040141%2C18"
+    },
+    {
+     "photo_date": "2020-09-10",
+     "release": "2021-11-03",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=42403&mapCenter=55.138754%2C25.040141%2C18"
+    },
+    {
+     "photo_date": "2021-04-20",
+     "release": "2022-10-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=44988&mapCenter=55.138754%2C25.040141%2C18"
+    },
+    {
+     "photo_date": "2021-09-14",
+     "release": "2023-04-05",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=37890&mapCenter=55.138754%2C25.040141%2C18"
+    },
+    {
+     "photo_date": "2022-09-21",
+     "release": "2024-12-12",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=16453&mapCenter=55.138754%2C25.040141%2C18"
+    },
+    {
+     "photo_date": "2024-04-19",
+     "release": "2025-10-23",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=20512&mapCenter=55.138754%2C25.040141%2C18"
+    },
+    {
+     "photo_date": "2025-05-13",
+     "release": "2026-02-26",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=64001&mapCenter=55.138754%2C25.040141%2C18"
+    },
+    {
+     "photo_date": "2025-11-23",
+     "release": "2026-12-17",
+     "url": "https://livingatlas.arcgis.com/wayback/#active=12718&mapCenter=55.138754%2C25.040141%2C18"
+    }
+   ]
+  }
+ ]
+}
