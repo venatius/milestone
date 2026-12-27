@@ -11,9 +11,11 @@ milestone.show('stages', (box, records, project, tools) => {
   const name = r => r.stage == null ? 'Not enough data' : r.stage === 'unsure' ? 'Unsure' : tools.esc(r.stage[0].toUpperCase() + r.stage.slice(1));
   const why = r => r.stage == null ? 'There is too little satellite data before this photo to suggest a stage.' : r.stage === 'unsure' ? 'The satellite signals do not point clearly to one stage.' : `This means: ${tools.esc(STAGES[r.stage] || 'no definition')}.`;
   const score = r => r.confidence == null ? 'none' : Number(r.confidence).toFixed(2);
-  const last = rows[0];
-  box.innerHTML = `<p><b>${name(last)}</b> · provisional · photo date ${when(last)} · confidence ${score(last)}</p>
+  const last = rows[0], place = project.match === 'good' ? '' : ' · approximate location';
+  box.innerHTML = `<p><b>${name(last)}</b> · provisional · photo date ${when(last)} · confidence ${score(last)}${place}</p>
     <p style="margin-top:8px">${why(last)}</p>
+    ${place ? '<p style="margin-top:8px">The location of this project is approximate, so the signals may come from a neighbouring site.</p>' : ''}
+    <p style="margin-top:8px">This model often misses buildings that are still going up.</p>
     ${rows.length > 1 ? `<details style="margin-top:10px"><summary>Earlier photo dates</summary><table><thead><tr><th scope="col">Photo date</th><th scope="col">Stage (provisional)</th><th scope="col">Confidence</th></tr></thead><tbody>${rows.slice(1).map(r => `<tr><td>${when(r)}</td><td>${name(r)}</td><td>${score(r)}</td></tr>`).join('')}</tbody></table></details>` : ''}
-    <p class="muted" style="margin-top:10px">A model suggests this from monthly radar and optical signals up to the photo date. The signals come from a circle around the project point, not the outline. Confidence is the model's own score from 0 to 1, not a proven chance of being right. This is a visible stage only, not official progress.</p>`;
+    <p class="muted" style="margin-top:10px">A model suggests this from monthly radar and optical signals up to the photo date. The signals come from a circle around the project point, not the outline. Confidence is the model's own score from 0 to 1, not a proven chance of being right. It describes what may be visible from above. It is not official progress and does not show that work has started, finished or been approved.</p>`;
 });
