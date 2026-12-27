@@ -1,4 +1,4 @@
-"""Choose the 30 projects to label, the 20/10 split and the 3 pilot projects. Run once, before anyone labels.
+"""Choose the 30 projects to label, the 20/10 split and the 3 pilot projects. Run once, before labelling.
 
     python -X utf8 features/stages/choose.py
 

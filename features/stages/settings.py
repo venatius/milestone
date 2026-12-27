@@ -11,7 +11,6 @@ STAGES = {
 VISIBLE = [s for s in STAGES if s != 'unsure']   # the model learns these three. "unsure" is an answer it can give, not a look it can learn
 WORK_QUESTION = 'Any sign of work?'   # asked only for cleared ground, and kept only in the label files
 WORK_ANSWERS = ['yes', 'no', "can't tell"]
-LABELLERS = ['rayyan', 'aayush']
 
 # Changes by itself when a stage name or definition changes, so older labels are asked for again.
 DEFINITIONS = hashlib.sha256(repr(sorted(STAGES.items())).encode()).hexdigest()[:8]

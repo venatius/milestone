@@ -46,9 +46,9 @@ function drawing({p,f}){
 
 function draw(){
   const n=LIST.filter(done).length,x=LIST[at],m=current(x)||{},old=marks[x.key]&&!current(x);
-  $('who').textContent=`${D.name} · ${D.unlocked?'all projects':'pilot, '+D.projects.length+' projects'}`;
+  $('who').textContent=`File: labels-${D.name}.json · ${D.unlocked?'all projects':'pilot, '+D.projects.length+' projects'}`;
   $('bar').max=LIST.length;$('bar').value=n;$('count').textContent=`${n} of ${LIST.length}`;
-  const note=n===LIST.length?(D.unlocked?'All photos are labelled. Save your file. Do not show it to the other person until you have both finished.':'The pilot is finished. Save your file and stop here until Rayyan unlocks the rest.'):old?'The stage definitions changed after you labelled this photo. Please label it again.':'';
+  const note=n===LIST.length?(D.unlocked?'All photos are labelled. Save your file.':'The pilot is finished. Save your file and check the definitions before unlocking the rest.'):old?'The stage definitions changed after you labelled this photo. Please label it again.':'';
   $('note').hidden=!note;$('note').textContent=note;
   $('app').innerHTML=`<div class="cols"><div>${drawing(x)}</div><div>
    <h2>${esc(x.p.name)}</h2><p class="soft">DLD project ${x.p.number} · ${esc(x.p.area)} · project ${D.projects.indexOf(x.p)+1} of ${D.projects.length}</p>

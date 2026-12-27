@@ -81,10 +81,10 @@ def answer(model, row):
     return (model['names'][best] if p[best] >= cfg.UNSURE_BELOW else 'unsure'), round(float(p[best]), 2)
 
 
-def examples(agreed, all_sites, listed, split):
-    """One row for each agreed label in one side of the split: its true stage and its measurements. A photo with no date is left out."""
+def examples(given, all_sites, listed, split):
+    """One row for each label in one side of the split: its true stage and its measurements. A photo with no date is left out."""
     side = {p['number'] for p in listed if p['split'] == split}
-    return [dict(number=k[0], photo_date=k[1], stage=r['stage'], **measure(all_sites[k[0]], k[1])) for k, r in sorted(agreed.items(), key=str) if k[0] in side and k[1]]
+    return [dict(number=k[0], photo_date=k[1], stage=r['stage'], **measure(all_sites[k[0]], k[1])) for k, r in sorted(given.items(), key=str) if k[0] in side and k[1]]
 
 
 def fit(rows, use_change):

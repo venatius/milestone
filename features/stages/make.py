@@ -3,6 +3,8 @@
     python -X utf8 features/stages/make.py             leaves out the 10 test projects
     python -X utf8 features/stages/make.py --final     includes them. Only after the final test, when Rayyan asks
     python -X utf8 features/stages/make.py --example   write example-stages.json, with no stages in it
+
+It learns from labels-building.json only and never reads labels-test.json, with or without --final.
 """
 import argparse, datetime
 
@@ -39,9 +41,9 @@ def records(keep, made, use_change):
 
 
 def ready(got, listed):
-    """Stop unless every photo of the building projects has an agreed label."""
+    """Stop unless every photo of the building projects has a label."""
     want = {k for k, p in labels.expected(listed).items() if p['split'] == 'building'}
-    if want-set(got): raise SystemExit(f'{len(want-set(got))} photos of the building projects have no agreed label yet, so nothing was written.')
+    if want-set(got): raise SystemExit(f'{len(want-set(got))} photos of the building projects have no label yet, so nothing was written.')
 
 
 def main():
@@ -51,7 +53,7 @@ def main():
     if args.example:
         five = [p for p in listed if p['split'] == 'building'][:5]
         sites.write(EXAMPLE, handover([dict(number=p['number'], stage=None, photo_date=x['photo_date'], confidence=None) for p in five for x in p['photos'][-2:]])); print('Saved', EXAMPLE.name); return
-    got = labels.load(sites.HERE/'labels-agreed.json', listed, 'agreed'); ready(got, listed); need_choice()
+    got = labels.load(sites.HERE/'labels-building.json', listed, labels.NAME); ready(got, listed); need_choice()
     all_sites, shapes = sites.load(), sites.outlines()
     made = model.fit(model.examples(got, all_sites, listed, 'building'), cfg.USE_CHANGE_FROM_START)
     keep, skipped = covered(all_sites, shapes, () if args.final else {p['number'] for p in listed if p['split'] == 'test'})
