@@ -282,10 +282,17 @@ class ProjectPage(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_what_the_page_says(self):
-        def show(*rows, match='good'):
-            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{json.dumps(dict(match=match))},tools)}};{self.CODE};console.log(box.innerHTML)"""
+        def show(*rows, match='good', status='FINISHED'):
+            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{json.dumps(dict(match=match, status=status))},tools)}};{self.CODE};console.log(box.innerHTML)"""
             r = subprocess.run(['node', '-'], input=code, capture_output=True, text=True, encoding='utf-8'); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout
         row = lambda stage, date, score: dict(number=1, stage=stage, photo_date=date, confidence=score)   # FAKE records
+        may, active, back = 'This building may still be under construction. In our small test, 6 of the 17 photos', 'DLD still lists this project as active.', 'The suggested stages go backwards, so at least one of them may be wrong.'
+        def warned(*stages, status='FINISHED'):
+            text = show(*(row(s, f'20{20+i}-01-01', None if s is None else .6) for i, s in enumerate(stages)), status=status); return [w in text for w in (may, active, back)]
+        self.assertEqual(warned('cleared ground', 'visually complete'), [True, False, False]); self.assertEqual(warned('cleared ground', 'visually complete', status='ACTIVE'), [True, True, False])
+        self.assertEqual(warned('visually complete', 'structure rising', status='ACTIVE'), [False]*3); self.assertEqual(warned('cleared ground', 'structure rising', status='ACTIVE'), [False]*3)
+        self.assertEqual(warned('visually complete', None, 'unsure', 'cleared ground'), [False, False, True]); self.assertEqual(warned('visually complete', 'cleared ground', 'visually complete', status='ACTIVE'), [True]*3)
+        text = show(row('visually complete', '2025-11-23', .7)); self.assertLess(text.index('</b>'), text.index(may)); self.assertLess(text.index(may), text.index('This means')); self.assertNotIn('muted', text[:text.index(may)])
         text = show(row('structure rising', '2025-01-01', .6), row('cleared ground', '2025-11-23', .71))
         for part in ('<b>Cleared ground</b>', 'open ground, no structure visible', 'provisional', 'DAY 2025-11-23', '0.71', 'circle around the project point, not the outline', 'Structure rising', 'This model often misses buildings that are still going up.', 'not official progress'): self.assertIn(part, text)
         self.assertNotIn('approximate', text); self.assertIn('approximate location', show(row('unsure', '2025-11-23', .4), match='approximate'))

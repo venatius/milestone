@@ -12,7 +12,17 @@ milestone.show('stages', (box, records, project, tools) => {
   const why = r => r.stage == null ? 'There is too little satellite data before this photo to suggest a stage.' : r.stage === 'unsure' ? 'The satellite signals do not point clearly to one stage.' : `This means: ${tools.esc(STAGES[r.stage] || 'no definition')}.`;
   const score = r => r.confidence == null ? 'none' : Number(r.confidence).toFixed(2);
   const last = rows[0], place = project.match === 'good' ? '' : ' · approximate location';
+  const stages = rows.map(r => r.stage).reverse(), done = stages.indexOf('visually complete');   // oldest first
+  const backwards = done >= 0 && stages.includes('cleared ground', done);
+  const warnings = [];
+  if (last.stage === 'visually complete') {
+    // The 6 of 17 comes from the final test in README.md.
+    warnings.push('This building may still be under construction. In our small test, 6 of the 17 photos the model called visually complete were labelled as still going up.');
+    if (project.status === 'ACTIVE') warnings.push('DLD still lists this project as active.');
+  }
+  if (backwards) warnings.push('The suggested stages go backwards, so at least one of them may be wrong.');
   box.innerHTML = `<p><b>${name(last)}</b> · provisional · photo date ${when(last)} · confidence ${score(last)}${place}</p>
+    ${warnings.map(w => `<p style="margin-top:8px">${w}</p>`).join('')}
     <p style="margin-top:8px">${why(last)}</p>
     ${place ? '<p style="margin-top:8px">The location of this project is approximate, so the signals may come from a neighbouring site.</p>' : ''}
     <p style="margin-top:8px">This model often misses buildings that are still going up.</p>
