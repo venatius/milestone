@@ -1,9 +1,9 @@
-"""Tests for construction stages. Every label and signal in here is FAKE and made up for the test."""
-import contextlib, copy, io, json, re, shutil, subprocess, tempfile, unittest
+"""Tests for construction stages. Every label and signal in here is FAKE, except in LabelFilesInUse, which checks the real files without showing a stage."""
+import contextlib, io, json, re, shutil, subprocess, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 
-import choose, compare, evaluate, label, labels, make, model, settings as cfg, sites
+import choose, evaluate, label, labels, make, model, settings as cfg, sites
 
 LISTED = sites.read(sites.PROJECT_LIST)['projects']
 LEVEL = {'cleared ground': (-14, -22, .05, .12, .30), 'structure rising': (-6, -13, .04, .08, .22), 'visually complete': (-1, -8, .10, .04, .15)}   # FAKE
@@ -17,7 +17,7 @@ def fake_site(number=1, stage='structure rising', craft='S1A', months=36, **chan
                      radar=series(slice(0, 2), craft), optical=series(slice(2, 5), 'S2A')), **change)
 
 
-def fake_labels(name='rayyan', stage='structure rising', keep=lambda p: True):
+def fake_labels(name=labels.NAME, stage='structure rising', keep=lambda p: True):
     """FAKE label file for the real list of photos."""
     return dict(name=name, definitions=cfg.DEFINITIONS, labels=[dict(number=p['number'], photo_date=x['photo_date'], release=x['release'], stage=stage, sign_of_work='no' if stage == labels.BARE else None)
                                                                 for p in LISTED if keep(p) for x in p['photos']])
@@ -71,7 +71,7 @@ class Loading(unittest.TestCase):
 
 
 class LabellingPage(unittest.TestCase):
-    def data(self, unlocked): return label.page_data('rayyan', unlocked, LISTED, sites.load(), sites.outlines())
+    def data(self, unlocked): return label.page_data('new', unlocked, LISTED, sites.load(), sites.outlines())
 
     def test_the_pilot_holds_27_photos_and_no_test_project(self):
         got = self.data(False)['projects']; test = {p['number'] for p in LISTED if p['split'] == 'test'}
@@ -83,7 +83,7 @@ class LabellingPage(unittest.TestCase):
             self.assertEqual(set(p), {'number', 'name', 'area', 'outline', 'radius', 'photos'}); self.assertEqual(set(p['photos'][0]), {'photo_date', 'release', 'url', 'centre'})
 
     def test_no_outline_means_a_circle(self):
-        got = label.page_data('rayyan', False, LISTED, sites.load(), {})['projects'][0]
+        got = label.page_data('new', False, LISTED, sites.load(), {})['projects'][0]
         self.assertIsNone(got['outline']); self.assertEqual(got['radius'], 30)
 
     def test_text_cannot_end_the_script(self):
@@ -91,45 +91,63 @@ class LabellingPage(unittest.TestCase):
 
 
 class LabelFiles(unittest.TestCase):
-    def test_a_good_file(self): self.assertEqual(labels.problems(fake_labels(), LISTED, 'rayyan'), [])
+    def test_a_good_file(self):
+        self.assertEqual(labels.problems(fake_labels(), LISTED, labels.NAME), [])
+        self.assertEqual(labels.problems(dict(fake_labels(), owner='Someone'), LISTED, labels.NAME), [])
 
     def test_mistakes_are_named(self):
-        def broken(**change): f = fake_labels(); f['labels'][0].update(change); return ' '.join(labels.problems(f, LISTED, 'rayyan'))
-        self.assertIn('not a stage', broken(stage='finished')); self.assertIn('Any sign of work?', broken(stage='cleared ground')); self.assertIn('Any sign of work?', broken(sign_of_work='yes'))
+        def broken(**change): f = fake_labels(); f['labels'][0].update(change); return ' '.join(labels.problems(f, LISTED, labels.NAME))
+        self.assertIn('not one of the four stages', broken(stage='finished')); self.assertIn('Any sign of work?', broken(stage='cleared ground')); self.assertIn('Any sign of work?', broken(sign_of_work='yes'))
         self.assertIn('not in projects.json', broken(photo_date='2001-01-01')); self.assertIn('exactly these fields', broken(note='x'))
         twice = fake_labels(); twice['labels'].append(twice['labels'][0]); self.assertIn('labelled twice', ' '.join(labels.problems(twice, LISTED)))
-        self.assertIn('belongs to', ' '.join(labels.problems(fake_labels('aayush'), LISTED, 'rayyan')))
+        self.assertIn('belongs to', ' '.join(labels.problems(fake_labels('other'), LISTED, labels.NAME)))
+        self.assertIn('owner is empty', ' '.join(labels.problems(dict(fake_labels(), owner=' '), LISTED))); self.assertIn('may only have', ' '.join(labels.problems(dict(fake_labels(), extra=1), LISTED)))
+
+    def test_messages_never_show_a_stage(self):
+        f = fake_labels(stage='visually complete'); f['labels'][0].update(sign_of_work='yes'); f['labels'][1].update(stage='Visually Complete')
+        found = ' '.join(labels.problems(f, LISTED)); self.assertIn('does not fit', found); self.assertNotIn('visually', found.lower()); self.assertNotIn('yes', found)
 
     def test_old_definitions_are_refused(self):
         self.assertIn('definitions changed', ' '.join(labels.problems(dict(fake_labels(), definitions='old'), LISTED)))
 
 
-class Comparing(unittest.TestCase):
-    def pair(self):
-        a, b = ({labels.key(r): r for r in copy.deepcopy(fake_labels(n)['labels'][:4])} for n in cfg.LABELLERS)
-        first = next(iter(b)); b[first]['stage'] = 'unsure'; return a, b, first
+class LabelFilesInUse(unittest.TestCase):
+    """The real files. Messages here never say which stage a photo has."""
+    def test_each_file_is_valid_and_covers_its_own_side(self):
+        for side in ('building', 'test'):
+            with self.subTest(side):
+                file = sites.read(sites.HERE/f'labels-{side}.json'); want = {k for k, p in labels.expected(LISTED).items() if p['split'] == side}
+                self.assertEqual(len(labels.problems(file, LISTED, labels.NAME)), 0, 'run labels.py on this file to see why'); self.assertEqual(file['owner'], 'Rayyan')
+                self.assertTrue({labels.key(r) for r in file['labels']} == want, 'the labelled photos differ from projects.json')
 
-    def test_agreement(self):
-        self.assertEqual(compare.agreement([('a', 'a'), ('b', 'b')]), (1, 1)); self.assertEqual(compare.agreement([('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')]), (.5, 0)); self.assertEqual(compare.agreement([('a', 'a')]), (1, None))
 
-    def test_a_difference_is_never_settled_by_the_script(self):
-        a, b, _ = self.pair(); rows = compare.differences(a, b, cfg.LABELLERS)
-        self.assertEqual([r['settled'] for r in rows], [None]); self.assertIsNone(compare.agreed(a, b, rows))
+class DateCorrections(unittest.TestCase):
+    WANT = {(2154, '2026-01-29'): '2025-02-20', (2044, '2026-01-29'): '2025-02-20', (2669, '2026-01-29'): '2025-02-20', (2608, '2026-01-29'): '2025-02-20', (3109, '2022-10-12'): '2021-07-05'}
 
-    def test_a_settled_stage_is_used_until_a_label_changes(self):
-        a, b, first = self.pair(); rows = compare.differences(a, b, cfg.LABELLERS); rows[0]['settled'] = 'structure rising'
-        again = compare.differences(a, b, cfg.LABELLERS, rows); final = compare.agreed(a, b, again)
-        self.assertEqual(len(final['labels']), 4); self.assertEqual(labels.problems(final, LISTED, 'agreed'), [])
-        b[first]['stage'] = 'visually complete'; self.assertIsNone(compare.differences(a, b, cfg.LABELLERS, rows)[0]['settled'])
+    def test_the_five_dates_are_right_everywhere(self):
+        self.assertEqual(sites.date_fixes(), self.WANT); known = sites.load()
+        rows = [(p['number'], x) for p in LISTED for x in p['photos']]+[(n, x) for n, s in known.items() for x in s['photos']]
+        rows += [(r['number'], r) for side in ('building', 'test') for r in sites.read(sites.HERE/f'labels-{side}.json')['labels']]
+        for (number, release), date in self.WANT.items():
+            with self.subTest(number): self.assertEqual([x['photo_date'] for n, x in rows if (n, x['release']) == (number, release)], [date]*3)   # projects.json, the area files as read, and one label file
 
-    def test_whole_run_with_fake_files(self):
-        with tempfile.TemporaryDirectory() as d:
-            d = Path(d); a, b = fake_labels(), fake_labels('aayush'); b['labels'][0]['stage'] = 'unsure'
-            for f in (a, b): sites.write(d/f"labels-{f['name']}.json", f)
-            with mock.patch.object(sites, 'HERE', d), mock.patch.object(compare.sys, 'argv', ['compare', *(str(d/f'labels-{n}.json') for n in cfg.LABELLERS)]):
-                self.assertIn('1 left to settle', said(compare.main)); self.assertFalse((d/'labels-agreed.json').exists())
-                rows = sites.read(d/'labels-differences.json'); rows[0]['settled'] = 'unsure'; sites.write(d/'labels-differences.json', rows)
-                self.assertIn('270 photos', said(compare.main)); self.assertEqual(sites.read(d/'labels-agreed.json')['labels'][0]['stage'], 'unsure')
+    def test_every_other_date_is_unchanged(self):
+        known, changed = sites.load(), {}
+        for file in (sites.PROJECT/'Data').glob('community-*.json'):
+            area = sites.read(file)
+            for p in area['projects']:
+                raw = sites.photos((area['photos']['sites'].get(p['id']) or dict(dates=[]))['dates']); now = known[p['number']]['photos']; self.assertEqual(len(raw), len(now))
+                before, after = ({(x['release'], x['url']): x['photo_date'] for x in photos} for photos in (raw, now)); self.assertEqual(len(before), len(raw)); self.assertEqual(set(before), set(after))
+                changed.update({(p['number'], k[0]): (before[k], after[k]) for k in before if before[k] != after[k]})
+        self.assertEqual(changed, {(r['number'], r['release']): (r['was'], r['photo_date']) for r in sites.read(sites.DATE_FIXES)})
+
+    def test_projects_json_has_the_same_photos_as_the_area_files(self):
+        known = sites.load()
+        for p in LISTED:
+            with self.subTest(p['number']): self.assertEqual(p['photos'], known[p['number']]['photos'])
+
+    def test_photos_stay_in_date_order(self):
+        got = sites.photos([dict(date='2020-01-01', release='a', url='u'), dict(date='2020-02-01', release='b', url='v')], {'a': '2020-03-01'}); self.assertEqual([x['photo_date'] for x in got], ['2020-02-01', '2020-03-01'])
 
 
 class Measuring(unittest.TestCase):
@@ -177,39 +195,48 @@ class Learning(unittest.TestCase):
     def test_report_counts_unsure_null_and_small_stages(self):
         rows = fake_rows(3); answers = ['unsure', None, 'structure rising', 'structure rising', 'cleared ground', 'visually complete']
         text = said(evaluate.report, 'FAKE', [(r, a, 'cleared ground') for r, a in zip(rows, answers)]+[(dict(rows[0], stage='unsure'), None, 'cleared ground')])
-        self.assertIn('Model right:         3 of 6 photos (50%) from 3 projects', text); self.assertIn('Said unsure: 1. No answer (null), too little data: 1. Photos people called unsure, not scored: 1', text); self.assertIn('Too few examples to judge', text)
+        self.assertIn('Model matches our labels: 3 of 6 photos (50%) from 3 projects', text); self.assertIn('Said unsure: 1. No answer (null), too little data: 1. Photos labelled unsure, not scored: 1', text); self.assertIn('Too few examples to judge', text)
+        self.assertIn('model 50%, always the most common 33%', text)
 
 
 class Locked(unittest.TestCase):
-    def run_with(self, work, agreed, *argv, choice=False):
+    def run_with(self, work, given, *argv, choice=False, test_file=None):
         with tempfile.TemporaryDirectory() as d:
-            sites.write(Path(d)/'labels-agreed.json', agreed)
+            for side in ('building', 'test'):
+                mine = {p['number'] for p in LISTED if p['split'] == side}; sites.write(Path(d)/f'labels-{side}.json', dict(given, labels=[r for r in given['labels'] if r['number'] in mine]))
+            if test_file is not None: (Path(d)/'labels-test.json').write_text(test_file, encoding='utf-8')
             with mock.patch.object(sites, 'HERE', Path(d)), mock.patch.object(make, 'FILE', Path(d)/'out.json'), mock.patch.object(cfg, 'USE_CHANGE_FROM_START', choice), mock.patch('sys.argv', ['x', *argv]):
                 text = said(work); return text, sites.read(make.FILE) if make.FILE.exists() else None
 
-    def agreed(self):
-        """FAKE agreed labels: the stage only depends on the position in the list."""
-        f = fake_labels('agreed')
-        for i, r in enumerate(f['labels']): r['stage'] = cfg.VISIBLE[i % 3]
+    def given(self):
+        """FAKE labels: the stage only depends on the position in the list."""
+        f = fake_labels()
+        for i, r in enumerate(f['labels']): r['stage'] = cfg.VISIBLE[i % 3]; r['sign_of_work'] = 'no' if r['stage'] == labels.BARE else None
         return f
 
     def test_test_projects_stay_out_without_final(self):
         test = {p['number'] for p in LISTED if p['split'] == 'test'}
-        got = model.examples({labels.key(r): r for r in self.agreed()['labels']}, sites.load(), LISTED, 'building'); self.assertFalse(test & {r['number'] for r in got})
-        text, _ = self.run_with(evaluate.main, self.agreed()); self.assertIn('locked and not used', text); self.assertNotIn('FINAL TEST', text); self.assertIn('180 photos', text)
+        got = model.examples({labels.key(r): r for r in self.given()['labels']}, sites.load(), LISTED, 'building'); self.assertFalse(test & {r['number'] for r in got})
+        text, _ = self.run_with(evaluate.main, self.given()); self.assertIn('locked and not used', text); self.assertNotIn('FINAL TEST', text); self.assertIn('180 photos', text)
         self.assertFalse([n for n in test if re.search(rf'^  {n}:', text, re.M)])
-        text, out = self.run_with(make.main, self.agreed()); self.assertFalse(test & {r['number'] for r in out['projects']}); self.assertIn('locked test project (10)', text)
+        text, out = self.run_with(make.main, self.given()); self.assertFalse(test & {r['number'] for r in out['projects']}); self.assertIn('locked test project (10)', text)
 
     def test_final_uses_only_the_test_projects(self):
-        text, _ = self.run_with(evaluate.main, self.agreed(), '--final'); self.assertIn('FINAL TEST', text); self.assertIn('90 photos', text); self.assertNotIn('180 photos', text)
+        text, _ = self.run_with(evaluate.main, self.given(), '--final'); self.assertIn('FINAL TEST', text); self.assertIn('90 photos', text); self.assertNotIn('180 photos', text)
+
+    def test_the_test_file_is_only_opened_with_final(self):
+        self.run_with(evaluate.main, self.given(), test_file='broken')
+        for argv in ([], ['--final']): self.run_with(make.main, self.given(), *argv, test_file='broken')
+        with self.assertRaises(SystemExit) as e: self.run_with(evaluate.main, self.given(), '--final', test_file='broken')
+        self.assertIn('labels-test.json', str(e.exception))
 
     def test_final_and_make_stop_until_the_method_is_chosen(self):
         for work, argv in ((evaluate.main, ['--final']), (make.main, [])):
-            with self.assertRaises(SystemExit) as e: self.run_with(work, self.agreed(), *argv, choice=None)
+            with self.assertRaises(SystemExit) as e: self.run_with(work, self.given(), *argv, choice=None)
             self.assertIn('USE_CHANGE_FROM_START', str(e.exception))
 
     def test_make_stops_when_labels_are_missing(self):
-        with self.assertRaises(SystemExit) as e: self.run_with(make.main, fake_labels('agreed', keep=lambda p: p['pilot']))
+        with self.assertRaises(SystemExit) as e: self.run_with(make.main, fake_labels(keep=lambda p: p['pilot']))
         self.assertIn('153 photos', str(e.exception))
 
 
