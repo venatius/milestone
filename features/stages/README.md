@@ -10,7 +10,7 @@ Suggests the visible construction stage of a project on the date of each satelli
 
 Each photo was labelled in three passes against the stage definitions. The labels have not been independently checked.
 
-**Status: the final test has not been run.** `Data/feature-stages.json` does not exist yet, so stages are not on the website.
+**Status: tested and shown as provisional.** The final test was run once, on 27 December 2026. The model, labels, settings and split have not been changed since.
 
 ## Stages
 
@@ -65,12 +65,12 @@ These need `pip install -r requirements.txt`.
 ```sh
 python -X utf8 features/stages/check_signals.py   # needs no labels
 python -X utf8 features/stages/evaluate.py        # the 20 building projects
-python -X utf8 features/stages/make.py            # writes Data/feature-stages.json
+python -X utf8 features/stages/make.py --final    # writes Data/feature-stages.json
 ```
 
-After reading the results on the building projects, set `USE_CHANGE_FROM_START` in `settings.py`. `make.py` and `--final` stop until it is set.
+`USE_CHANGE_FROM_START` in `settings.py` was set to `False` from the building results, before the final test. The two versions did about equally well across the stages, so the simpler one is used.
 
-`evaluate.py --final` scores the 10 test projects. It is run once, when nothing will change any more. `make.py` leaves the test projects out unless it also gets `--final`.
+`evaluate.py --final` scores the 10 test projects. It has been run once. Do not tune anything from its result. The saved `Data/feature-stages.json` was made with `make.py --final`, so it includes the test projects. The model still learns only from the 20 building projects.
 
 ### Results on the 20 building projects
 
@@ -87,6 +87,26 @@ Each project was left out in turn. 175 photos are scored, because 5 are labelled
 | Too little satellite data | 0 | 0 | 0 |
 
 The model misses most `structure rising` photos in both versions.
+
+### Final result on the 10 test projects
+
+The model had never seen these projects. 87 photos are scored, because 3 are labelled `unsure`. The building column repeats the chosen version from above.
+
+| | Building projects | Test projects | Always the most common stage, on the test projects |
+|---|---|---|---|
+| All photos | 124 of 175 (71%) | 71 of 87 (82%) | 58 of 87 (67%) |
+| Average over the three stages | 55% | 67% | 33% |
+| `cleared ground` | 94 of 107 (88%) | 57 of 58 (98%) | 58 of 58 (100%) |
+| `structure rising` | 3 of 26 (12%) | 3 of 16 (19%) | 0 of 16 (0%) |
+| `visually complete` | 27 of 42 (64%) | 11 of 13 (85%) | 0 of 13 (0%) |
+| Answered `unsure` | 19 | 7 | 0 |
+| Too little satellite data | 0 | 0 | 0 |
+
+This says how often the model matches our labels, not real-world accuracy. **It is weak evidence:** there are only 10 test projects, and only 3 of them have a `visually complete` photo. The higher score than on the building projects may be down to which projects were picked.
+
+- The model often misses buildings that are still going up. It found 3 of 16 `structure rising` photos, and called 6 of them `visually complete`.
+- When it said `visually complete`, it matched our label 11 of 17 times.
+- On photos involving a new radar satellite, it matched 4 of 9. That is too few to show why.
 
 ## How the model works
 
@@ -119,9 +139,10 @@ The model misses most `structure rising` photos in both versions.
 - Radar starts in February 2017, so photos before 2019 are not used.
 - The first 12 scenes may already include construction. `check_signals.py` and `evaluate.py` flag this from radar alone. It is a clue, not proof.
 - Late 2025 photos involve a new radar satellite, Sentinel-1C. Results for those photos are shown separately.
-- 15 Al Furjan projects have only an approximate location. They are included and listed.
+- 15 Al Furjan projects have only an approximate location. They are included, and the project page says "approximate location".
 - No teammate has signed off the outlines yet.
 - 10 test projects give only a rough result.
+- Most projects in `Data/feature-stages.json` were never labelled, so nobody has compared their stages with a photo.
 
 ## Tests
 

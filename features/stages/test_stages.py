@@ -264,6 +264,16 @@ class Handover(unittest.TestCase):
             self.assertEqual(list(r), ['number', 'stage', 'photo_date', 'confidence']); self.assertIsNone(r['stage']); self.assertIsNone(r['confidence']); self.assertIn(r['photo_date'], [x['photo_date'] for x in known[r['number']]['photos']])
 
 
+class SavedFile(unittest.TestCase):
+    """Data/feature-stages.json as it is now."""
+    def test_it_covers_every_placed_project_and_all_its_photo_dates(self):
+        got = sites.read(make.FILE)['projects']; keep, _ = make.covered(sites.load(), sites.outlines())
+        self.assertEqual([(r['number'], r['photo_date']) for r in got], [(s['number'], x['photo_date']) for s in keep for x in s['photos'] if x['photo_date']])
+        for r in got:
+            self.assertEqual(list(r), ['number', 'stage', 'photo_date', 'confidence']); self.assertIn(r['stage'], [*cfg.STAGES, None])
+            self.assertTrue(r['confidence'] is None if r['stage'] is None else 0 < r['confidence'] <= 1)
+
+
 class ProjectPage(unittest.TestCase):
     CODE = (Path(__file__).with_name('page.js')).read_text(encoding='utf-8')
 
@@ -272,12 +282,13 @@ class ProjectPage(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_what_the_page_says(self):
-        def show(*rows):
-            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{{}},tools)}};{self.CODE};console.log(box.innerHTML)"""
+        def show(*rows, match='good'):
+            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{json.dumps(dict(match=match))},tools)}};{self.CODE};console.log(box.innerHTML)"""
             r = subprocess.run(['node', '-'], input=code, capture_output=True, text=True, encoding='utf-8'); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout
         row = lambda stage, date, score: dict(number=1, stage=stage, photo_date=date, confidence=score)   # FAKE records
         text = show(row('structure rising', '2025-01-01', .6), row('cleared ground', '2025-11-23', .71))
-        for part in ('<b>Cleared ground</b>', 'open ground, no structure visible', 'provisional', 'DAY 2025-11-23', '0.71', 'circle around the project point, not the outline', 'Structure rising'): self.assertIn(part, text)
+        for part in ('<b>Cleared ground</b>', 'open ground, no structure visible', 'provisional', 'DAY 2025-11-23', '0.71', 'circle around the project point, not the outline', 'Structure rising', 'This model often misses buildings that are still going up.', 'not official progress'): self.assertIn(part, text)
+        self.assertNotIn('approximate', text); self.assertIn('approximate location', show(row('unsure', '2025-11-23', .4), match='approximate'))
         self.assertIn('Unsure', show(row('unsure', '2025-11-23', .4)))
         empty = show(row(None, None, None)); self.assertIn('Not enough data', empty); self.assertIn('Photo date unknown', empty); self.assertNotIn('null', empty); self.assertNotIn('NaN', empty)
 
