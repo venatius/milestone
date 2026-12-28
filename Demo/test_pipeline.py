@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 import locate_projects as locator
+import photo_strips as strips
 import run_pipeline as pipe
 
 SITE = (pipe.PROJECT/'demo.html').is_file() and pipe.DB.is_file()   # both stay out of the shared repo
@@ -386,6 +387,45 @@ class Positions(unittest.TestCase):
         print(f'\nAl Furjan: {len(gaps)} of {len(found)} approved, middle error {sorted(gaps.values())[len(gaps)//2]:.0f} m, largest {max(gaps.values()):.0f} m')
         self.assertGreater(len(gaps), 30)
         self.assertLess(max(gaps.values()), 100)
+
+
+class PhotoDates(unittest.TestCase):
+    """Two strips side by side in one release: the west was taken on 8 April, the east on 20 February."""
+    WEST, EAST = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], [[1, 0], [2, 0], [2, 1], [1, 1], [1, 0]]
+
+    def strip(self, date, ring, lo='16', hi='19'):
+        return dict(date=date, lo=lo, hi=hi, sat='LG01', who='Vantor', res='0.34', rings=[ring])
+
+    def photo(self, date='2025-04-08'):
+        return dict(dates=[dict(date=date, release='2026-01-29', provider='x', resolution='1', satellite='LG02', url='https://livingatlas.arcgis.com/wayback/#active=7&mapCenter=55.1%2C25.1%2C18')])
+
+    def fix(self, point, shapes, date='2025-04-08'):
+        sites = {'a': self.photo(date)}
+        changes, unclear = strips.correct(sites, {'a': point}, {'7': shapes})
+        return sites['a']['dates'][0], changes, unclear
+
+    def test_each_project_gets_the_date_of_its_own_strip(self):
+        both = [self.strip('20250408', self.WEST), self.strip('20250220', self.EAST)]
+        self.assertEqual(self.fix((.5, .5), both)[0]['date'], '2025-04-08')
+        got, changes, unclear = self.fix((1.5, .5), both)
+        self.assertEqual((got['date'], got['satellite'], got['provider'], unclear), ('2025-02-20', 'LG01', 'Vantor', []))
+        self.assertEqual(changes, [('a', '2026-01-29', '2025-04-08', '2025-02-20')])
+
+    def test_an_unclear_date_is_kept_and_reported(self):
+        two = [self.strip('20250408', self.WEST), self.strip('20250220', self.WEST)]
+        for shapes in (two, [self.strip('20250220', self.EAST)]):
+            got, changes, unclear = self.fix((.5, .5), shapes)
+            self.assertEqual((got['date'], changes, len(unclear)), ('2025-04-08', [], 1))
+
+    def test_a_strip_for_another_zoom_level_does_not_count(self):
+        self.assertEqual(strips.at([self.strip('20250220', self.WEST, hi='17')], (.5, .5), 18), {})
+
+    def test_a_hole_in_a_strip_is_outside_it(self):
+        self.assertFalse(strips.inside(.5, .5, [self.WEST, [[.4, .4], [.6, .4], [.6, .6], [.4, .6], [.4, .4]]]))
+
+    def test_other_dates_in_an_area_photo_are_listed(self):
+        both = [self.strip('20250408', self.WEST), self.strip('20250220', self.EAST)]
+        self.assertEqual(strips.others(both, [(.5, .5), (1.5, .5)], '2025-04-08'), ['2025-02-20'])
 
 
 if __name__ == '__main__':
