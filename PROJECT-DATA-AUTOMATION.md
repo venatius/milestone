@@ -66,6 +66,8 @@ If there are no new positions, step 2 publishes by itself.
 | 6. Build | Everything above | Joins it all by project ID into one page template | A test copy of the site |
 | 7. Publish | The test copy | Replaces the site only if every check passed, and keeps the old copy | `demo.html` |
 
+**Photo dates are checked at each project.** Esri stitches one release from strips taken on different days, so two projects in the same area can have different dates. `Demo/photo_strips.py` reads the strip shapes and gives each photo the date at its own project. If Esri lists no date, or several, or does not answer, the old date is kept and the run says so. To check the saved files again, run `python -X utf8 Demo/photo_strips.py`. It changes nothing unless you add `--save`.
+
 **Areas run at the same time.** Steps 1 and 2 run once, in order. Steps 3 to 5 then run for up to three areas together, and steps 6 and 7 run once at the end. If one area fails, nothing is published. To run them one by one, add `--together 1`. Both ways gave identical results in a separate test copy.
 
 **New data waits first.** New images and area data stay in the `waiting` folder of the saved downloads until every check has passed. A practice run can still update the DLD history, the review file and the photo sheet, but not the site.
@@ -159,6 +161,7 @@ Do not use "last download to today". The dates filter by when a project started,
 | `Demo/update_server.py`, `Demo/update-page.html` | The Update data page. It starts the same command |
 | `Demo/test_update_page.py` | Tests the page with bad files, other websites and a crash |
 | `Demo/locate_projects.py` | Finds and tests positions |
+| `Demo/photo_strips.py` | Checks and corrects the date of each photo at its own project |
 | `Demo/test_pipeline.py` | Gives it bad data on purpose |
 | `Demo/build_site.py`, `Demo/site-template.html` | Build the site |
 | `Data/pipeline-communities.json` | The list of communities to run |
@@ -172,6 +175,7 @@ To add a community, add one line to `pipeline-communities.json` with the exact D
 
 ## Not done yet
 
+- 195 of the 5,338 photo dates could not be confirmed on 28 December 2026 and keep their old date: 147 from 2013 in Al Furjan and Arjan, because Esri's record for that release did not answer, and 48 old Palm Deira ones where Esri lists two dates or none.
 - Projects from before this year stay at their 1 November record until a file with the wide dates is loaded.
 - 39 Arjan positions and one in Al Furjan are still held.
 - The other study sites (Dubai Hills Mall, COMO, Naya, Palm Jebel Ali and Jebel Ali Village) keep their earlier saved data until their communities are added.

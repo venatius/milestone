@@ -39,6 +39,7 @@ from PIL import Image, ImageDraw
 import fetch_site_frames as photos
 import fetch_closeups as closer
 import locate_projects as locator
+import photo_strips as strips
 import sample_monthly_sites as sampler
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -496,6 +497,19 @@ def fetch_photos(run, com, sites, kinds, box, cache, releases):
     days = {d['date']: d for f in result['sites'].values() for d in f['dates']}
     result['wide'] = closer.overview(slug, box, [days[d] for d in sorted(days)], find)
     run.check('photos', 'The area has at least three sharp overview photos', bool(result['wide']) and len(result['wide']['dates']) >= 3, len((result['wide'] or {}).get('dates', [])), stop=False)
+    # One release is stitched from strips taken on different days, so each photo gets the date Esri lists at its own project.
+    points = {k: v[1:3] for k, v in sites.items()}
+    big = [*((result['wide'] or {}).get('dates', [])), *result['maps'].values()]
+    used = {strips.key_zoom(d['url'])[0] for f in result['sites'].values() for d in f['dates']}
+    for d in result['maps'].values():
+        d['key'] = keyed[d['release']]
+    shapes = strips.fetch(slug, list(points.values()), used | {d['key'] for d in big}, releases, cache)
+    lost = sorted(k for k, s in shapes.items() if s is None)
+    run.check('photos', 'Esri gave the shapes of every photo strip', not lost, lost[:5] or f'{len(shapes)} releases', stop=False)
+    changes, unclear = strips.correct(result['sites'], points, shapes)
+    run.check('photos', 'Every photo has one Esri date at its project', not unclear, f'{len(changes)} dates set from the project\'s own strip, {len(unclear)} unclear', stop=False)
+    for d in big:
+        d['also'] = strips.others(shapes[d.pop('key')], points.values(), d['date'])
     few = [k for k, f in result['sites'].items() if len(f['dates']) < 3]
     run.check('photos', 'Every project has at least three captures', not few, few[:5] or '', stop=False)
     late = [k for k, f in result['sites'].items() if [d['date'] for d in f['dates']] != sorted({d['date'] for d in f['dates']}) or any(d['date'] > d['release'] for d in f['dates'])]
@@ -507,7 +521,8 @@ def fetch_photos(run, com, sites, kinds, box, cache, releases):
 
 def join_in(gate, folder):
     """Runs once in every area's process: the shared Esri limit, and the waiting folder for new images."""
-    photos.GATE, photos.SAT = gate, Path(folder)
+    photos.GATE = strips.GATE = gate
+    photos.SAT = Path(folder)
 
 
 def one_area(job):
