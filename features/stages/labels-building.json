@@ -1,0 +1,1267 @@
+{
+ "name": "stage-labels",
+ "owner": "Rayyan",
+ "definitions": "5c8daa59",
+ "labels": [
+  {
+   "number": 2504,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2504,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2504,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2504,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2504,
+   "photo_date": "2022-03-17",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2504,
+   "photo_date": "2022-10-23",
+   "release": "2025-01-30",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2504,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2504,
+   "photo_date": "2025-04-08",
+   "release": "2026-01-29",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2504,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2022-03-17",
+   "release": "2023-04-05",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2022-10-23",
+   "release": "2025-01-30",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2025-04-08",
+   "release": "2026-01-29",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 4105,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "unsure",
+   "sign_of_work": null
+  },
+  {
+   "number": 2491,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2491,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 2491,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2491,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2491,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2491,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2491,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2491,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2491,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2209,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2209,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2209,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2209,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2209,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2209,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2209,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2209,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2209,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 3400,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3400,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 3203,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "unsure",
+   "sign_of_work": null
+  },
+  {
+   "number": 3069,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3069,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2022-03-17",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2022-10-23",
+   "release": "2025-01-30",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2025-04-08",
+   "release": "2026-01-29",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2702,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2154,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2154,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2154,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2154,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2154,
+   "photo_date": "2022-03-17",
+   "release": "2023-04-05",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2154,
+   "photo_date": "2022-10-23",
+   "release": "2025-01-30",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2154,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2154,
+   "photo_date": "2025-02-20",
+   "release": "2026-01-29",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2154,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 3151,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "unsure",
+   "sign_of_work": null
+  },
+  {
+   "number": 3151,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3151,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3151,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3151,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3151,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3151,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3151,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3151,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "unsure",
+   "sign_of_work": null
+  },
+  {
+   "number": 4488,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 4488,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 1510,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 1510,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 3419,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3419,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 3109,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3109,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3109,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3109,
+   "photo_date": "2021-07-05",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3109,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3109,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3109,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3109,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 3109,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2022-03-17",
+   "release": "2023-04-05",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2022-10-23",
+   "release": "2025-01-30",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2025-04-08",
+   "release": "2026-01-29",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2173,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "unsure",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2022-03-17",
+   "release": "2023-04-05",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2022-10-23",
+   "release": "2025-01-30",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2025-02-20",
+   "release": "2026-01-29",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2044,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2624,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2624,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2624,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2624,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2624,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2624,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2624,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2624,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2624,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2376,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2376,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2376,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2376,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2376,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2376,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "yes"
+  },
+  {
+   "number": 2376,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2376,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2376,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "visually complete",
+   "sign_of_work": null
+  },
+  {
+   "number": 2669,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 2669,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 2669,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2669,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2669,
+   "photo_date": "2022-03-17",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2669,
+   "photo_date": "2022-10-23",
+   "release": "2025-01-30",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 2669,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 2669,
+   "photo_date": "2025-02-20",
+   "release": "2026-01-29",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 2669,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 3047,
+   "photo_date": "2019-01-26",
+   "release": "2020-02-20",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3047,
+   "photo_date": "2019-08-29",
+   "release": "2021-01-13",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3047,
+   "photo_date": "2020-09-10",
+   "release": "2021-11-03",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3047,
+   "photo_date": "2021-04-20",
+   "release": "2022-10-12",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3047,
+   "photo_date": "2021-09-14",
+   "release": "2023-04-05",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3047,
+   "photo_date": "2022-09-21",
+   "release": "2024-12-12",
+   "stage": "cleared ground",
+   "sign_of_work": "can't tell"
+  },
+  {
+   "number": 3047,
+   "photo_date": "2024-04-19",
+   "release": "2025-10-23",
+   "stage": "cleared ground",
+   "sign_of_work": "no"
+  },
+  {
+   "number": 3047,
+   "photo_date": "2025-05-13",
+   "release": "2026-02-26",
+   "stage": "structure rising",
+   "sign_of_work": null
+  },
+  {
+   "number": 3047,
+   "photo_date": "2025-11-23",
+   "release": "2026-12-17",
+   "stage": "structure rising",
+   "sign_of_work": null
+  }
+ ]
+}

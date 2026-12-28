@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Label construction stages</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d2b28;background:#f5f4ef}
+main{max-width:1040px;margin:auto;padding:20px}h1{font-size:22px;margin:0}h2{font-size:20px;margin:0}p{margin:8px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;background:#fff;border:1px solid #d9d8d0;border-radius:10px;padding:20px;margin:16px 0}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.soft{color:#56645f;font-size:14px}.date{font-size:24px;font-weight:600}
+button,.link{font:inherit;border:1px solid #17695a;border-radius:8px;padding:9px 14px;background:#fff;color:#0f5246;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true],.main{background:#17695a;color:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #d98b1f;outline-offset:2px}
+.stage{display:block;width:100%;text-align:left;margin:8px 0}.stage small{display:block;opacity:.85}
+fieldset{border:0;border-left:4px solid #d98b1f;margin:12px 0;padding:4px 0 4px 14px}legend{font-weight:600;padding:0}
+.photos button{padding:4px 9px;font-size:14px}.photos .done::after{content:" ✓"}.photos .now{outline:2px solid #1d2b28}
+svg{width:100%;height:auto;background:#eceae1;border-radius:8px}progress{width:220px;height:12px;accent-color:#17695a}
+.note{background:#fff3da;border-radius:8px;padding:10px 14px}
+</style></head><body><main>
+<div class="row between"><div><h1>Label construction stages</h1><div class="soft" id="who"></div></div><div class="row"><progress id="bar"></progress><span id="count" role="status"></span><button id="save" class="main">Save my file</button></div></div>
+<p class="note" id="note" hidden></p><div id="app"></div>
+<p class="soft">Keys: 1 to 4 choose a stage, left and right arrows change photo. Your answers are kept in this browser until you clear its data, so save your file at the end of every session.</p>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),NAMES=Object.keys(D.stages),BARE='cleared ground';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),STORE='milestone-stages-'+D.name;
+const LIST=D.projects.flatMap(p=>p.photos.map(f=>({p,f,key:[p.number,f.photo_date||'',f.release].join('|')})));
+const day=d=>d?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'Capture date unknown';
+let marks={};try{marks=JSON.parse(localStorage.getItem(STORE))||{}}catch{}
+/* A label counts only if it was made with today's definitions and is complete. */
+const current=x=>marks[x.key]&&marks[x.key].definitions===D.definitions?marks[x.key]:null;
+const done=x=>{const m=current(x);return !!m&&(m.stage!==BARE||D.answers.includes(m.sign_of_work))};
+let at=Math.max(0,LIST.findIndex(x=>!done(x)));
+const store=()=>{try{localStorage.setItem(STORE,JSON.stringify(marks));return true}catch{alert('This browser could not keep your answer. Save your file now.');return false}};
+
+function drawing({p,f}){
+  const c=f.centre;if(!c)return '<p>No map point for this photo.</p>';
+  const east=111320*Math.cos(c[1]*Math.PI/180),xy=(p.outline||[]).map(([x,y])=>[(x-c[0])*east,-(y-c[1])*110850]);
+  const r=Math.max(60,p.radius*1.2,...xy.flat().map(Math.abs).map(v=>v*1.12)),u=r/100,bar=r>150?100:50;
+  const shape=p.outline?`<polygon points="${xy.map(q=>q.map(v=>v.toFixed(1)).join()).join(' ')}" fill="#17695a22" stroke="#17695a" stroke-width="${1.6*u}"/>`:`<circle r="${p.radius}" fill="#17695a22" stroke="#17695a" stroke-width="${1.6*u}"/>`;
+  return `<svg viewBox="${-r} ${-r} ${2*r} ${2*r}" role="img" aria-label="${p.outline?'Project outline':'Circle around the project point'}, north at the top">${shape}
+  <path d="M${-7*u} 0H${7*u}M0 ${-7*u}V${7*u}" stroke="#b3261e" stroke-width="${1.4*u}"/>
+  <path d="M${-r+8*u} ${r-8*u}h${bar}" stroke="#1d2b28" stroke-width="${2*u}"/><text x="${-r+8*u}" y="${r-12*u}" font-size="${9*u}">${bar} m</text>
+  <text x="${r-8*u}" y="${-r+14*u}" text-anchor="end" font-size="${9*u}">N ↑</text></svg>
+  <p class="soft">Green is the ${p.outline?'project outline':'circle around the project point, because there is no outline yet'}. The red cross is the middle of the Esri map when it opens. North is at the top on both. This is not a legal plot boundary.</p>`}
+
+function draw(){
+  const n=LIST.filter(done).length,x=LIST[at],m=current(x)||{},old=marks[x.key]&&!current(x);
+  $('who').textContent=`File: labels-${D.name}.json · ${D.unlocked?'all projects':'pilot, '+D.projects.length+' projects'}`;
+  $('bar').max=LIST.length;$('bar').value=n;$('count').textContent=`${n} of ${LIST.length}`;
+  const note=n===LIST.length?(D.unlocked?'All photos are labelled. Save your file.':'The pilot is finished. Save your file and check the definitions before unlocking the rest.'):old?'The stage definitions changed after you labelled this photo. Please label it again.':'';
+  $('note').hidden=!note;$('note').textContent=note;
+  $('app').innerHTML=`<div class="cols"><div>${drawing(x)}</div><div>
+   <h2>${esc(x.p.name)}</h2><p class="soft">DLD project ${x.p.number} · ${esc(x.p.area)} · project ${D.projects.indexOf(x.p)+1} of ${D.projects.length}</p>
+   <div class="row photos" role="group" aria-label="Photos of this project">${LIST.map((y,i)=>y.p!==x.p?'':`<button data-go="${i}" class="${done(y)?'done':''} ${i===at?'now':''}" ${i===at?'aria-current="true"':''}>${esc((y.f.photo_date||'unknown').slice(0,7))}</button>`).join('')}</div>
+   <p class="soft" style="margin-top:14px">Photo captured on</p><div class="date">${day(x.f.photo_date)}</div>
+   <p><a class="link main" href="${esc(x.f.url)}" target="_blank" rel="noopener">Open this photo on Esri</a></p>
+   <p class="soft">Esri's page may show a release date, which is later. Use the capture date above. Judge only what you see in this photo.</p>
+   <div role="group" aria-label="Stage">${NAMES.map((s,i)=>`<button class="stage" data-stage="${esc(s)}" aria-pressed="${m.stage===s}"><b>${i+1}. ${esc(s)}</b><small>${esc(D.stages[s])}</small></button>`).join('')}</div>
+   ${m.stage===BARE?`<fieldset><legend>${esc(D.question)}</legend><div class="row">${D.answers.map(a=>`<button data-work="${esc(a)}" aria-pressed="${m.sign_of_work===a}">${esc(a)}</button>`).join('')}</div></fieldset>`:''}
+   <div class="row between" style="margin-top:16px"><button id="prev" ${at?'':'disabled'}>Previous</button><button id="next" ${at<LIST.length-1?'':'disabled'}>Next photo</button></div></div></div>`}
+
+const move=k=>{at=Math.min(LIST.length-1,Math.max(0,at+k));draw()};
+const pick=stage=>{const x=LIST[at],m=current(x)||{};marks[x.key]={stage,sign_of_work:stage===BARE?m.sign_of_work||null:null,definitions:D.definitions};store();draw()};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const again=b.dataset.stage?`[data-stage="${b.dataset.stage}"]`:b.dataset.work?`[data-work="${b.dataset.work}"]`:b.id?'#'+b.id:null;
+  if(b.dataset.stage)pick(b.dataset.stage);else if(b.dataset.work){marks[LIST[at].key].sign_of_work=b.dataset.work;store();draw()}
+  else if(b.dataset.go){at=+b.dataset.go;draw()}else if(b.id==='prev')move(-1);else if(b.id==='next')move(1);
+  if(again)$('app').querySelector(again)?.focus()});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(NAMES[e.key-1])pick(NAMES[e.key-1])});
+$('save').onclick=()=>{const rows=LIST.filter(done),left=LIST.length-rows.length;
+  const out={name:D.name,definitions:D.definitions,labels:rows.map(x=>({number:x.p.number,photo_date:x.f.photo_date,release:x.f.release,stage:current(x).stage,sign_of_work:current(x).sign_of_work}))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)+'\n'],{type:'application/json'}));a.download=`labels-${D.name}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('note').hidden=false;$('note').textContent=`Saved labels-${D.name}.json to your downloads with ${rows.length} photos.${left?` ${left} still to do.`:''}`};
+draw();
+</script></body></html>

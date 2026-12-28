@@ -1,0 +1,4 @@
+# Unfinished label files stay out of Git. Only the two finished ones are shared.
+labels-*.json
+!labels-building.json
+!labels-test.json
