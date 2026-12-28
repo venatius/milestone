@@ -124,12 +124,29 @@ class LabelFilesInUse(unittest.TestCase):
 class DateCorrections(unittest.TestCase):
     WANT = {(2154, '2026-01-29'): '2025-02-20', (2044, '2026-01-29'): '2025-02-20', (2669, '2026-01-29'): '2025-02-20', (2608, '2026-01-29'): '2025-02-20', (3109, '2022-10-12'): '2021-07-05'}
 
+    def raw(self):
+        """{number: photos} straight from the area files, without the corrections"""
+        areas = [sites.read(f) for f in (sites.PROJECT/'Data').glob('community-*.json')]
+        return {p['number']: sites.photos((a['photos']['sites'].get(p['id']) or dict(dates=[]))['dates']) for a in areas for p in a['projects']}
+
     def test_the_five_dates_are_right_everywhere(self):
-        self.assertEqual(sites.date_fixes(), self.WANT); known = sites.load()
-        rows = [(p['number'], x) for p in LISTED for x in p['photos']]+[(n, x) for n, s in known.items() for x in s['photos']]
+        rows = [(p['number'], x) for p in LISTED for x in p['photos']]+[(n, x) for n, photos in self.raw().items() for x in photos]
         rows += [(r['number'], r) for side in ('building', 'test') for r in sites.read(sites.HERE/f'labels-{side}.json')['labels']]
         for (number, release), date in self.WANT.items():
-            with self.subTest(number): self.assertEqual([x['photo_date'] for n, x in rows if (n, x['release']) == (number, release)], [date]*3)   # projects.json, the area files as read, and one label file
+            with self.subTest(number): self.assertEqual([x['photo_date'] for n, x in rows if (n, x['release']) == (number, release)], [date]*3)   # projects.json, the area files without corrections, and one label file
+
+    def test_every_correction_is_still_needed(self):
+        raw = {(n, x['release']): x['photo_date'] for n, photos in self.raw().items() for x in photos}
+        for r in sites.read(sites.DATE_FIXES):
+            with self.subTest(r['number']): self.assertEqual(raw.get((r['number'], r['release'])), r['was']); self.assertNotEqual(r['was'], r['photo_date'])
+
+    def test_a_correction_changes_only_its_own_photo(self):
+        before = sites.load(); fix = dict(number=2044, release='2026-01-29', was='2025-02-20', photo_date='2025-02-21')   # FAKE correction
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder)/'fixes.json'; sites.write(file, [fix])
+            with mock.patch.object(sites, 'DATE_FIXES', file): after = sites.load()
+        changed = [(n, a['release'], a['photo_date'], b['photo_date']) for n in before for a, b in zip(before[n]['photos'], after[n]['photos'], strict=True) if a != b]
+        self.assertEqual(changed, [(2044, '2026-01-29', '2025-02-20', '2025-02-21')])
 
     def test_every_other_date_is_unchanged(self):
         known, changed = sites.load(), {}
@@ -282,8 +299,8 @@ class ProjectPage(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_what_the_page_says(self):
-        def show(*rows, match='good', status='FINISHED'):
-            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{json.dumps(dict(match=match, status=status))},tools)}};{self.CODE};console.log(box.innerHTML)"""
+        def show(*rows, match='good', status='FINISHED', completed=''):
+            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{json.dumps(dict(match=match, status=status, completed=completed))},tools)}};{self.CODE};console.log(box.innerHTML)"""
             r = subprocess.run(['node', '-'], input=code, capture_output=True, text=True, encoding='utf-8'); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout
         row = lambda stage, date, score: dict(number=1, stage=stage, photo_date=date, confidence=score)   # FAKE records
         may, active, back = 'This building may still be under construction. In our small test, 6 of the 17 photos', 'DLD still lists this project as active.', 'The suggested stages go backwards, so at least one of them may be wrong.'
@@ -292,6 +309,17 @@ class ProjectPage(unittest.TestCase):
         self.assertEqual(warned('cleared ground', 'visually complete'), [True, False, False]); self.assertEqual(warned('cleared ground', 'visually complete', status='ACTIVE'), [True, True, False])
         self.assertEqual(warned('visually complete', 'structure rising', status='ACTIVE'), [False]*3); self.assertEqual(warned('cleared ground', 'structure rising', status='ACTIVE'), [False]*3)
         self.assertEqual(warned('visually complete', None, 'unsure', 'cleared ground'), [False, False, True]); self.assertEqual(warned('visually complete', 'cleared ground', 'visually complete', status='ACTIVE'), [True]*3)
+        early, before = 'DLD lists this project as finished, but the model suggests an earlier stage. The suggested stage may be wrong.', 'DLD lists this project as finished, but the latest photo is from before its completion date.'
+        def finished(stage, completed, status='FINISHED'):
+            text = show(row('cleared ground', '2020-01-01', .6), row(stage, '2025-01-01', None if stage is None else .6), status=status, completed=completed); return [early in text, before in text]
+        for stage in ('cleared ground', 'structure rising'):
+            for completed, want in (('2016-09-28', [True, False]), ('2025-01-01', [True, False]), ('', [True, False]), ('2025-01-02', [False, True])): self.assertEqual(finished(stage, completed), want)
+            for status in ('ACTIVE', 'NOT_STARTED'): self.assertEqual(finished(stage, '2016-09-28', status), [False]*2)
+        for stage in ('visually complete', 'unsure', None):
+            for completed in ('2016-09-28', '2025-01-02'): self.assertEqual(finished(stage, completed), [False]*2)
+        for completed, words in (('2016-09-28', early), ('2025-01-02', before)):
+            text = show(row('visually complete', '2024-01-01', .6), row('cleared ground', '2025-01-01', .6), completed=completed)
+            self.assertLess(text.index('</b>'), text.index(words)); self.assertLess(text.index(words), text.index(back)); self.assertLess(text.index(words), text.index('This means')); self.assertNotIn('muted', text[:text.index(words)])
         text = show(row('visually complete', '2025-11-23', .7)); self.assertLess(text.index('</b>'), text.index(may)); self.assertLess(text.index(may), text.index('This means')); self.assertNotIn('muted', text[:text.index(may)])
         text = show(row('structure rising', '2025-01-01', .6), row('cleared ground', '2025-11-23', .71))
         for part in ('<b>Cleared ground</b>', 'open ground, no structure visible', 'provisional', 'DAY 2025-11-23', '0.71', 'circle around the project point, not the outline', 'Structure rising', 'This model often misses buildings that are still going up.', 'not official progress'): self.assertIn(part, text)

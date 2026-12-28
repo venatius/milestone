@@ -10,7 +10,7 @@ Suggests the visible construction stage of a project on the date of each satelli
 
 Each photo was labelled in three passes against the stage definitions. The labels have not been independently checked.
 
-**Status: tested and shown as provisional.** The final test was run once, on 27 December 2026. The model, labels, settings and split have not been changed since.
+**Status: tested and shown as provisional.** The final test was run once, on 27 December 2026. The model, labels, settings and split have not been changed since. On 28 December 2026 `Data/feature-stages.json` was rebuilt with corrected photo dates. The final test was not run again.
 
 ## Stages
 
@@ -49,14 +49,16 @@ It opens at http://127.0.0.1:4862 on your own computer and needs no extra librar
 
 ## Photo dates
 
-`date-corrections.json` fixes 5 photos where the capture date Esri gives at the plot differs from the area files:
+Five photos of the 30 chosen projects had a different capture date at the plot than in the area files:
 
 | Project | Release | Was | Now |
 |---|---|---|---|
 | 2044, 2154, 2608, 2669 | 2026-01-29 | 2025-04-08 | 2025-02-20 |
 | 3109 | 2022-10-12 | 2021-04-20 | 2021-07-05 |
 
-Only the 30 chosen projects were checked against Esri. Other projects may have the same problem. The photo links elsewhere on the website still show the old dates, because they come from the shared area files.
+These dates are now fixed in the shared area files, along with the dates of 160 other photos used here. The photo links elsewhere on the website show the corrected dates too.
+
+`date-corrections.json` is now empty. If a date is wrong again, add an entry with `number`, `release`, `was` and `photo_date`, and remove it once the area files are right. A test fails when a correction is no longer needed.
 
 ## Test the model
 
@@ -135,10 +137,11 @@ This says how often the model matches our labels, not real-world accuracy. **It 
 
 ## Known problems
 
-These are in the `Data/feature-stages.json` made on 27 December 2026:
+These are in the `Data/feature-stages.json` made on 28 December 2026. It was rebuilt with corrected photo dates, and the final test was not run again:
 
 - **48 projects that DLD lists as active show `visually complete`** as their latest stage. Some may be right, but the model also gives this answer for buildings that are still going up. The project page warns about it.
 - **40 of the 441 projects go from `visually complete` back to `cleared ground`** on a later photo. At least one of those stages may be wrong, and the project page says so.
+- **21 projects that DLD lists as finished show an earlier stage** as their latest one: 10 `cleared ground` and 11 `structure rising`. For 17 of them the page says that the suggested stage may be wrong. For the other 4 it says that the latest photo is from before the completion date.
 - **Most `structure rising` photos are missed:** the model found 3 of 16 in the final test.
 - **For the alerts:** do not treat a backwards change as real. It is more likely a mistake by the model than a change on the site.
 

@@ -15,6 +15,10 @@ milestone.show('stages', (box, records, project, tools) => {
   const stages = rows.map(r => r.stage).reverse(), done = stages.indexOf('visually complete');   // oldest first
   const backwards = done >= 0 && stages.includes('cleared ground', done);
   const warnings = [];
+  if (project.status === 'FINISHED' && ['cleared ground', 'structure rising'].includes(last.stage)) {
+    warnings.push(project.completed > last.photo_date ? 'DLD lists this project as finished, but the latest photo is from before its completion date.'
+      : 'DLD lists this project as finished, but the model suggests an earlier stage. The suggested stage may be wrong.');
+  }
   if (last.stage === 'visually complete') {
     // The 6 of 17 comes from the final test in README.md.
     warnings.push('This building may still be under construction. In our small test, 6 of the 17 photos the model called visually complete were labelled as still going up.');
