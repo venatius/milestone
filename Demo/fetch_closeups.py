@@ -87,7 +87,7 @@ def overview(slug, box, days, find):
         name = f"ms-cm-{slug}-{d['date'].replace('-', '')}.jpg"
         im.save(photos.SAT/name, quality=80, optimize=True)
         out.update(width=im.width, height=im.height)
-        out['dates'].append(dict(date=d['date'], file=name, satellite=d.get('satellite') or '', provider=d['provider']))
+        out['dates'].append(dict(date=d['date'], file=name, satellite=d.get('satellite') or '', provider=d['provider'], key=k))   # key: the Esri release, used by run_pipeline.py and then removed
     return out
 
 
