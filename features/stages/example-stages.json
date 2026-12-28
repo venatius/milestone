@@ -1,0 +1,66 @@
+{
+ "made_on": "2026-12-27",
+ "made_by": "features/stages",
+ "projects": [
+  {
+   "number": 2504,
+   "stage": null,
+   "photo_date": "2025-04-08",
+   "confidence": null
+  },
+  {
+   "number": 2504,
+   "stage": null,
+   "photo_date": "2025-11-23",
+   "confidence": null
+  },
+  {
+   "number": 4105,
+   "stage": null,
+   "photo_date": "2025-04-08",
+   "confidence": null
+  },
+  {
+   "number": 4105,
+   "stage": null,
+   "photo_date": "2025-11-23",
+   "confidence": null
+  },
+  {
+   "number": 2491,
+   "stage": null,
+   "photo_date": "2025-05-13",
+   "confidence": null
+  },
+  {
+   "number": 2491,
+   "stage": null,
+   "photo_date": "2025-11-23",
+   "confidence": null
+  },
+  {
+   "number": 2209,
+   "stage": null,
+   "photo_date": "2025-05-13",
+   "confidence": null
+  },
+  {
+   "number": 2209,
+   "stage": null,
+   "photo_date": "2025-11-23",
+   "confidence": null
+  },
+  {
+   "number": 3400,
+   "stage": null,
+   "photo_date": "2025-05-13",
+   "confidence": null
+  },
+  {
+   "number": 3400,
+   "stage": null,
+   "photo_date": "2025-11-23",
+   "confidence": null
+  }
+ ]
+}
