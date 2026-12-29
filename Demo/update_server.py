@@ -282,7 +282,7 @@ def get(handler, name):
         path = UPDATER.cache/'waiting'/'images'/picture[1]
         reply(handler, 200, path.read_bytes(), 'image/jpeg') if path.is_file() else reply(handler, 404, {'error': 'Not found.'})
     elif name == 'update':
-        style = re.search(r'<style>.*?</style>', (HERE/'site-template.html').read_text(encoding='utf-8'), re.S)[0]   # same look as the site
+        style = '<style>'+''.join(f.read_text(encoding='utf-8') for f in sorted((HERE/'site').glob('*.css')))+'</style>'   # same look as the site
         reply(handler, 200, (HERE/'update-page.html').read_text(encoding='utf-8').replace('@@STYLE@@', style).encode('utf-8'), 'text/html; charset=utf-8')
     else:
         reply(handler, 200, UPDATER.state())

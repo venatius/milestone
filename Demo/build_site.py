@@ -1,4 +1,4 @@
-"""Build demo.html from site-template.html and the dated evidence files. Standard library only."""
+"""Build demo.html from the page code in Demo/site and the dated evidence files. Standard library only."""
 import argparse, collections, csv, datetime, json, re, statistics
 from pathlib import Path
 
@@ -53,6 +53,12 @@ def features(project, numbers, example=False):
         data.append(dict(name=name, title=title, made_on=got['made_on'], records=got[kind]))
         scripts.append(f'<script data-feature="{name}">(()=>{{\n{code}\n}})()</script>')
     return data, '\n'.join(scripts)
+
+
+def template():
+    """The page from its parts: page.html holds the frame, the .css files the look, and the numbered .js files run in order as one script."""
+    parts = {'CSS': ''.join(f.read_text(encoding='utf-8') for f in sorted((ROOT/'site').glob('*.css'))), 'JS': ''.join(f.read_text(encoding='utf-8') for f in sorted((ROOT/'site').glob('*.js')))}
+    return re.sub('@@(CSS|JS)@@', lambda m: parts[m[1]], (ROOT/'site'/'page.html').read_text(encoding='utf-8'))
 
 
 def load(name):
@@ -203,7 +209,7 @@ def main():
     esri = set() if args.no_photos else {*(v['file'] for x in (thumbs, maps) for v in x.values()), *(p['frames']['file'] for p in out if p['frames'])}
     for name in {*(v['file'] for v in frames.values()), *esri}:
         if not (PROJECT/'Images'/'Satellite'/name).is_file() and not (fresh and (fresh/'images'/name).is_file()): raise SystemExit(f'Missing image: {name}')
-    html = (ROOT/'site-template.html').read_text(encoding='utf-8')
+    html = template()
     if html.count('@@DATA@@') != 1 or html.count('@@FEATURES@@') != 1: raise SystemExit('Template placeholder problem')
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     Path(args.out).write_text(re.sub('@@(DATA|FEATURES)@@', lambda m: text if m[1] == 'DATA' else scripts, html), encoding='utf-8')

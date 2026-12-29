@@ -30,7 +30,7 @@ Before a pull request, run the feature's own test, all three test files below, a
 Python 3.11+. `pip install -r requirements.txt` covers the pipeline and tests.
 
 ```sh
-python -X utf8 Demo/build_site.py --no-photos     # Data/ + Demo/site-template.html -> demo.html and demo-dubai.js (both gitignored)
+python -X utf8 Demo/build_site.py --no-photos     # Data/ + Demo/site/ -> demo.html and demo-dubai.js (both gitignored)
 python -X utf8 serve.py                           # http://127.0.0.1:4861/demo.html and /update
 python -X utf8 Demo/test_pipeline.py              # 13 tests are skipped without the team's database
 python -X utf8 Demo/test_update_page.py
@@ -40,7 +40,7 @@ python -X utf8 Demo/run_pipeline.py --no-publish  # needs a DLD export, the data
 
 ## Architecture
 
-- **`Demo/site-template.html`** holds all the page code. `Demo/build_site.py` puts one JSON payload into its single `@@DATA@@` placeholder. A change to the payload needs matching changes in both files. `demo-dubai.js` holds the registry-only projects.
+- **`Demo/site/`** holds all the page code: `page.html` is the frame, the `.css` files are the look, and the numbered `.js` files run in order as one script. `Demo/build_site.py` puts one JSON payload into its single `@@DATA@@` placeholder. A change to the payload needs matching changes in both files. `demo-dubai.js` holds the registry-only projects.
 - **`features/<name>/page.js` and `Data/feature-<name>.json`** are added to the project page by `build_site.py`. A feature with only one of the two is left out, and a wrong file stops the build. `features/example/README.md` shows the whole path.
 - **`--no-photos`** sets `photos: false` in the payload. The page then links to Esri instead of showing photo files. Without the flag, the builder stops if a photo is missing. Any new use of a photo must handle both cases (`PHOTOS` in the template).
 - **`Demo/run_pipeline.py`** runs seven steps: intake, locate, satellite, measure, photos, build, publish. Read `PROJECT-DATA-AUTOMATION.md` before changing it, and run all three test files after.

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MileStone | Dubai construction from space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+@@CSS@@</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#/">MileStone.</a><nav aria-label="Main">
+<a href="#/">Explore</a><a href="#/projects">Projects</a><a href="#/map">Map</a><a href="#/compare">Compare</a><a href="#/dld">DLD data</a><a href="#/watchlist">Watchlist</a><a href="#/sources">Sources</a><a id="own" href="/update" hidden>Update data</a></nav></div></header>
+<main id="app" tabindex="-1"></main>
+<footer><div class="wrap row" style="justify-content:space-between"><div><span class="brand">MileStone.</span><br>CSIT321 project, University of Wollongong in Dubai. Student research demo.</div><div style="max-width:620px">Registry: Dubai Land Department open data. Radar and 10 m optical: Copernicus Sentinel through Microsoft Planetary Computer. High-resolution imagery: Esri World Imagery Wayback, Maxar / Vantor. Map names: © OpenStreetMap contributors. Place names: Overture Maps Foundation. <a href="#/sources">Sources and limits</a></div></div></footer>
+<script>if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))document.getElementById('own').hidden=false</script>
+<script src="demo-dubai.js"></script>
+<script id="evidence" type="application/json">@@DATA@@</script>
+<script>const milestone={pages:{},show(name,draw){this.pages[name]=draw}}</script><!-- each feature's page.js calls milestone.show -->
+@@FEATURES@@
+<script>
+@@JS@@</script>
+</body>
+</html>

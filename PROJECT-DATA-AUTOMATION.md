@@ -163,7 +163,7 @@ Do not use "last download to today". The dates filter by when a project started,
 | `Demo/locate_projects.py` | Finds and tests positions |
 | `Demo/photo_strips.py` | Checks and corrects the date of each photo at its own project |
 | `Demo/test_pipeline.py` | Gives it bad data on purpose |
-| `Demo/build_site.py`, `Demo/site-template.html` | Build the site |
+| `Demo/build_site.py`, `Demo/site/` | Build the site |
 | `Data/pipeline-communities.json` | The list of communities to run |
 | `Data/milestone.db` | Registry history, changes, positions and check results |
 | `Data/position-review.csv` | Positions waiting for a person |
