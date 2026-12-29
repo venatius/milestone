@@ -21,7 +21,7 @@ milestone.show('developers', (box, records, project, tools) => {
   const style = `<style>
     .dr{container-type:inline-size;font-size:.9375rem;line-height:1.5;overflow-wrap:break-word}
     .dr h3{font-size:min(2.125rem,calc(100cqi / ${longest} / .68));line-height:1.1;letter-spacing:-.02em}
-    .dr-sub{margin-top:8px;color:var(--soft)}
+    .dr-sub{margin-top:8px}
     .dr-nums{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:24px}
     .dr-num{max-width:100%}
     .dr-num b{display:block;font-size:3.5rem;line-height:1;font-weight:600;letter-spacing:-.03em}
@@ -46,10 +46,11 @@ milestone.show('developers', (box, records, project, tools) => {
       .dr li>span{text-align:right}
     }
   </style>`;
+  const scope = "Only projects in our nine areas whose public page names this developer. This is not the developer's full record.";
   const title = `<h3>${tools.esc(d.name)}</h3>`;
 
   if (d.matched === 1) {
-    box.innerHTML = `${style}<div class="dr">${title}<p class="dr-line">This is the only project we could match to ${tools.esc(d.name)}.</p><p class="dr-note">${source}</p></div>`;
+    box.innerHTML = `${style}<div class="dr">${title}<p class="dr-sub">This is the only project we could match to ${tools.esc(d.name)}. ${scope}</p><p class="dr-note">${source}</p></div>`;
     return;
   }
 
@@ -88,7 +89,7 @@ milestone.show('developers', (box, records, project, tools) => {
     new Set(compared.map(p => p.history_from + p.record_date)).size > 1 && 'Not every project is in every record.', 'DLD dates may be out of date.'].filter(Boolean).join(' ');
 
   box.innerHTML = `${style}<div class="dr">${title}
-    <p class="dr-sub">${n(d.matched)} projects matched. There may be others.</p>
+    <p class="dr-sub">${n(d.matched)} projects matched. ${scope}</p>
     <div class="dr-nums">${number(d.finished, 'finished', 'Finished')}${number(d.under_construction, 'building', 'Under construction')}${d.end_date_passed ? number(d.end_date_passed, 'passed', `Of those ${n(d.under_construction)}, past planned end date`) : ''}</div>
     <div class="dr-bar" role="img" aria-label="${n(d.matched)} projects: ${label}">${sorted.map(p => `<i style="--c:${COLOUR[group(p)]}"></i>`).join('')}</div>
     <p class="dr-line">${rest ? `${key('other')}${tools.esc(rest)}. ` : ''}${safe(dates)}</p>

@@ -242,6 +242,20 @@ class Page(unittest.TestCase):
                                         ([small, status], 'Now under construction'), ([small], 'Planned end date moved 11 days')):
             with self.subTest(first, n=len(records)): self.assertTrue(show(records).startswith(first))
 
+    def test_a_finished_project_never_leads_with_an_end_date(self):
+        done, big, blank = change('ACTIVE', 'FINISHED'), move('2026-06-30', '2025-11-26'), move('', '2025-07-09')
+        now = 'Now finished Under construction Before Finished Latest '
+        self.assertEqual(show([big, done], status='FINISHED', completed='2025-11-28', snap=NOV), f'{now}Other changes Planned end date moved 7 months earlier: 30 Jun 2026 → 26 Nov 2025 June to November 2026 Status {SEEN}')
+        self.assertTrue(show([blank, done], status='FINISHED').startswith(f'{now}{CONFIRM} Other changes Planned end date added: 9 Jul 2025'))
+        self.assertTrue(show([big, change('PENDING', 'ACTIVE')], status='ACTIVE').startswith('Planned end date moved'))   # other projects are as before
+
+    def test_a_finished_project_when_we_did_not_see_the_change(self):
+        finished = dict(status='FINISHED', completed='2025-07-10', snap=NOV); fact = 'Finished 10 Jul 2025 Completion date in the DLD record '
+        self.assertEqual(show([move('', '2025-07-09')], **finished), f'{fact}{CONFIRM} Other changes Planned end date added: 9 Jul 2025 June to November 2026 Unusual change. The earlier end date was blank. {RECORD}')
+        self.assertEqual(show([move('2023-08-27', '2024-06-27')], **finished), f'{fact}Other changes Planned end date moved 10 months later: 27 Aug 2023 → 27 Jun 2024 June to November 2026 {RECORD}')
+        for blank in (None, ''):
+            with self.subTest(blank): self.assertTrue(show([move('', '2025-07-09')], **{**finished, 'completed': blank}).startswith(f'Finished {CONFIRM} Other changes'))
+
     def test_text_is_made_safe(self):
         bad = dict(change('PENDING', 'ACTIVE'), old='<img src=x>', new='<b>x')
         for records in ([bad], [bad, move('2027-01-01', '2027-06-30')]):
@@ -256,7 +270,7 @@ class RealData(unittest.TestCase):
         cls.by = {}
         cls.passed = passed(registry)
         for a in alerts(registry)+cls.passed: cls.by.setdefault(a['number'], []).append(a)
-        cls.rows = {r[0]: dict(status=r[4], percent=r[5], start=r[6], due=r[7], snap=r[18]) for r in registry['rows']}
+        cls.rows = {r[0]: dict(status=r[4], percent=r[5], start=r[6], due=r[7], completed=r[8], snap=r[18]) for r in registry['rows']}
         cls.said = dict(zip(cls.by, map(words, draw([(a, cls.rows[n]) for n, a in cls.by.items()]))))
 
     def test_every_page_reads_properly(self):
@@ -282,6 +296,13 @@ class RealData(unittest.TestCase):
         for n, said in self.said.items():
             if said.startswith('Now '):
                 with self.subTest(n): self.assertTrue(said.startswith(f"Now {status_name(self.rows[n]['status']).lower()} "))
+
+    def test_every_finished_project_leads_with_finished(self):
+        for n, said in self.said.items():
+            with self.subTest(n):
+                saw = any(a['change'] == 'status' and a['new'] == 'Finished' for a in self.by[n]); done = self.rows[n]['status'] == 'FINISHED'
+                self.assertEqual(said.startswith('Now finished '), done and saw); self.assertEqual(said.startswith('Finished '), done and not saw)
+                self.assertEqual('Completion date in the DLD record' in said, done and not saw and bool(self.rows[n]['completed']))
 
     def test_project_2951(self):
         record, project = alert('2951', [JUNE, NOV, 'due', '', '2025-12-01'], '2024-01-01'), dict(percent=84.94, start='2024-01-01')   # fixed values, so new DLD data does not break this

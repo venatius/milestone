@@ -34,21 +34,24 @@ milestone.show('alerts', (box, records, project, tools) => {
   const passed = records.find(r => r.change === 'end date passed'); // make.py decides this. new is the end date, date is the DLD record date
   const newest = records.filter(r => r !== passed).sort((a, b) => b.date.localeCompare(a.date));
   const moved = newest.find(r => isDate(r) && !isBlank(r) && Math.abs(r.days_moved) >= MAIN_MOVE);
-  // What comes first: a moved end date, a passed end date (no main change), a blank end date, a status change, then anything smaller.
-  const main = moved || (passed ? null : newest.find(isBlank) || newest.find(r => !isDate(r)) || newest[0]);
+  // A finished project never leads with an end date change. For the others, what comes first: a moved end date, a passed end date (no main change), a blank end date, a status change, then anything smaller.
+  const finished = project.status === 'FINISHED', status = newest.find(r => !isDate(r));
+  const seen = finished && status && status.new === 'Finished' ? status : null; // the change to Finished, when we saw it
+  const already = finished && !seen; // DLD lists it as finished, but we did not see when that changed
+  const main = finished ? seen : moved || (passed ? null : newest.find(isBlank) || status || newest[0]);
   const others = newest.filter(r => r !== main);
   const newer = main && newest.some(r => r.change === main.change && r.date > main.date); // then the main change is not the latest value
-  const title = !main ? 'Planned end date has passed' : isDate(main) || newer || !main.new ? headline(main) : `Now ${main.new.toLowerCase()}`;
+  const title = already ? 'Finished' : !main ? 'Planned end date has passed' : isDate(main) || newer || !main.new ? headline(main) : `Now ${main.new.toLowerCase()}`;
 
   // The explanation has no DLD record dates. They are in the note at the bottom.
   const itsDate = passed && (main && main.new === passed.new ? 'This planned end date' : `The planned end date, ${short(passed.new)},`); // name the date when it is not the main change
   const old = passed && `${+passed.new.slice(0, 4) + 2}${passed.new.slice(4)}` < passed.date; // more than 2 years before the DLD record
   const still = 'DLD still listed the project as under construction.';
-  const why = !main ? still + (old ? ' This date is more than 2 years old.' : '') : passed ? `${itsDate} has passed. ${still}` : isDate(main) && !main.needs_checking ? "DLD's records do not give a reason." : '';
+  const why = already ? '' : !main ? still + (old ? ' This date is more than 2 years old.' : '') : passed ? `${itsDate} has passed. ${still}` : isDate(main) && !main.needs_checking ? "DLD's records do not give a reason." : '';
   // The advice is said once, for the whole card.
-  const ask = records.some(r => r.needs_checking) ? 'Ask DLD or the developer to confirm.' : main ? '' : 'Ask the developer for the current date.';
+  const ask = records.some(r => r.needs_checking) ? 'Ask DLD or the developer to confirm.' : main || already ? '' : 'Ask the developer for the current date.';
   const note = (main ? `${isDate(main) ? 'End date' : 'Status'} change seen between the DLD records of ${full(main.previous_date)} and ${full(main.date)}.${passed && passed.date !== main.date ? ` Latest DLD record: ${full(passed.date)}.` : ''}`
-    : `DLD record of ${full(passed.date)}.`) + ' DLD dates may be out of date.';
+    : `DLD record of ${full(already ? project.snap || newest[0].date : passed.date)}.`) + ' DLD dates may be out of date.';
 
   // Safe text, with each date kept on one line.
   const safe = text => tools.esc(text).replace(/\d{1,2} [A-Z][a-z]+ \d{4}/g, '<span class="wc-date">$&</span>');
@@ -63,6 +66,7 @@ milestone.show('alerts', (box, records, project, tools) => {
 
   const percent = project.percent == null ? null : `${tools.num(Math.round(project.percent * 10) / 10)}%`; // blank in the DLD record: no figure and no bar
   const facts = main ? `<div class="wc-facts wc-pair">${fact(value(main, main.old), 'Before')}${arrow}${fact(value(main, main.new), newer ? 'After' : 'Latest')}</div>`
+    : already ? (project.completed ? `<div class="wc-facts">${fact(short(project.completed), 'Completion date in the DLD record')}</div>` : '')
     : `<div class="wc-facts">${fact(short(passed.new), 'Planned end date')}${percent ? fact(percent, 'Progress DLD last reported') : ''}</div>
     ${percent ? `<div class="wc-bar" role="img" aria-label="DLD last reported ${percent} progress"><i style="width:${Math.max(0, Math.min(100, project.percent))}%"></i></div>` : ''}`;
 

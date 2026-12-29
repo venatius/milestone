@@ -17,7 +17,14 @@ python -X utf8 serve.py
 
 The page tests need [Node](https://nodejs.org) and are skipped without it.
 
-On the site, open **DLD data**, search for a project number, such as 3441, and open it. Run `make.py` again each time Elan adds new DLD data.
+On the site, open **DLD data**, search for a project number, such as 3441, and open it.
+
+After every DLD update, run both files again, in this order:
+
+1. `features/alerts/make.py`
+2. `features/developers/make.py`
+
+The developer record reads the alerts file, so it must run second.
 
 ## What each record holds
 
@@ -36,7 +43,13 @@ An `end date passed` record is a current fact, not a change. `new` is the end da
 
 ## What the page shows
 
-The headline is the first of these that fits:
+If DLD's latest status for the project is Finished, the card never leads with an end date change:
+
+- If we saw the status change to Finished, the headline is "Now finished".
+- If we did not, it is "Finished", without "Now", because we do not know when it changed. The key fact is the completion date in the DLD record, and it is left out when DLD gives none.
+- The end date change goes in **Other changes**, with its "Unusual change" note and the advice.
+
+For every other project, the headline is the first of these that fits:
 
 1. The end date moved by 30 days or more. The latest such move is used.
 2. The planned end date has passed: it is before the date of the project's own DLD record, and DLD still lists the project as under construction. We use the record date, not today's date. `make.py` decides this, and `page.js` only reads the record.

@@ -24,7 +24,12 @@ python -X utf8 serve.py
 
 The page tests need [Node](https://nodejs.org) and are skipped without it. On the site, open **DLD data**, search for a project number, such as 1513, and open it.
 
-Run both `make.py` files again each time Elan adds new DLD data. This one stops if the alerts file is out of date.
+After every DLD update, run both files again, in this order:
+
+1. `features/alerts/make.py`
+2. `features/developers/make.py`
+
+The second one reads the alerts file, and stops if it is out of date.
 
 ## Which projects are left out
 
@@ -36,7 +41,7 @@ A project is left out, and gets no section, when:
 
 ## What the page shows
 
-- The developer's name, how many projects we matched, and that there may be others. With one matched project, one sentence replaces the rest.
+- The developer's name, how many projects we matched, and what that covers: only projects in our nine areas whose public page names this developer, not the developer's full record. With one matched project, that text and one sentence replace the rest.
 - **Finished**, **Under construction**, and how many of those are past their planned end date. The third number is hidden at 0.
 - A bar with one piece for each project. A project past its planned end date gets its own colour, so the amber pieces and the dark pieces together make "Under construction".
 - One line for other statuses, whether any project under construction is past its planned end date, and moved end dates.

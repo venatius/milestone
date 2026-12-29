@@ -112,6 +112,7 @@ def bar(page):
 
 
 COLOURS = {'#17695a': 'finished', '#d97706': 'building', '#1c2b27': 'passed', '#6b7280': 'other'}
+SCOPE = "Only projects in our nine areas whose public page names this developer. This is not the developer's full record."
 def show(record): return words(draw([(record, record['project_numbers'][0])])[0])
 
 
@@ -119,17 +120,24 @@ def show(record): return words(draw([(record, record['project_numbers'][0])])[0]
 class Page(unittest.TestCase):
     def test_a_developer_with_two_projects(self):
         self.assertEqual(show(one([row(1, 'FINISHED', ''), row(2)])),
-                         'Azizi 2 projects matched. There may be others. 1 Finished 1 Under construction '
+                         f'Azizi 2 projects matched. {SCOPE} 1 Finished 1 Under construction '
                          "The 1 project under construction is not past its planned end date in the DLD records. No end dates moved between DLD's June and November 2026 records. See the 2 projects "
                          'Project 2 Under construction · Planned for Dec 2027 Project 1 (this project) Finished · no end date in the DLD record '
                          "DLD records of 1 November 2026. DLD dates may be out of date. Developer name from this project's public page.")
 
     def test_one_project_has_one_sentence(self):
-        self.assertEqual(show(one([row(1)])), "Azizi This is the only project we could match to Azizi. Developer name from this project's public page.")
+        self.assertEqual(show(one([row(1)])), f"Azizi This is the only project we could match to Azizi. {SCOPE} Developer name from this project's public page.")
+
+    def test_what_we_matched_is_said_in_normal_text_above_the_numbers(self):
+        for rows in ([row(1)], [row(1), row(2)]):
+            page = draw([(one(rows), 1)])[0]; line = re.search(r'<p class="dr-sub">(.*?)</p>', page).group(1)
+            self.assertTrue(line.endswith(SCOPE)); self.assertEqual(page.count(SCOPE), 1); self.assertNotIn('There may be others', page)
+            self.assertRegex(page, r'\.dr-sub\{margin-top:8px\}')   # no size of its own, so it has the card's normal text size
+            if len(rows) > 1: self.assertLess(page.index(SCOPE), page.index('<div class="dr-nums">'))
 
     def test_the_numbers_keep_their_order_and_the_third_hides_at_zero(self):
-        self.assertIn('others. 0 Finished 2 Under construction 1 Of those 2, past planned end date No end dates moved between', show(one([row(1, end='2026-10-31'), row(2)])))
-        self.assertIn('others. 2 Finished 0 Under construction No end dates moved between', show(one([row(1, 'FINISHED'), row(2, 'FINISHED')])))
+        self.assertIn(SCOPE+' 0 Finished 2 Under construction 1 Of those 2, past planned end date No end dates moved between', show(one([row(1, end='2026-10-31'), row(2)])))
+        self.assertIn(SCOPE+' 2 Finished 0 Under construction No end dates moved between', show(one([row(1, 'FINISHED'), row(2, 'FINISHED')])))
         self.assertNotIn('Of those', show(one([row(1), row(2)])))
 
     def test_no_passed_dates_is_said_only_of_projects_under_construction(self):
@@ -224,8 +232,8 @@ class RealData(unittest.TestCase):
             with self.subTest(n):
                 said = words(page)
                 self.assertNotRegex(said, r'(?i)null|undefined|NaN|Invalid|\bbuilder\b|all projects|score|rating|on time|\blate\b|delay|stall|fraud|since|registered under|\bdue\b|dates have passed')
-                if d['matched'] == 1: self.assertIn('the only project we could match', said); continue
-                self.assertIn(f"{d['matched']} projects matched. There may be others.", said); self.assertEqual(said.count('(this project)'), 1)
+                if d['matched'] == 1: self.assertIn(f"This is the only project we could match to {d['name']}. {SCOPE}", said); continue
+                self.assertIn(f"{d['matched']} projects matched. {SCOPE}", said); self.assertEqual(said.count('(this project)'), 1)
                 self.assertRegex(said, r'See the .*DLD records (of|dated) \d{1,2} [A-Z][a-z]+ \d{4}.*DLD dates may be out of date\. Developer name from')   # under the list
                 pieces = collections.Counter(bar(page)[0])
                 self.assertEqual([pieces[k] for k in ('finished', 'building', 'passed', 'other')], [d['finished'], d['under_construction']-d['end_date_passed'], d['end_date_passed'], d['other_status']])
