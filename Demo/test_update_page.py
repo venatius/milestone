@@ -120,6 +120,7 @@ class Page(unittest.TestCase):
             code, got = self.ask('/api/update/file?name=projects-2026-12-01.csv', body)
             self.assertEqual(code, 409)
             self.assertIn(word, got['error'])
+        self.assertIn('not a real day', self.ask('/api/update/file?name=p-2026-02-30.csv', GOOD.encode())[1]['error'])
         self.assertIn('future', self.ask('/api/update/file?name=p-2099-01-01.csv', GOOD.encode())[1]['error'])
         self.assertEqual(self.files(), [])
 
