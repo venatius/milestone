@@ -38,13 +38,13 @@ milestone.show('alerts', (box, records, project, tools) => {
   const main = moved || (passed ? null : newest.find(isBlank) || newest.find(r => !isDate(r)) || newest[0]);
   const others = newest.filter(r => r !== main);
   const newer = main && newest.some(r => r.change === main.change && r.date > main.date); // then the main change is not the latest value
-  const title = main ? headline(main) : 'Planned end date has passed';
+  const title = !main ? 'Planned end date has passed' : isDate(main) || newer || !main.new ? headline(main) : `Now ${main.new.toLowerCase()}`;
 
   // The explanation has no DLD record dates. They are in the note at the bottom.
   const itsDate = passed && (main && main.new === passed.new ? 'This planned end date' : `The planned end date, ${short(passed.new)},`); // name the date when it is not the main change
   const old = passed && `${+passed.new.slice(0, 4) + 2}${passed.new.slice(4)}` < passed.date; // more than 2 years before the DLD record
   const still = 'DLD still listed the project as under construction.';
-  const why = !main ? still + (old ? ' This date is more than 2 years old.' : '') : passed ? `${itsDate} has passed. ${still}` : main.needs_checking ? '' : "DLD's records do not give a reason.";
+  const why = !main ? still + (old ? ' This date is more than 2 years old.' : '') : passed ? `${itsDate} has passed. ${still}` : isDate(main) && !main.needs_checking ? "DLD's records do not give a reason." : '';
   // The advice is said once, for the whole card.
   const ask = records.some(r => r.needs_checking) ? 'Ask DLD or the developer to confirm.' : main ? '' : 'Ask the developer for the current date.';
   const note = (main ? `${isDate(main) ? 'End date' : 'Status'} change seen between the DLD records of ${full(main.previous_date)} and ${full(main.date)}.${passed && passed.date !== main.date ? ` Latest DLD record: ${full(passed.date)}.` : ''}`
@@ -82,7 +82,7 @@ milestone.show('alerts', (box, records, project, tools) => {
     .wc-line{margin-top:20px}
     .wc-date{white-space:nowrap;font-size:min(1em,10cqi)} /* shrinks only when a whole date is wider than the box */
     .wc-unusual{margin-top:16px;padding-left:14px;border-left:4px solid #d97706}
-    .wc-unusual b{display:block;font-size:1.0625rem}
+    .wc-unusual b{display:block;font-size:min(1.0625rem,calc(100cqi / ${widest(title)} / .68))} /* never larger than the headline */
     .wc-ask{margin-top:16px;font-weight:600}
     .wc-more{margin-top:20px;padding-top:14px;border-top:1px solid #1c2b2726}
     .wc-more h4{margin:0;font-size:.9375rem;font-weight:600}

@@ -123,7 +123,17 @@ class Page(unittest.TestCase):
         self.assertIn('moved 8 months earlier', show([move('2027-12-31', '2027-05-05')]))
 
     def test_a_status_change(self):
-        self.assertEqual(show([change('NOT_STARTED', 'ACTIVE')]), f'Status changed Not started Before Under construction Latest {REASON} Status {SEEN}')
+        self.assertEqual(show([change('NOT_STARTED', 'ACTIVE')]), f'Now under construction Not started Before Under construction Latest Status {SEEN}')
+        for new, title in (('FINISHED', 'Now finished'), ('NOT_STARTED', 'Now not started'), ('FRIEZED', 'Now frozen'), ('CONDITIONAL_ACTIVATING', 'Now conditional activation'), ('', 'Status changed')):
+            with self.subTest(new): self.assertTrue(show([change('ACTIVE', new)]).startswith(title+' Under construction Before'))
+
+    def test_the_status_in_the_headline_is_the_latest(self):
+        first, last = change('PENDING', 'NOT_STARTED'), change('NOT_STARTED', 'ACTIVE', (NOV, DEC))
+        for records in ([first, last], [last, first]): self.assertTrue(show(records).startswith('Now under construction Not started Before Under construction Latest'))
+
+    def test_only_a_moved_end_date_says_there_is_no_reason(self):
+        self.assertIn(REASON, show([move('2027-05-05', '2027-12-31')]))
+        for records in ([change('PENDING', 'ACTIVE')], [change('ACTIVE', 'FRIEZED')], [late('2026-10-01')]): self.assertNotIn(REASON, show(records))
 
     def test_a_blank_end_date(self):
         self.assertIn('Planned end date added Blank Before 1 Dec 2025 Latest', show([move('', '2025-12-01')]))
@@ -135,7 +145,7 @@ class Page(unittest.TestCase):
 
     def test_which_change_is_the_main_one(self):
         status, big, small = change('PENDING', 'NOT_STARTED', (NOV, DEC)), move('2027-01-01', '2027-01-31'), move('2027-01-01', '2027-01-30')
-        for records, first in (([status, big], 'Planned end date moved 30 days'), ([status, small], 'Status changed'), ([small], 'Planned end date moved 29 days'),
+        for records, first in (([status, big], 'Planned end date moved 30 days'), ([status, small], 'Now not started'), ([small], 'Planned end date moved 29 days'),
                                ([status, move('', '2027-01-01')], 'Planned end date added'),
                                ([big, move('2027-01-31', '2027-04-30', (NOV, DEC))], 'Planned end date moved 3 months')):
             with self.subTest(first): self.assertTrue(show(records).startswith(first))
@@ -229,7 +239,7 @@ class Page(unittest.TestCase):
         big, blank, status, small = move('2026-08-01', '2026-10-01'), move('', '2026-10-01', (NOV, DEC)), change('PENDING', 'ACTIVE', (NOV, DEC)), move('2026-09-20', '2026-10-01')
         for records, first in (([over, small, status, blank, big], 'Planned end date moved 2 months'), ([over, small, status, blank], 'Planned end date has passed'),
                                         ([over, small], 'Planned end date has passed'), ([small, status, blank], 'Planned end date added'),
-                                        ([small, status], 'Status changed'), ([small], 'Planned end date moved 11 days')):
+                                        ([small, status], 'Now under construction'), ([small], 'Planned end date moved 11 days')):
             with self.subTest(first, n=len(records)): self.assertTrue(show(records).startswith(first))
 
     def test_text_is_made_safe(self):
@@ -267,6 +277,11 @@ class RealData(unittest.TestCase):
                 if n not in want: continue
                 d = datetime.date.fromisoformat(self.rows[n]['due']); date = f'{d.day} {d:%b %Y}'   # the date is always on the page
                 self.assertRegex(said, f'{date} Latest|^Planned end date has passed {date} Planned end date |The planned end date, {date}, has passed')
+
+    def test_a_status_headline_is_the_projects_status_now(self):
+        for n, said in self.said.items():
+            if said.startswith('Now '):
+                with self.subTest(n): self.assertTrue(said.startswith(f"Now {status_name(self.rows[n]['status']).lower()} "))
 
     def test_project_2951(self):
         record, project = alert('2951', [JUNE, NOV, 'due', '', '2025-12-01'], '2024-01-01'), dict(percent=84.94, start='2024-01-01')   # fixed values, so new DLD data does not break this

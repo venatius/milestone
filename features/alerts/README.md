@@ -41,13 +41,13 @@ The headline is the first of these that fits:
 1. The end date moved by 30 days or more. The latest such move is used.
 2. The planned end date has passed: it is before the date of the project's own DLD record, and DLD still lists the project as under construction. We use the record date, not today's date. `make.py` decides this, and `page.js` only reads the record.
 3. A blank end date was filled in, or an end date was removed.
-4. The status changed.
+4. The status changed. The headline gives the new status, such as "Now finished". It says "Status changed" instead if a later status change exists or the new status is blank.
 5. Any smaller change.
 
 Under the headline, from top to bottom:
 
 - **Key facts.** A change shows the value before and the latest one. A passed end date shows the date, the progress DLD last reported and a bar of that progress. When DLD gives no progress, the figure and the bar are left out. A blank is never shown as 0%.
-- **One short explanation**, and the "Unusual change" warning when it applies. If the end date moved by 30 days or more and has also passed, the explanation says so.
+- **One short explanation** when there is something to add, and the "Unusual change" warning when it applies. If the end date moved by 30 days or more and has also passed, the explanation says so. An ordinary end date move says "DLD's records do not give a reason." A status change has no explanation.
 - **One line of advice**, in bold, said once for the whole card. It is "Ask DLD or the developer to confirm." when any change on the card is unusual, or "Ask the developer for the current date." when the card leads with a passed end date. Other cards have no advice.
 - **Other changes**, one row each, newest first: the change on the left, the months of the two DLD records on the right. A blank date that was filled in shows only the new date.
 - **A small note** with the DLD record dates for the main alert, and "DLD dates may be out of date."
