@@ -106,9 +106,10 @@ def words(page):
 
 
 def show(records, **project): return words(draw([(records, project)])[0])
-STILL = 'DLD still listed the project as under construction on 1 November 2026.'
-NORMAL, OLD = "DLD's date may be out of date.", "This date is more than 2 years old, so DLD's record may not be up to date."
-ASK = 'Ask the developer for the current one.'
+STILL, OLD, ASK = 'DLD still listed the project as under construction.', 'This date is more than 2 years old.', 'Ask the developer for the current date.'
+CONFIRM = 'Ask DLD or the developer to confirm.'
+MAY, REASON = 'DLD dates may be out of date.', "DLD's records do not give a reason."
+SEEN, RECORD = f'change seen between the DLD records of 15 June 2026 and 1 November 2026. {MAY}', f'DLD record of 1 November 2026. {MAY}'
 def move(old, new, dates=(JUNE, NOV), start=''): return alert('7', [*dates, 'due', old, new], start)
 def late(end, taken=NOV): return passed(dict(rows=[line(7, 'ACTIVE', end, taken)]))[0]
 def change(old, new, dates=(JUNE, NOV)): return alert('7', [*dates, 'status', old, new], '')
@@ -118,19 +119,19 @@ def change(old, new, dates=(JUNE, NOV)): return alert('7', [*dates, 'status', ol
 class Page(unittest.TestCase):
     def test_a_moved_end_date(self):
         self.assertEqual(show([move('2027-05-05', '2027-12-31')]),
-                         "Planned end date moved 8 months later Before 5 May 2027 Latest 31 December 2027 240 days later. Seen between DLD's June and November 2026 records.")
+                         f'Planned end date moved 8 months later 5 May 2027 Before 31 Dec 2027 Latest {REASON} End date {SEEN}')
         self.assertIn('moved 8 months earlier', show([move('2027-12-31', '2027-05-05')]))
 
     def test_a_status_change(self):
-        self.assertEqual(show([change('NOT_STARTED', 'ACTIVE')]), "Status changed Before Not started Latest Under construction Seen between DLD's June and November 2026 records.")
+        self.assertEqual(show([change('NOT_STARTED', 'ACTIVE')]), f'Status changed Not started Before Under construction Latest {REASON} Status {SEEN}')
 
     def test_a_blank_end_date(self):
-        self.assertIn('Planned end date added Before Blank Latest 1 December 2025', show([move('', '2025-12-01')]))
-        self.assertIn('Planned end date removed Before 1 December 2025 Latest Blank', show([move('2025-12-01', '')]))
+        self.assertIn('Planned end date added Blank Before 1 Dec 2025 Latest', show([move('', '2025-12-01')]))
+        self.assertIn('Planned end date removed 1 Dec 2025 Before Blank Latest', show([move('2025-12-01', '')]))
 
     def test_how_long_a_move_is(self):
         for new, said in (('2026-01-02', '1 day'), ('2026-03-01', '59 days'), ('2026-03-02', '2 months'), ('2027-01-01', '1 year'), ('2027-02-01', '1 year 1 month'), ('2028-12-13', '2 years 11 months')):
-            with self.subTest(new=new): self.assertTrue(show([move('2026-01-01', new)]).startswith(f'Planned end date moved {said} later Before'))
+            with self.subTest(new=new): self.assertTrue(show([move('2026-01-01', new)]).startswith(f'Planned end date moved {said} later 1 Jan 2026 Before'))
 
     def test_which_change_is_the_main_one(self):
         status, big, small = change('PENDING', 'NOT_STARTED', (NOV, DEC)), move('2027-01-01', '2027-01-31'), move('2027-01-01', '2027-01-30')
@@ -141,44 +142,73 @@ class Page(unittest.TestCase):
 
     def test_other_changes_are_newest_first(self):
         said = show([change('PENDING', 'NOT_STARTED'), move('2027-05-05', '2027-12-31'), change('NOT_STARTED', 'ACTIVE', (NOV, DEC))])
-        self.assertTrue(said.endswith('Other changes Status: Not started → Under construction November to December 2026 Status: Pending → Not started June to November 2026'))
+        self.assertTrue(said.endswith('Other changes Status: Not started → Under construction November to December 2026 Status: Pending → Not started June to November 2026 End date '+SEEN))
         self.assertNotIn('Other changes', show([move('2027-05-05', '2027-12-31')]))
 
     def test_latest_is_only_said_of_the_latest_value(self):
         said = show([move('2027-01-01', '2027-06-30'), move('2027-06-30', '2027-07-05', (NOV, DEC))])
-        self.assertIn('After 30 June 2027', said); self.assertNotIn('Latest', said)
+        self.assertIn('30 Jun 2027 After', said); self.assertNotIn('Latest', said)
 
     def test_two_records_from_one_month_or_two_years(self):
-        self.assertIn("DLD's 3 December 2026 and 23 December 2026 records", show([change('PENDING', 'ACTIVE', ('2026-12-03', DEC))]))
-        self.assertIn("DLD's December 2026 and January 2027 records", show([change('PENDING', 'ACTIVE', (DEC, '2027-01-08'))]))
+        big = move('2027-01-01', '2027-06-30')
+        self.assertIn('Under construction 3 Dec 2026 to 23 Dec 2026', show([big, change('PENDING', 'ACTIVE', ('2026-12-03', DEC))]))
+        self.assertIn('Under construction December 2026 to January 2027', show([big, change('PENDING', 'ACTIVE', (DEC, '2027-01-08'))]))
+
+    def test_the_note_is_last_and_said_once(self):
+        big = move('2026-01-31', '2026-06-30')
+        for records, end in (([big], f'End date {SEEN}'), ([change('PENDING', 'ACTIVE')], f'Status {SEEN}'), ([late('2026-06-30'), change('PENDING', 'ACTIVE')], RECORD), ([big, late('2026-06-30')], f'End date {SEEN}'),
+                             ([big, late('2026-06-30', DEC)], f'End date {SEEN[:-len(MAY)]}Latest DLD record: 23 December 2026. {MAY}')):
+            with self.subTest(end):
+                said = show(records); self.assertTrue(said.endswith(end), said); self.assertEqual(said.count(MAY), 1); self.assertNotRegex(said[:-len(end)], '1 Nov|15 June|DLD record of')
+
+    def test_the_progress_bar(self):
+        bar = lambda records, **project: re.findall(r'role="img" aria-label="([^"]*)"><i style="width:([\d.]+)%"', draw([(records, project)])[0])
+        over = [late('2026-10-31')]
+        self.assertEqual(bar(over, percent=31.14), [('DLD last reported 31.1% progress', '31.14')]); self.assertEqual(bar(over, percent=0), [('DLD last reported 0% progress', '0')])
+        for project in (dict(percent=None), {}):   # a blank is never shown as 0%
+            self.assertEqual(bar(over, **project), []); self.assertNotRegex(show(over, **project), '%|rogress')
+        for records in ([move('2026-01-31', '2026-06-30'), late('2026-06-30')], [change('PENDING', 'ACTIVE')]): self.assertEqual(bar(records, percent=50), [])
 
     def test_unusual_changes_give_the_reason(self):
-        for record, start, why in ((move('2026-01-01', '2027-01-01'), '', 'The date moved by a year or more.'), (move('', '2027-01-01'), '', 'The earlier end date was blank.'),
+        for record, start, why in ((move('2026-01-01', '2027-01-01'), '', 'We flag any move of a year or more.'), (move('', '2027-01-01'), '', 'The earlier end date was blank.'),
                                    (move('2027-01-01', ''), '', 'The latest end date is blank.'), (change('ACTIVE', 'FRIEZED'), '', 'This status change is uncommon.'),
                                    (move('2027-01-31', '2027-01-01', start='2027-01-01'), '2027-01-01', 'The end date is not after the start date.')):
             with self.subTest(why):
-                said = f'Unusual change. {why} Ask DLD or the developer to confirm.'
-                self.assertIn(said, show([record], start=start))
-                self.assertIn(said, show([record, move('2027-01-01', '2027-06-30', (NOV, DEC))], start=start))   # also when it is not the main change
+                self.assertIn(f'Latest Unusual change. {why} {CONFIRM}', show([record], start=start))
+                said = show([record, move('2027-01-01', '2027-06-30', (NOV, DEC))], start=start)   # also when it is not the main change
+                self.assertIn(f'Unusual change. {why}', said); self.assertIn(f'{CONFIRM} Other changes', said)
         self.assertNotIn('Unusual', show([change('PENDING', 'ACTIVE')]))
 
     def test_an_end_date_that_has_passed(self):
-        said = f'Planned end date has passed Planned end date 31 October 2026 {STILL} DLD last reported 93.3% progress. {NORMAL} {ASK}'
-        self.assertEqual(show([late('2026-10-31')], percent=93.29), said)
-        self.assertEqual(show([change('PENDING', 'ACTIVE'), late('2026-10-31')], percent=93.29), f'{said} Other changes Status: Pending → Under construction June to November 2026')
-        self.assertIn('reported 0% progress', show([late('2026-10-31')], percent=0)); self.assertNotIn('progress', show([late('2026-10-31')], percent=None))
+        said = f'Planned end date has passed 31 Oct 2026 Planned end date 93.3% Progress DLD last reported {STILL} {ASK}'
+        self.assertEqual(show([late('2026-10-31')], percent=93.29), f'{said} {RECORD}')
+        self.assertEqual(show([change('PENDING', 'ACTIVE'), late('2026-10-31')], percent=93.29), f'{said} Other changes Status: Pending → Under construction June to November 2026 {RECORD}')
+        self.assertIn('0% Progress DLD last reported', show([late('2026-10-31')], percent=0))
 
     def test_only_the_record_says_a_date_has_passed(self):
         self.assertNotIn('has passed', show([change('PENDING', 'ACTIVE')], status='ACTIVE', due='2020-01-01', snap=NOV))
 
     def test_more_than_two_years(self):
-        for end, taken, line_shown in (('2024-10-31', NOV, OLD), (NOV.replace('2026', '2024'), NOV, NORMAL), ('2024-11-02', NOV, NORMAL), ('2024-02-29', '2026-02-28', NORMAL), ('2024-02-29', '2026-03-01', OLD)):
+        for end, taken, old in (('2024-10-31', NOV, True), (NOV.replace('2026', '2024'), NOV, False), ('2024-11-02', NOV, False), ('2024-02-29', '2026-02-28', False), ('2024-02-29', '2026-03-01', True)):
             with self.subTest(end=end, taken=taken):
-                said = show([late(end, taken)]); self.assertIn(f'{line_shown} {ASK}', said); self.assertEqual((NORMAL in said)+(OLD in said), 1)
+                self.assertIn(f'{STILL} {OLD} {ASK}' if old else f'{STILL} {ASK}', show([late(end, taken)]))
+
+    def test_the_advice_is_one_bold_line_above_other_changes(self):
+        blank, big = move('', '2026-10-01'), move('2026-01-31', '2026-06-30')
+        for records, advice in (([late('2026-10-01')], ASK), ([late('2026-10-01'), change('PENDING', 'ACTIVE')], ASK), ([late('2026-10-01'), blank], CONFIRM), ([blank], CONFIRM),
+                                ([blank, change('ACTIVE', 'FRIEZED')], CONFIRM), ([big], None), ([big, late('2026-06-30')], None), ([change('PENDING', 'ACTIVE')], None)):
+            with self.subTest(advice, n=len(records)):
+                page = draw([(records, {})])[0]; self.assertEqual(re.findall(r'<p class="wc-ask">(.*?)</p>', page), [advice] if advice else [])
+                said = words(page); self.assertEqual(said.count('Ask '), int(bool(advice)))
+                if advice and 'Other changes' in said: self.assertIn(f'{advice} Other changes', said)
+
+    def test_a_filled_in_date_in_the_list_has_no_blank_or_arrow(self):
+        said = show([late('2025-12-01'), move('', '2025-12-01')])
+        self.assertIn('Planned end date added: 1 Dec 2025 June to November 2026 Unusual change. The earlier end date was blank.', said); self.assertNotRegex(said, 'Blank|→')
 
     def test_who_to_ask_is_said_once(self):
         for records in ([late('2026-10-01'), move('', '2026-10-01')], [late('2026-10-01'), change('CONDITIONAL_ACTIVATING', 'ACTIVE')], [late('2024-01-01'), move('', '2024-01-01')]):
-            said = show(records); self.assertNotIn(ASK, said); self.assertEqual(said.count('Ask '), 1); self.assertEqual((NORMAL in said)+(OLD in said), 1)
+            said = show(records); self.assertNotIn(ASK, said); self.assertEqual(said.count('Ask '), 1)
 
     def test_dates_stay_on_one_line(self):
         for records in ([late('2026-10-01'), move('', '2026-10-01'), move('2026-09-20', '2026-10-01', ('2026-12-03', DEC))], [move('2026-01-31', '2026-06-30'), late('2026-06-30')]):
@@ -188,11 +218,11 @@ class Page(unittest.TestCase):
     def test_a_moved_end_date_that_has_also_passed_keeps_the_line(self):
         big = move('2026-01-31', '2026-06-30')
         for records, due, line in (([big], '2026-06-30', 'This planned end date has passed.'), ([big, change('PENDING', 'ACTIVE')], '2026-06-30', 'This planned end date has passed.'),
-                                   ([big, move('2026-06-30', '2026-07-05', (NOV, DEC))], '2026-07-05', 'The planned end date, 5 July 2026, has passed.')):
+                                   ([big, move('2026-06-30', '2026-07-05', (NOV, DEC))], '2026-07-05', 'The planned end date, 5 Jul 2026, has passed.')):
             with self.subTest(due=due, n=len(records)):
                 said = show([late(due), *records], percent=50)
                 self.assertTrue(said.startswith('Planned end date moved 5 months later')); self.assertIn(f'{line} {STILL}', said)
-                self.assertEqual(said.count('has passed'), 1); self.assertNotIn('progress', said); self.assertNotIn(NORMAL, said)
+                self.assertEqual(said.count('has passed'), 1); self.assertNotRegex(said, '%|rogress')
 
     def test_the_order_of_the_headlines(self):
         over = late('2026-10-01')
@@ -223,6 +253,9 @@ class RealData(unittest.TestCase):
         for n, said in self.said.items():
             with self.subTest(n):
                 self.assertNotRegex(said, r'(?i)null|undefined|NaN|Invalid|registry|export|handover|late\b|delay|stall|Unusual change\. Ask')
+                self.assertNotRegex(said, r'moved [\d,]+ days? (later|earlier)\.|added: Blank')
+                self.assertEqual(said.count('Ask '), int(any(a['needs_checking'] for a in self.by[n]) or said.startswith('Planned end date has passed')))
+                self.assertRegex(said, r'DLD records? (of|dated|: ).*DLD dates may be out of date\.$'); self.assertEqual(said.count(MAY), 1)
                 self.assertEqual(said.count('Unusual change.'), sum(a['needs_checking'] for a in self.by[n]))
 
     def test_a_passed_end_date_is_stored_and_said_once(self):
@@ -232,13 +265,13 @@ class RealData(unittest.TestCase):
             with self.subTest(n):
                 self.assertEqual(said.count('has passed'), int(n in want)); self.assertLessEqual(said.count(ASK), 1)
                 if n not in want: continue
-                d = datetime.date.fromisoformat(self.rows[n]['due']); date = f'{d.day} {d:%B %Y}'   # the date is always on the page
-                self.assertRegex(said, f'Latest {date}|^Planned end date has passed Planned end date {date} |The planned end date, {date}, has passed')
+                d = datetime.date.fromisoformat(self.rows[n]['due']); date = f'{d.day} {d:%b %Y}'   # the date is always on the page
+                self.assertRegex(said, f'{date} Latest|^Planned end date has passed {date} Planned end date |The planned end date, {date}, has passed')
 
     def test_project_2951(self):
         record, project = alert('2951', [JUNE, NOV, 'due', '', '2025-12-01'], '2024-01-01'), dict(percent=84.94, start='2024-01-01')   # fixed values, so new DLD data does not break this
-        self.assertEqual(show([record, late('2025-12-01')], **project), f'Planned end date has passed Planned end date 1 December 2025 {STILL} DLD last reported 84.9% progress. {NORMAL} '
-                         'Other changes Planned end date added: Blank → 1 December 2025 June to November 2026 Unusual change. The earlier end date was blank. Ask DLD or the developer to confirm.')
+        self.assertEqual(show([record, late('2025-12-01')], **project), f'Planned end date has passed 1 Dec 2025 Planned end date 84.9% Progress DLD last reported {STILL} {CONFIRM} '
+                         'Other changes Planned end date added: 1 Dec 2025 June to November 2026 Unusual change. The earlier end date was blank. '+RECORD)
 
 
 if __name__ == '__main__': unittest.main()

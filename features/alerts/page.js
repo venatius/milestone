@@ -1,14 +1,14 @@
-// "Worth checking" on a project page: one main change, shown as before and latest, then any other changes in a short list.
+// "Worth checking" on a project page, in one card: the main alert, its key facts, a short explanation, other changes, then a small note.
 milestone.show('alerts', (box, records, project, tools) => {
   const LARGE_MOVE = 365, MAIN_MOVE = 30; // days. LARGE_MOVE is the same limit as in make.py
   const write = (d, options) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {...options, timeZone: 'UTC'});
   const full = d => write(d, {day: 'numeric', month: 'long', year: 'numeric'});
+  const short = d => `${+d.slice(8)} ${write(d, {month: 'short'}).slice(0, 3)} ${d.slice(0, 4)}`; // some browsers write Sept
   const month = (d, year) => write(d, {month: 'long', ...(year && {year: 'numeric'})});
   const isDate = r => r.change === 'end date', isBlank = r => isDate(r) && r.days_moved == null;
-  const value = (r, v) => v == null ? 'Blank' : isDate(r) ? full(v) : v;
+  const value = (r, v) => v == null ? 'Blank' : isDate(r) ? short(v) : v;
   const count = (n, word) => `${tools.num(n)} ${word}${n === 1 ? '' : 's'}`;
   const way = r => r.days_moved > 0 ? 'later' : 'earlier';
-  const exact = r => `${count(Math.abs(r.days_moved), 'day')} ${way(r)}`;
   const length = days => {
     const months = Math.round(days / 30.44), years = Math.floor(months / 12), rest = months % 12;
     if (days < 60) return count(days, 'day');
@@ -17,16 +17,16 @@ milestone.show('alerts', (box, records, project, tools) => {
   const headline = r => !isDate(r) ? 'Status changed' : isBlank(r) ? `Planned end date ${r.new ? 'added' : 'removed'}`
     : `Planned end date moved ${length(Math.abs(r.days_moved))} ${way(r)}`;
   // The two DLD records a change was seen between, by month. Two records from one month need full dates.
-  const period = (r, join) => {
+  const period = r => {
     const a = r.previous_date, b = r.date;
-    if (a.slice(0, 7) === b.slice(0, 7)) return `${full(a)} ${join} ${full(b)}`;
-    return `${month(a, a.slice(0, 4) !== b.slice(0, 4))} ${join} ${month(b, true)}`;
+    if (a.slice(0, 7) === b.slice(0, 7)) return `${short(a)} to ${short(b)}`;
+    return `${month(a, a.slice(0, 4) !== b.slice(0, 4))} to ${month(b, true)}`;
   };
   const reasons = r => {
     if (!isDate(r)) return ['This status change is uncommon.'];
     const why = [];
     if (isBlank(r)) why.push(r.new ? 'The earlier end date was blank.' : 'The latest end date is blank.');
-    else if (Math.abs(r.days_moved) >= LARGE_MOVE) why.push('The date moved by a year or more.');
+    else if (Math.abs(r.days_moved) >= LARGE_MOVE) why.push('We flag any move of a year or more.');
     if (r.new && project.start && r.new <= project.start) why.push('The end date is not after the start date.');
     return why;
   };
@@ -38,56 +38,80 @@ milestone.show('alerts', (box, records, project, tools) => {
   const main = moved || (passed ? null : newest.find(isBlank) || newest.find(r => !isDate(r)) || newest[0]);
   const others = newest.filter(r => r !== main);
   const newer = main && newest.some(r => r.change === main.change && r.date > main.date); // then the main change is not the latest value
-  const still = passed && `DLD still listed the project as under construction on ${full(passed.date)}.`;
-  const itsDate = passed && (main && main.new === passed.new ? 'This planned end date' : `The planned end date, ${full(passed.new)},`); // name the date when it is not the main change
-  const progress = project.percent == null ? '' : ` DLD last reported ${tools.num(Math.round(project.percent * 10) / 10)}% progress.`;
+  const title = main ? headline(main) : 'Planned end date has passed';
+
+  // The explanation has no DLD record dates. They are in the note at the bottom.
+  const itsDate = passed && (main && main.new === passed.new ? 'This planned end date' : `The planned end date, ${short(passed.new)},`); // name the date when it is not the main change
   const old = passed && `${+passed.new.slice(0, 4) + 2}${passed.new.slice(4)}` < passed.date; // more than 2 years before the DLD record
-  const advice = (old ? "This date is more than 2 years old, so DLD's record may not be up to date." : "DLD's date may be out of date.")
-    + (others.some(r => r.needs_checking) ? '' : ' Ask the developer for the current one.'); // an unusual change already says who to ask
+  const still = 'DLD still listed the project as under construction.';
+  const why = !main ? still + (old ? ' This date is more than 2 years old.' : '') : passed ? `${itsDate} has passed. ${still}` : main.needs_checking ? '' : "DLD's records do not give a reason.";
+  // The advice is said once, for the whole card.
+  const ask = records.some(r => r.needs_checking) ? 'Ask DLD or the developer to confirm.' : main ? '' : 'Ask the developer for the current date.';
+  const note = (main ? `${isDate(main) ? 'End date' : 'Status'} change seen between the DLD records of ${full(main.previous_date)} and ${full(main.date)}.${passed && passed.date !== main.date ? ` Latest DLD record: ${full(passed.date)}.` : ''}`
+    : `DLD record of ${full(passed.date)}.`) + ' DLD dates may be out of date.';
 
   // Safe text, with each date kept on one line.
   const safe = text => tools.esc(text).replace(/\d{1,2} [A-Z][a-z]+ \d{4}/g, '<span class="wc-date">$&</span>');
+  const widest = text => Math.max(...text.replace(/(\d) ([A-Z][a-z]+) (\d)/, '$1-$2-$3').split(/\s+/).map(w => w.length)); // so that a long word or a date shrinks to fit a narrow box
+  // The headline's longest word also counts, so that a value is never larger than the headline.
+  const fact = (text, label) => `<div class="wc-fact"><b style="--w:${Math.max(widest(text), widest(title))}">${safe(text)}</b><span>${label}</span></div>`;
   const arrow = '<svg class="wc-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg><span class="wc-read"> to </span>';
-  const side = (label, text) => `<div class="wc-side"><span>${label}</span> <b>${safe(text)}</b></div>`;
-  const unusual = r => r.needs_checking ? `<p class="note wc-note"><b>Unusual change.</b> ${tools.esc(reasons(r).join(' '))} Ask DLD or the developer to confirm.</p>` : '';
-  const item = r => `<li><span>${isDate(r) ? tools.esc(headline(r)) : 'Status'}: ${safe(value(r, r.old))} <span aria-hidden="true">→</span><span class="wc-read"> to </span> ${safe(value(r, r.new))}</span>
-    <small>${safe(period(r, 'to'))}</small>${unusual(r)}</li>`;
+  const unusual = r => r.needs_checking ? `<p class="wc-unusual"><b>Unusual change.</b> ${tools.esc(reasons(r).join(' '))}</p>` : '';
+  const from = r => isBlank(r) && r.new ? '' : `${safe(value(r, r.old))} <span aria-hidden="true">→</span><span class="wc-read"> to </span> `; // "added" already says that the date was blank
+  const item = r => `<li><b>${isDate(r) ? tools.esc(headline(r)) : 'Status'}: ${from(r)}${safe(value(r, r.new))}</b>
+    <span>${safe(period(r))}</span>${unusual(r)}</li>`;
 
-  const top = main ? `<h3>${tools.esc(headline(main))}</h3>
-    <div class="wc-pair">${side('Before', value(main, main.old))}${arrow}${side(newer ? 'After' : 'Latest', value(main, main.new))}</div>
-    <p><small>${main.days_moved != null && Math.abs(main.days_moved) >= 60 ? tools.esc(exact(main)) + '. ' : ''}Seen between DLD's ${safe(period(main, 'and'))} records.</small></p>
-    ${passed ? `<p class="wc-passed">${safe(`${itsDate} has passed. ${still}`)}</p>` : ''}${unusual(main)}`
-    : `<h3>Planned end date has passed</h3><div class="wc-pair">${side('Planned end date', full(passed.new))}</div><p>${safe(still + progress)}</p><p class="wc-passed">${safe(advice)}</p>`;
+  const percent = project.percent == null ? null : `${tools.num(Math.round(project.percent * 10) / 10)}%`; // blank in the DLD record: no figure and no bar
+  const facts = main ? `<div class="wc-facts wc-pair">${fact(value(main, main.old), 'Before')}${arrow}${fact(value(main, main.new), newer ? 'After' : 'Latest')}</div>`
+    : `<div class="wc-facts">${fact(short(passed.new), 'Planned end date')}${percent ? fact(percent, 'Progress DLD last reported') : ''}</div>
+    ${percent ? `<div class="wc-bar" role="img" aria-label="DLD last reported ${percent} progress"><i style="width:${Math.max(0, Math.min(100, project.percent))}%"></i></div>` : ''}`;
 
-  // Sizes in rem follow the visitor's own text size.
+  // Sizes in rem follow the visitor's own text size. They match the developer record.
   box.innerHTML = `<style>
     .wc{container-type:inline-size;font-size:.9375rem;line-height:1.5;overflow-wrap:break-word}
-    .wc h3{font-size:1.375rem;line-height:1.25}
-    .wc-pair{display:flex;align-items:center;gap:16px;margin:16px 0 12px}
-    .wc-side{flex:0 1 15.625rem;white-space:nowrap;border:1px solid #1c2b2733;border-radius:12px;padding:12px 16px}
-    .wc-side>span{display:block;font-size:.8125rem;color:var(--soft)}
-    .wc-side b{display:block;font-size:1.125rem;line-height:1.35}
-    .wc-date{white-space:nowrap;font-size:min(1em,10cqi)} /* shrinks only when a whole date is wider than the box */
-    .wc-side .wc-date{font-size:min(1em,(100cqi - 34px)/9.9)}
-    .wc-arrow{flex:none;width:1.75rem;height:.875rem;fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .wc h3{font-size:min(2rem,calc(100cqi / ${widest(title)} / .68));line-height:1.1;letter-spacing:-.02em}
+    .wc-facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:24px}
+    .wc-fact{max-width:100%}
+    .wc-fact b{display:block;font-size:min(1.75rem,calc(100cqi / var(--w) / .68));line-height:1.1;font-weight:600;letter-spacing:-.02em}
+    .wc-fact>span{display:block;margin-top:6px;color:var(--soft)}
+    .wc-pair{flex-flow:column;gap:12px}
+    .wc-arrow{flex:none;width:2rem;height:1rem;fill:none;stroke:var(--soft);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg);margin:.5rem 0}
     .wc-read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-    .wc small{font-size:.8125rem;color:var(--soft)}
-    .wc-passed{margin-top:12px}
-    .wc-note{margin-top:14px;color:var(--ink)}
-    .wc-more{margin-top:22px;padding-top:16px;border-top:1px solid #1c2b2726}
-    .wc-more h4{margin:0;font-size:.9375rem}
-    .wc-more ul{list-style:none;padding:0}
-    .wc-more li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:10px}
-    .wc-more li>*{min-width:0}
-    .wc-more .wc-note{flex-basis:100%;margin-top:6px}
-    .wc-stack{flex-direction:column;align-items:stretch;gap:5px}
-    .wc-stack .wc-side{flex:none;white-space:normal}
-    .wc-stack .wc-arrow{transform:rotate(90deg);margin:.4375rem 0 .4375rem 16px}
-  </style><div class="wc">${top}
-  ${others.length ? `<div class="wc-more"><h4>Other changes</h4><ul>${others.map(item).join('')}</ul></div>` : ''}</div>`;
+    .wc-bar{height:.625rem;margin-top:24px;border-radius:4px;overflow:hidden;background:#1c2b271f}
+    .wc-bar i{display:block;height:100%;background:#d97706}
+    .wc-line{margin-top:20px}
+    .wc-date{white-space:nowrap;font-size:min(1em,10cqi)} /* shrinks only when a whole date is wider than the box */
+    .wc-unusual{margin-top:16px;padding-left:14px;border-left:4px solid #d97706}
+    .wc-unusual b{display:block;font-size:1.0625rem}
+    .wc-ask{margin-top:16px;font-weight:600}
+    .wc-more{margin-top:20px;padding-top:14px;border-top:1px solid #1c2b2726}
+    .wc-more h4{margin:0;font-size:.9375rem;font-weight:600}
+    .wc-more ul{list-style:none;padding:0;margin-top:8px}
+    .wc-more li{padding:10px 0;border-bottom:1px solid #1c2b2714}
+    .wc-more li>*{display:block;min-width:0}
+    .wc-more li>b{font-weight:500}
+    .wc-more li>span{color:var(--soft)}
+    .wc-more .wc-unusual{margin:8px 0 2px}
+    .wc-more .wc-unusual b{display:inline;font-size:1em}
+    .wc-note{margin-top:20px;font-size:.8125rem;color:var(--soft)}
+    @container (min-width:36em){
+      .wc h3{font-size:min(2.875rem,calc(100cqi / ${widest(title)} / .68))}
+      .wc-fact b{font-size:min(2.5rem,calc(100cqi / var(--w) / .68))}
+      .wc-pair:not(.wc-stack){flex-flow:row;gap:28px;white-space:nowrap}
+      .wc-pair:not(.wc-stack) .wc-arrow{transform:none;margin:.875rem 0 0}
+      .wc-more li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}
+      .wc-more li>span{text-align:right}
+      .wc-more .wc-unusual{flex-basis:100%}
+    }
+  </style><div class="wc"><h3>${tools.esc(title)}</h3>
+  ${facts}
+  ${why ? `<p class="wc-line">${safe(why)}</p>` : ''}${main ? unusual(main) : ''}${ask ? `<p class="wc-ask">${ask}</p>` : ''}
+  ${others.length ? `<div class="wc-more"><h4>Other changes</h4><ul>${others.map(item).join('')}</ul></div>` : ''}
+  <p class="wc-note">${safe(note)}</p></div>`;
 
-  // Before and latest go under each other only when they do not fit side by side in this box, whatever the screen or text size.
+  // Before and latest are always under each other in a narrow box. In a wide one they are too, when they do not fit side by side.
   const pair = box.querySelector('.wc-pair');
+  if (!pair) return;
   const fit = () => {
     pair.classList.remove('wc-stack');
     pair.classList.toggle('wc-stack', pair.scrollWidth > pair.clientWidth);

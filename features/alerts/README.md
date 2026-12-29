@@ -1,6 +1,6 @@
 # Worth checking
 
-Shows when a project's status or planned end date changed in the Dubai Land Department (DLD) records, or when the planned end date has passed. The project page leads with one main change, shown as before and latest, and lists any others below it.
+Shows when a project's status or planned end date changed in the Dubai Land Department (DLD) records, or when the planned end date has passed. The project page shows one card: the main alert, its key facts, a short explanation, any other changes, and a small note.
 
 It reads `changes` and `rows` in `Data/dubai-registry.json` and writes `Data/feature-alerts.json`. Changes to progress, start date and completion date, and new projects, are left out.
 
@@ -44,15 +44,21 @@ The headline is the first of these that fits:
 4. The status changed.
 5. Any smaller change.
 
-All other changes go in **Other changes**, one line each, newest first. If the end date moved by 30 days or more and has also passed, one line under the main change says so.
+Under the headline, from top to bottom:
 
-A page that leads with a passed end date also shows the progress DLD last reported, and says that DLD's date may be out of date. If the end date is more than 2 years before the DLD record date, it says that instead. It adds "Ask the developer for the current one", unless an unusual change on the page already says who to ask.
+- **Key facts.** A change shows the value before and the latest one. A passed end date shows the date, the progress DLD last reported and a bar of that progress. When DLD gives no progress, the figure and the bar are left out. A blank is never shown as 0%.
+- **One short explanation**, and the "Unusual change" warning when it applies. If the end date moved by 30 days or more and has also passed, the explanation says so.
+- **One line of advice**, in bold, said once for the whole card. It is "Ask DLD or the developer to confirm." when any change on the card is unusual, or "Ask the developer for the current date." when the card leads with a passed end date. Other cards have no advice.
+- **Other changes**, one row each, newest first: the change on the left, the months of the two DLD records on the right. A blank date that was filled in shows only the new date.
+- **A small note** with the DLD record dates for the main alert, and "DLD dates may be out of date."
 
-The length of a move is rounded to months, and the exact days are in small text. Before and latest sit side by side when they fit in the alert box, and under each other when they do not. The text follows the browser's text size. A date never splits across two lines: it shrinks if the box is too narrow for it.
+A page that leads with a passed end date says "This date is more than 2 years old" when it is more than 2 years before the DLD record date.
+
+The length of a move is rounded to months from 60 days up. Before and latest are under each other on phones, and side by side on wider screens when they fit. The text follows the browser's text size, with the same sizes, dividers and colours as the developer record. A date never splits across two lines: it shrinks if the box is too narrow for it.
 
 ## When a change is marked as unusual
 
-The page shows "Unusual change", the reason, and "Ask DLD or the developer to confirm."
+The page shows "Unusual change" and the reason, and the advice becomes "Ask DLD or the developer to confirm."
 
 - **The old or new end date is blank.**
 - **The end date moved 365 days or more**, later or earlier. We chose a full year because it is easy to understand. It is not a DLD rule. The limit is in both `make.py` and `page.js`, so change both.
