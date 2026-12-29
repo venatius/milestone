@@ -6,7 +6,7 @@ function explore() {
     dates = uniq(overdue.map((p) => p.snap || D.snapshot)),
     scenes = D.counts.scenes;
   app.innerHTML = `<div class="hero">${picture(hero, '', true)}${hero ? `<span class="credit">${esc(hero.place)} · ${PHOTOS ? 'Esri Wayback' : 'Sentinel-2'} · ${day(hero.date)}</span>` : ''}<div class="wrap"><div class="panel"><h1>Watch Dubai's off-plan projects rise from space</h1><p>Buying off-plan, before it is built? Check what the land registry says against dated satellite photos.</p>
-<form role="search"><input class="field grow big" type="search" name="q" placeholder="Project, developer, area or DLD number" aria-label="Find your project" autocomplete="off" spellcheck="false"><button class="btn">Find your project</button></form>
+<form role="search"><input class="field grow big" type="search" name="q" placeholder="Project, developer or number" aria-label="Find your project" autocomplete="off" spellcheck="false"><button class="btn">Find your project</button></form>
 <p class="try">Try ${['Binghatti', 'Azizi Orchid', 'Business Bay'].map((x) => `<a href="${searchLink({ q: x })}">${x}</a>`).join(', ')}</p></div></div></div>
 <div class="wrap">${
     overdue.length && window.DUBAI
@@ -91,7 +91,7 @@ function communityPage(x, kind) {
   for (const p of list) if (p.developer) dev.set(p.developer, [...(dev.get(p.developer) || []), p]);
   const names = [...dev].sort((a, b) => b[1].length - a[1].length || AZ.compare(a[0], b[0])),
     unnamed = list.length - names.reduce((n, d) => n + d[1].length, 0);
-  app.innerHTML = `${tabs([['ov', 'Overview'], ['pr', 'Projects'], ...(G ? [['tl', 'Timeline']] : []), ...(A ? [['ra', 'Radar']] : []), ['de', 'Developers and dates']])}<div class="wrap"><section class="block" id="ov">${crumbs([x.name])}<div class="sechead"><div><h1>${esc(x.name)}</h1><p class="muted lead">${esc(x.com.intro)}${many(list.length, 'project')}${list.every((p) => p.number) ? ' from the Dubai Land Department (DLD), the land registry' : ''}. ${placed ? `${placed === list.length ? 'All' : placed} ${placed === 1 && list.length > 1 ? 'has' : 'have'} satellite history.${placed < list.length && !x.com.plain ? ' The others are waiting for a position check.' : ''}` : 'Satellite history has not been added here yet.'}</p></div>${x.com.plain ? '' : `<a class="btn" href="#/map/${esc(x.slug)}">Open the map</a>`}</div>
+  app.innerHTML = `${tabs([['ov', 'Overview'], ['pr', 'Projects'], ...(G ? [['tl', 'Timeline']] : []), ...(A ? [['ra', 'Radar']] : []), ['de', 'Developers and dates']])}<div class="wrap"><section class="block" id="ov">${crumbs([x.name])}<div class="sechead"><div><h1>${esc(x.name)}</h1><p class="muted lead">${esc(x.com.intro)}${many(list.length, 'project')}${list.every((p) => p.number) ? ' from the Dubai Land Department (DLD), the land registry' : ''}. ${placed ? `${placed === list.length ? 'All' : placed} ${placed === 1 && list.length > 1 ? 'has' : 'have'} satellite history.${placed < list.length && !x.com.plain ? ` ${list.length - placed === 1 ? 'The other one is' : 'The others are'} waiting for a position check.` : ''}` : 'Satellite history has not been added here yet.'}</p></div>${x.com.plain ? '' : `<a class="btn" href="#/map/${esc(x.slug)}">Open the map</a>`}</div>
 <div class="grid stats">${[
     [list.length, 'projects'],
     [fin.length, 'finished'],
@@ -100,7 +100,7 @@ function communityPage(x, kind) {
   ]
     .map((s) => `<div class="card pad stat"><b>${s[0]}</b><p class="muted">${s[1]}</p></div>`)
     .join('')}</div></section>
-<section class="block" id="pr"><h2>Projects</h2><div id="L"></div></section>
+<section class="block" id="pr"><h2 style="margin-bottom:18px">Projects</h2><div id="L"></div></section>
 ${G ? `<section class="block card pad" id="tl"><h2>Month by month from orbit</h2><p class="muted lead">Press play to watch ${x.com.plain ? 'the study site' : 'the area'} change.</p><div id="G"${x.com.plain ? ' style="max-width:820px;margin:auto"' : ''}></div></section>` : ''}
 ${A ? `<section class="block card pad" id="ra"><h2>What radar saw as buildings rose</h2><p class="muted lead">Radar satellites send a pulse and measure the echo. New structures usually make it stronger. This chart lines up ${A.n} finished apartment projects on their registry start date. Zero is each site's own average in the 12 months before.</p><div id="A"></div><p class="read">${esc(A.text)}</p></section>` : ''}
 <section class="block g2 grid" id="de"><div class="card pad"><h2>Developers</h2><p class="muted lead">Names as published on project pages.${unnamed ? ` ${many(unnamed, 'project has', 'projects have')} no published name.` : ''}</p>${names.length ? `<div class="scroll" style="max-height:420px" tabindex="0" role="region" aria-label="Developers"><table><thead><tr><th scope="col">Developer</th><th scope="col" class="n">Projects</th><th scope="col" class="n">Finished</th></tr></thead><tbody>${names.map(([k, a]) => `<tr><th scope="row"><a href="#/projects/${esc(x.slug)}?${esc(new URLSearchParams({ dev: k }))}">${esc(k)}</a></th><td class="n">${a.length}</td><td class="n">${a.filter((p) => p.status === 'FINISHED').length}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>

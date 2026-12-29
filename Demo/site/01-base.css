@@ -1369,7 +1369,7 @@ details ul {
   .hero {
     min-height: 0;
     container-type: inline-size;
-    padding: 190px 0 16px;
+    padding: 120px 0 16px;
   }
   .hero .panel {
     padding: 20px 18px;
@@ -1402,6 +1402,9 @@ details ul {
   }
   .subnav {
     position: static;
+  }
+  .subnav .wrap {
+    flex-wrap: wrap;
   }
   .hide-s {
     display: none;

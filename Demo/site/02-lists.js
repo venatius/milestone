@@ -123,7 +123,7 @@ function listing(host, pool, { area = false, kind = '', label = 'Search projects
   f.kind ||= kind;
   const select = (k, name, list, all) =>
     `<label class="sel"><span>${name}</span><select class="field" data-f="${k}">${opts(list, f[k], all)}</select></label>`;
-  host.innerHTML = `<div class="card pad finder" role="search"><div class="row"><input class="field grow big" type="search" data-f="q" value="${esc(f.q)}" placeholder="Project, developer, area or DLD number" aria-label="${esc(label)}" autocomplete="off" spellcheck="false"><button class="btn alt more" type="button" aria-expanded="false">Filters</button></div>
+  host.innerHTML = `<div class="card pad finder" role="search"><div class="row"><input class="field grow big" type="search" data-f="q" value="${esc(f.q)}" placeholder="Project, developer or number" aria-label="${esc(label)}" autocomplete="off" spellcheck="false"><button class="btn alt more" type="button" aria-expanded="false">Filters</button></div>
 <div class="filters">${area ? select('area', 'Area', uniq(pool.map((p) => p.area)), 'All areas') : ''}${select('status', 'Status', statuses(pool), 'Any status')}${select(
     'kind',
     'Type',
