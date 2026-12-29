@@ -241,7 +241,7 @@ class RealData(unittest.TestCase):
 
     def test_the_dld_name_is_still_in_each_projects_own_record(self):
         """The list no longer shows it, so the DLD record section must."""
-        self.assertIn("fact('Developer on record',p.developerRecord", (PROJECT/'Demo'/'site-template.html').read_text(encoding='utf-8'))
+        self.assertIn("fact('Registered developer', p.developerRecord", (PROJECT/'Demo'/'site'/'07-project.js').read_text(encoding='utf-8'))
         names = {p['number']: p['developerRecord'] for p in self.inputs['projects']}
         for d in self.out:
             for p in d['projects']: self.assertEqual(names[p['number']], p['registered_under'])
