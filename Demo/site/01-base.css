@@ -475,6 +475,27 @@ section.block {
   margin-top: 10px;
   max-width: 760px;
 }
+.finding .big {
+  margin: 0;
+}
+/* The button sits at the right edge, so the card fills the same width as the sections below. */
+@media (min-width: 1001px) {
+  .finding > div {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 40px;
+  }
+  .finding > div > * {
+    grid-column: 1;
+  }
+  .finding > div > p:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+  }
+}
 .stories {
   list-style: none;
   margin: 0;
@@ -571,6 +592,15 @@ section.block {
 }
 .nophotos .pic:empty::after {
   content: 'Photo not included in this copy';
+  position: absolute;
+  inset: 45% 12px auto;
+  text-align: center;
+  font-size: 13px;
+  color: var(--soft);
+}
+/* Seen only until the picture above it has loaded */
+.pic:has(> img)::before {
+  content: 'Satellite picture';
   position: absolute;
   inset: 45% 12px auto;
   text-align: center;

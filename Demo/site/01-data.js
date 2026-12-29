@@ -102,14 +102,14 @@ const picture = (x, alt, eager) =>
       ? `<div class="tile" role="img" aria-label="${esc(alt)}" style="--r:${x.width / x.height};${sheet(x, x.tile)}"></div>`
       : `<img src="${IMG}${esc(x.file)}" alt="${esc(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 /* Runs once, when the element is about to come on screen. */
-function whenNear(el, run) {
+function whenNear(el, run, margin = '400px') {
   const o = new IntersectionObserver(
     (seen) => {
       if (!seen.some((x) => x.isIntersecting)) return;
       o.disconnect();
       run();
     },
-    { rootMargin: '400px' },
+    { rootMargin: margin },
   );
   o.observe(el);
 }

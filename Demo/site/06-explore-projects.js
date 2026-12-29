@@ -34,6 +34,8 @@ function explore() {
   ]
     .map((x) => `<div class="card pad stat"><b>${x[0]}</b><h3>${x[1]}</h3><p class="muted">${x[2]}</p></div>`)
     .join('')}</section></div>`;
+  /* Two screens early, so a picture is there before a reader scrolls to it */
+  app.querySelectorAll('.pic > img').forEach((img) => whenNear(img, () => (img.loading = 'eager'), '200%'));
   app.querySelector('form').onsubmit = (e) => {
     e.preventDefault();
     const q = e.target.q.value.trim();
