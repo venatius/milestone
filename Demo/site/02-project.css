@@ -54,7 +54,7 @@ h2[tabindex]:focus {
 .answer {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 4px 14px;
   margin: 4px 0;
   font-size: 20px;
@@ -63,6 +63,9 @@ h2[tabindex]:focus {
 }
 .answer .st {
   font-size: inherit;
+}
+.st:before {
+  flex: none;
 }
 .tile ul {
   padding-left: 18px;
@@ -139,10 +142,16 @@ figcaption {
 }
 
 /* Readings and tables */
+.legend {
+  gap: 2px 16px;
+}
+.project .muted + .meta {
+  margin-top: 4px;
+}
 .finding {
   font-size: 17px;
   font-weight: 600;
-  max-width: 760px;
+  max-width: 860px;
 }
 .finding + p {
   margin: 6px 0 8px;
@@ -159,6 +168,11 @@ figcaption {
 }
 .chart text.event {
   fill: var(--orange);
+}
+.chart text {
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4px;
 }
 .chart .cur {
   stroke: var(--ink);
@@ -282,6 +296,7 @@ details h3 {
   }
   .subnav .wrap {
     gap: 2px;
+    scrollbar-width: none;
     padding-left: 8px;
     padding-right: 8px;
   }

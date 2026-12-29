@@ -45,6 +45,7 @@ const context = {
     documentElement: element(),
     body: element(),
     title: '',
+    fonts: { ready: Promise.resolve() },
     addEventListener() {},
     getElementById: (id) => (byId[id] ??= element()),
     querySelector: element,

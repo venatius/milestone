@@ -97,7 +97,7 @@ function changeSummary(p, log, alerts) {
     return ['New in the DLD file', `It is in the file of ${day(to)} and was not in the file of ${day(from)}.`];
   return [
     count(now.length, 'change'),
-    `<ul>${listed.map((c) => `<li>${c.name}: ${c.before} → <b>${c.after}</b>${c.gap && c.field !== 'percent' ? ` (${c.gap})` : ''}</li>`).join('')}</ul>${told ? '<button class="link" data-go="al">See the main change</button>. ' : ''}Between the DLD files of ${day(from)} and ${day(to)}.`,
+    `<ul>${listed.map((c) => `<li>${c.name}: ${c.before} → <b>${c.after}</b>${c.gap && c.field !== 'percent' ? ` (${c.gap})` : ''}</li>`).join('')}</ul>${told ? '<button class="link" data-go="al">The rest is under Worth checking</button>. ' : ''}Between the DLD files of ${day(from)} and ${day(to)}.`,
   ];
 }
 
@@ -194,7 +194,7 @@ function intro(p, log, alerts) {
     : p.developerRecord
       ? `Registered developer: ${native(p.developerRecord)}`
       : 'Developer not published';
-  return `<section class="block card pad" id="ov" data-part="ov"><div class="title${PHOTOS && p.thumb != null ? ' withpic' : ''}"><div>${crumbs([p.area, '#/projects/' + slug(p.area)], [p.name])}<h1>${esc(p.name)}</h1><p class="lead">${esc(p.kind)} in ${esc(p.area)}${p.number ? ` · DLD project ${p.number}` : ''}</p><p class="muted">${maker}${p.arabic && p.arabic !== p.name ? ` · ${native(p.arabic)}` : ''}</p><div class="row actions"><button class="btn" data-save="${p.id}" data-word="1" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? 'Saved to watchlist' : 'Save to watchlist'}</button><a class="btn alt" href="#/compare/${p.id}">Compare</a>${p.point ? `<a class="btn alt" href="#/map/${p.id}">Show on map</a>` : ''}</div></div>${PHOTOS && p.thumb != null ? `<div class="pic" role="img" aria-label="Latest satellite photo of ${esc(p.name)}" style="${thumb(p)}"></div>` : ''}</div><h2 tabindex="-1">At a glance</h2>${glance(p, log, alerts)}</section>`;
+  return `<section class="block card pad" id="ov" data-part="ov"><div class="title${PHOTOS && p.thumb != null ? ' withpic' : ''}"><div>${crumbs([p.area, '#/projects/' + slug(p.area)], [p.name])}<h1>${esc(p.name)}</h1>${p.arabic && p.arabic !== p.name ? `<p class="muted">${native(p.arabic)}</p>` : ''}<p class="lead">${esc(p.kind)} in ${esc(p.area)}${p.number ? ` · DLD project ${p.number}` : ''}</p><p class="muted">${maker}</p><div class="row actions"><button class="btn" data-save="${p.id}" data-word="1" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? 'Saved to watchlist' : 'Save to watchlist'}</button><a class="btn alt" href="#/compare/${p.id}">Compare</a>${p.point ? `<a class="btn alt" href="#/map/${p.id}">Show on map</a>` : ''}</div></div>${PHOTOS && p.thumb != null ? `<div class="pic" role="img" aria-label="Latest satellite photo of ${esc(p.name)}" style="${thumb(p)}"></div>` : ''}</div><h2 tabindex="-1">At a glance</h2>${glance(p, log, alerts)}</section>`;
 }
 function record(p) {
   if (!p.number) return '<p>No single DLD project is matched to this site.</p>';
@@ -391,7 +391,7 @@ const readings = () =>
     'ra',
     'gr',
     'Has the ground changed? Radar',
-    `<p class="finding" id="RT"></p><p id="RC"></p><p class="muted">A radar satellite measures how strongly the site echoes. Buildings usually echo more than bare sand. Choose a month to see the latest photo up to then.</p><div id="R"></div><p id="WP"><button class="btn alt" id="WB"></button></p><details><summary>Technical detail</summary><p id="RD"></p><h3>VH echo</h3><div id="RH"></div></details>`,
+    `<p class="finding" id="RT"></p><p class="muted" id="RC"></p><div id="R"></div><p id="WP"><button class="btn alt" id="WB"></button></p><details><summary>Technical detail</summary><p id="RD"></p><h3>VH echo</h3><div id="RH"></div></details>`,
   ) +
   section(
     'op',
@@ -421,7 +421,7 @@ function drawReadings(p, pick) {
               : 'Building work can cause this, but radar alone cannot confirm it.'
           }`;
     el('RC').textContent =
-      `Nearby work, traffic and radar noise also move the echo. ${num(OLD_MOVED)} of ${num(OLD.length)} mapped projects that were finished before these readings began still moved by ${RADAR_SMALL} dB or more.`;
+      `Buildings usually send back a stronger radar echo than bare sand, but nearby work, traffic and radar noise also move it: ${num(OLD_MOVED)} of ${num(OLD.length)} mapped projects that were finished before these readings began still moved by ${RADAR_SMALL} dB (decibels) or more. Choose a month to see the latest photo up to then.`;
     chart(el('R'), [{ n: 'Radar echo', v: vv, c: '#17695a' }], { ...shared, label: `Monthly radar echo for ${p.name}` });
     chart(el('RH'), [{ n: 'VH echo', v: col(p.id, 'radar', 1), c: '#b0612a' }], {
       ...shared,
