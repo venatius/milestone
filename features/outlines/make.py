@@ -70,7 +70,9 @@ def fetch(ways):
     r = requests.post('https://overpass-api.de/api/interpreter', data={'data': f"[out:json][timeout:60];way(id:{','.join(map(str, ways))});out tags geom meta;"},
                       headers={'User-Agent': 'student-map-pipeline/1.0'}, timeout=90)
     r.raise_for_status()
-    return {w['id']: w for w in r.json()['elements']}
+    answer = r.json()
+    if 'remark' in answer: raise SystemExit(f"OpenStreetMap gave only part of the map: {answer['remark']}")
+    return {w['id']: w for w in answer['elements']}
 
 
 def record(number, way, old=None):
@@ -111,7 +113,7 @@ def main():
         records.sort(key=lambda r: r['number'])
         if len({r['number'] for r in records}) != len(records): raise SystemExit('A project has two outlines')
     out = dict(made_on=today, made_by='features/outlines', licence='Shapes marked OpenStreetMap are © OpenStreetMap contributors, under the Open Database Licence (ODbL). https://www.openstreetmap.org/copyright', projects=records)
-    FILE.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    part = FILE.with_suffix('.part'); part.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8'); part.replace(FILE)   # never half a file
     print(len(records), 'outlines saved,', sum(bool(r['checked_by']) for r in records), 'checked by a person')
 
 

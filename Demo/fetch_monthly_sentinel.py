@@ -1,6 +1,7 @@
 """Fetch monthly Sentinel-2 L2A (clearest scene over the box) and Sentinel-1 RTC (one fixed orbit per box). Resumable."""
 import requests,sys,json,os,calendar,threading,time,collections,concurrent.futures as cf,numpy as np
 from geotiff import tif
+from safe_files import save as keep, swap
 OUT=sys.argv[1]; names=sys.argv[2].split(','); A='https://planetarycomputer.microsoft.com/api'
 BOX={'furjan':(55.1165,25.0140,55.1605,25.0415)}
 for k,(x,y) in dict(verdes=(55.3758125,25.0798125),village=(55.117054,25.034937),mall=(55.23968,25.1016),como=(55.14543,25.11116),naya=(55.287229,25.157254),frond=(55.000749,25.018663)).items(): BOX[k]=(round(x-.00635,5),round(y-.00578,5),round(x+.00635,5),round(y+.00578,5))
@@ -49,8 +50,8 @@ def job(n,m,kind,orb):
         if (a[-1]>0).mean()<.9 and len(f)>1: x=f[1]
     a=save(n,col,x['id'],keys,tmp); os.remove(tmp)
     if (a[-1]>0).mean()<.9: return 'partial'
-    np.savez_compressed(fn+'.npz',a=a[:-1],mask=a[-1]>0)
-    p=x['properties']; json.dump(dict(site=n,month=m,date=p['datetime'][:10],scene=x['id'],clear=clear,baseline=p.get('s2:processing_baseline'),orbit=p.get('sat:relative_orbit'),bbox=BOX[n],bands=keys,source=f'{A}/stac/v1/collections/{col}/items/{x["id"]}'),open(fn+'.json','w'))
+    np.savez_compressed(tmp+'.npz',a=a[:-1],mask=a[-1]>0); swap(tmp+'.npz',fn+'.npz')
+    p=x['properties']; keep(fn+'.json',dict(site=n,month=m,date=p['datetime'][:10],scene=x['id'],clear=clear,baseline=p.get('s2:processing_baseline'),orbit=p.get('sat:relative_orbit'),bbox=BOX[n],bands=keys,source=f'{A}/stac/v1/collections/{col}/items/{x["id"]}'))
     return 'ok'
 def main():
     os.makedirs(OUT,exist_ok=True); C=collections.Counter(); bad=[]; t=time.time()

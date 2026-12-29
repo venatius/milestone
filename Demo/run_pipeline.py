@@ -16,13 +16,13 @@ New automatic positions need one look at a photo sheet before their first public
 import argparse
 import collections
 import concurrent.futures as cf
+import contextlib
 import csv
 import datetime as dt
 import filecmp
 import json
 import math
 import multiprocessing
-import os
 import hashlib
 import re
 import shutil
@@ -31,6 +31,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from pathlib import Path
 
 import requests
@@ -41,6 +42,7 @@ import fetch_closeups as closer
 import locate_projects as locator
 import photo_strips as strips
 import sample_monthly_sites as sampler
+from safe_files import only_one, replace_all, save
 
 PROJECT = Path(__file__).resolve().parent.parent
 DATA = PROJECT/'Data'
@@ -48,6 +50,7 @@ SAT = PROJECT/'Images'/'Satellite'
 DB = DATA/'milestone.db'
 REVIEW = DATA/'position-review.csv'
 CONFIG = DATA/'pipeline-communities.json'
+BUILDER = Path(__file__).with_name('build_site.py')
 RELEASES = 'https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json'
 FIELDS = ['number', 'project_id', 'name_ar', 'name_en', 'status', 'percent', 'start', 'due', 'completed', 'units', 'villas',
           'developer', 'master', 'area', 'escrow', 'description']
@@ -65,6 +68,7 @@ class Run:
         self.area = area   # set when this area runs next to others, so its lines can be told apart
         self.checks = []
         self.clock = []    # [step, first second, last second]
+        self.taken, self.held = '', 0   # the DLD date and the positions that wait for a person, for the report
 
     def say(self, text):
         sys.stdout.write(''.join(f"{self.area+' | ' if self.area else ''}{line}\n" for line in text.split('\n')))
@@ -308,7 +312,8 @@ def intake(run, db, path, again=False):
         order = [r[0] for r in db.execute('select taken from snapshots order by taken')]
         found = [(a, b, compare(db, a, b)) for a, b in zip(order, order[1:]) if taken in (a, b)]
     for a, b, counts in found:
-        run.say(f'   Changes from {a} to {b}: {counts}')
+        if not again or b == taken:   # a repair rebuilds the next one too
+            run.say(f'   Changes from {a} to {b}: {counts}')
     return taken
 
 
@@ -372,7 +377,7 @@ def buildings_index(cache):
                                        ('floors', b['floors'] if b['floors'] not in ('', '0') else None), ('types', b['property_sub_type_en'])):
                         if value and value not in x[key]:
                             x[key].append(value)
-        small.write_text(json.dumps(out), encoding='utf-8')
+        save(small, out)
     return json.loads(small.read_text(encoding='utf-8'))
 
 
@@ -479,7 +484,7 @@ def fetch_satellite(run, com, box, months, cache, share=8):
         else:
             for f in raw.glob(f'{key}-s[12]-*'):
                 f.unlink()   # written by this program for the old area
-    boxes.write_text(json.dumps({key: box}))
+    save(boxes, {key: box})
     r = subprocess.run([sys.executable, '-X', 'utf8', str(Path(__file__).with_name('fetch_monthly_sentinel.py')), str(raw), key, ','.join(months), str(boxes), str(share)], capture_output=True, text=True, encoding='utf-8')
     run.check('satellite', 'The download program finished', r.returncode == 0, r.stderr[-300:])
     metas = [json.loads(f.read_text()) for f in raw.glob(f'{key}-s[12]-*.json')]
@@ -549,7 +554,7 @@ def esri_releases(cache):
     """The list of Esri's dated releases, read once for all areas."""
     try:
         releases = requests.get(RELEASES, timeout=30).json()
-        (cache/'wayback-releases.json').write_text(json.dumps(releases))
+        save(cache/'wayback-releases.json', releases)
     except (requests.RequestException, ValueError):
         releases = json.loads((cache/'wayback-releases.json').read_text()) if (cache/'wayback-releases.json').exists() else json.loads(sorted(DATA.glob('esri-fresh-config-*.json'))[-1].read_text(encoding='utf-8-sig'))
     return releases
@@ -577,8 +582,8 @@ def fetch_photos(run, com, sites, kinds, box, cache, releases):
                 if rows is not None:
                     index[name]['rows'][key] = rows
                 if i % 20 == 19:   # keep what has arrived, in case the run is interrupted
-                    index_file.write_text(json.dumps(index))
-        index_file.write_text(json.dumps(index))
+                    save(index_file, index)
+        save(index_file, index)
         if again and any(k not in index[name]['rows'] for k in keys):
             time.sleep(10)   # Esri drops some answers when busy. Only the missing ones are asked again
             fill(name, keys, again-1)
@@ -730,6 +735,10 @@ EMPTY = dict(names=[], plots=[], floors=[], types=[])
 SAME_PLACE = {'Palm Jabal Ali': 'Palm Jebel Ali'}   # the site already uses this spelling
 
 
+def compact(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+
+
 def dubai_list(db, extra, ids, taken, folder):
     """Every project in the registry, small enough to send with the page, plus what changed between exports."""
     lists = dict(place=[], area=[], developer=[], escrow=[])
@@ -748,7 +757,7 @@ def dubai_list(db, extra, ids, taken, folder):
     for c in db.execute("select * from changes where field in ('new project', 'status', 'percent', 'start', 'due', 'completed') order by taken desc"):
         changes[c['number']].append([c['previous'], c['taken'], c['field'], c['old'], c['new']])
     data = dict(snapshot=taken, rows=rows, changes=changes, **lists)
-    (folder/'dubai-registry.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    save(folder/'dubai-registry.json', compact(data))
     return len(rows)
 
 
@@ -757,20 +766,29 @@ def reviewed(com):
     return {p['number']: p for p in json.loads((DATA/com['reviewed']).read_text(encoding='utf-8'))} if com.get('reviewed') else {}
 
 
+RECHECK = "This location is approximate. The point falls inside another project's outline, so we are checking it again."
 EVIDENCE = {'O': 'named in OpenStreetMap', 'F': 'point published on a project page', 'R': 'registry plot order', 'I': 'checked against dated images'}
+
+
+def in_others_outline(points):
+    """{project: the other project whose outline holds its point}. points: {project number: point}."""
+    path = DATA/'feature-outlines.json'
+    shapes = [(o['number'], o['shape']) for o in json.loads(path.read_text(encoding='utf-8'))['projects']] if path.exists() else []
+    return {n: other for n, p in points.items() if p for other, shape in shapes if other != n and strips.inside(*p, [shape])}
 
 
 def records(com, rows, extra, pos, taken):
     known, more = reviewed(com), researched()
     how = {'verified': 'Matched automatically. Two independent sources agree.', 'plots': 'Matched automatically. One published point, supported by the DLD plot order.', 'person': 'Reviewed by hand.',
            'sources': 'Found by reading public pages. At least two sources agree.', 'photos': 'One published point, and dated photos of it fit the registry dates.'}
+    crossed = in_others_outline({n: (p['lon'], p['lat']) for n, p in pos.items() if p['level'] != 'review'})
     out = []
     for r in rows:
         x, p = extra.get(r['project_id'], EMPTY), pos[r['number']]
         ok = p['level'] != 'review'
         name, kind = basics(r, x)
         flags = []
-        if r['status'] == 'ACTIVE' and r['due'] and r['due'] < taken:
+        if r['status'] == 'ACTIVE' and r['due'] and r['due'] < (r['seen'] or taken):   # the record's own date, not today's file
             flags.append(f'The registry end date passed before the {taken[:4]} snapshot, while the project was still active.')
         if r['status'] == 'FINISHED' and r['percent'] is not None and r['percent'] < 99.5:
             flags.append('The registry marks this project finished but reports less than 100% progress. Both values are shown as supplied.')
@@ -787,10 +805,12 @@ def records(com, rows, extra, pos, taken):
         k = known.get(r['number'])
         if k:
             ev = [EVIDENCE[c] for c in k['evidence']]
-            out[-1].update({f: k[f] for f in ('name', 'kind', 'developer', 'villas', 'floors', 'plotArea', 'plotCode', 'parcel', 'match')})
+            out[-1].update({f: k[f] for f in ('name', 'kind', 'developer', 'floors', 'plotArea', 'plotCode', 'parcel', 'match')})
             out[-1]['flags'] = ([k['note']] if k['note'] else [])+flags
             out[-1]['links'] = [x for x in (['OpenStreetMap object', k['osm']], ['Project page (fam Properties)', k['listing']]) if x[1]]
             out[-1]['positionText'] = ('Matched using ' if k['match'] == 'good' else 'Approximate, from ')+(', '.join(ev[:-1])+' and '+ev[-1] if len(ev) > 1 else ev[0])+'. This is a point, not a plot boundary.' if k['point'] else 'Not confirmed.'
+        if r['number'] in crossed:
+            out[-1].update(match='approximate', positionText=RECHECK)
     return out
 
 
@@ -848,7 +868,7 @@ def check_page(run, new, live, db, taken, slugs, waiting=None):
     run.check('build', 'Project IDs are unique', len({p['id'] for p in P}) == len(P), f'{len(P)} projects on the page')
     reg = {r['number']: r for r in db.execute('select * from projects where taken=?', (taken,))}
     mine = [p for p in P if p.get('community') in slugs]
-    wrong = [p['id'] for p in mine for k in ('status', 'percent', 'start', 'due', 'completed', 'units') if p[k] != reg[p['number']][k]]
+    wrong = [p['id'] for p in mine for k in ('status', 'percent', 'start', 'due', 'completed', 'units', 'villas') if p[k] != reg[p['number']][k]]
     run.check('build', 'Page values equal the DLD file', mine and not wrong, wrong[:5] or f'{len(mine)} projects compared')
     leak = [p['id'] for p in mine if not p['point'] and (p.get('frames') or p['id'] in data['signals'])]
     run.check('build', 'Held projects show no images or charts', not leak, leak[:5] or f"{sum(not p['point'] for p in mine)} held")
@@ -905,11 +925,180 @@ def report(run, db, names, result, taken, held):
     run.close()
     lines[7:7] = ['', '**Seconds per step:** '+', '.join(f'{k} {b-a}' for k, a, b in run.clock)]
     lines += [f"| {s} | {n} | {r} | {d.replace('|', '/')} |" for s, n, r, d in run.checks]
-    path.write_text('\n'.join(lines)+'\n', encoding='utf-8')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    save(path, '\n'.join(lines)+'\n')
     with db:
         db.execute('insert into runs values(?,?,?,?,?)', (stamp, dt.datetime.now().isoformat(timespec='seconds'), ', '.join(names), result, taken))
         db.executemany('insert into checks values(?,?,?,?,?)', [(stamp, *c) for c in run.checks])
-    print(f'\n{result}\nReport: {path.relative_to(PROJECT)}')
+    run.area = ''
+    run.say(f'\n{result}\nReport: {path.relative_to(PROJECT)}')
+
+
+def publish(run, data, slugs, waiting, cache):
+    """Put the checked images, data and page in place, all or nothing."""
+    images = [(waiting/'images'/f, SAT/f) for f in sorted(page_files(data, slugs))]
+    pairs = [(a, b) for a, b in images if a.is_file() and not (b.is_file() and filecmp.cmp(a, b, shallow=False))]
+    pairs += [(waiting/f, DATA/f) for f in [f'community-{s}.json' for s in sorted(slugs)]+['dubai-registry.json']]
+    pairs += [(cache/'demo-dubai.js', PROJECT/'demo-dubai.js'), (cache/'site-new.html', PROJECT/'demo.html')]
+    live, stamp = PROJECT/'demo.html', f'{run.started:%Y%m%d-%H%M%S}'
+    if live.exists():
+        shutil.copy2(live, cache/f'site-before-{stamp}.html')
+    SAT.mkdir(parents=True, exist_ok=True)
+    replace_all(pairs, cache/f'publish-{stamp}')
+    return 'Published to the local site.'
+
+
+def build(run, db, taken, slugs, waiting, cache):
+    """Build a test copy of the site from the waiting data and check it."""
+    run.step('6. Build and check the site')
+    new = cache/'site-new.html'
+    r = subprocess.run([sys.executable, '-X', 'utf8', str(BUILDER), '--out', str(new), '--waiting', str(waiting), '--areas', ','.join(sorted(slugs))], capture_output=True, text=True, encoding='utf-8')
+    run.check('build', 'The site builder finished', r.returncode == 0, (r.stderr or r.stdout)[-300:].strip())
+    check_script(run, new)
+    return check_page(run, new, PROJECT/'demo.html', db, taken, slugs, waiting/'images')
+
+
+def plain_ids(db):
+    return {r['number']: r['project_id'] for r in db.execute("select number, project_id from projects where project_id<>'' order by taken")}
+
+
+def area_rows(db, com, taken, ids):
+    rows = [dict(r) for r in db.execute(f'select * from projects p where taken=? and {COMMUNITY}=? order by number', (taken, com['master']))]
+    for r in rows:
+        r['project_id'] = r['project_id'] or ids.get(r['number'], '')
+    return rows
+
+
+def positions(db, rows):
+    pos = {r['number']: dict(r) for r in db.execute('select * from positions')}
+    return {r['number']: pos[r['number']] for r in rows if r['number'] in pos}
+
+
+def check_outlines(run, recs):
+    crossed = in_others_outline({p['number']: p['point'] for p in recs})
+    run.check('locate', "No point falls inside another project's outline", not crossed, 'Shown as approximate until checked: '+', '.join(f'{a} in {b}' for a, b in crossed.items()) if crossed else '', stop=False)
+
+
+def update(run, db, args, chosen, cache):
+    """A normal run: read the newest DLD file, renew the chosen areas and publish. Returns (result, DLD date, positions held)."""
+    if args.dld:
+        source = args.dld
+    else:
+        dated = [(found[0], p) for p in DATA.glob('projects[-_]*.csv') if (found := re.search(r'20\d\d-\d\d-\d\d', p.name))]
+        run.check('intake', 'There is a dated DLD file in Data', dated, '' if dated else 'Save it as, for example, projects-2026-12-28.csv')
+        source = max(dated)[1]
+    run.taken = intake(run, db, source)
+    if args.intake_only:
+        return 'Saved as history.'
+    taken = run.taken = db.execute('select max(taken) from snapshots').fetchone()[0]   # an older file only adds history
+    refresh_places(run, cache)
+    extra, ids = buildings_index(cache), plain_ids(db)
+    n = read_reviews(db)
+    hold_projects(run, db, args.hold, chosen, taken)
+    asked = {k: v for c in chosen for k, v in shown_places(cache/'waiting', c['slug']).items()} if args.looked else {}
+    if args.looked:
+        right = bool(asked) and args.looked == sheet_code(asked)
+        run.check('look', 'The code belongs to the latest photo sheets', right, '' if right else 'Look at the sheets again, then use the new code')
+    if n:
+        run.say(f'   {n} decisions read from the review file.')
+    today = dt.date.today()
+    months = [f'{y}-{m:02}' for y in range(2016, today.year+1) for m in range(1, 13)]
+    past = [m for m in months if m <= f'{today:%Y-%m}']
+    together = min(args.together, len(chosen))
+    waiting = cache/'waiting'   # new data and images stay here until everything has passed
+    (waiting/'images').mkdir(parents=True, exist_ok=True)
+    jobs, details, sheets = [], {}, []
+    for com in chosen:
+        rows = area_rows(db, com, taken, ids)
+        run.check('locate', f"DLD lists projects for {com['name']}", bool(rows), len(rows))
+        keep_reviewed(db, com)
+        pos, box = place(run, db, com, [to_locate(r, extra) for r in rows], cache)
+        recs = details[com['slug']] = records(com, rows, extra, pos, taken)
+        check_outlines(run, recs)
+        kinds = {p['id']: p['kind'] for p in recs}
+        sites = {p['id']: (com['slug'], *p['point'], 120 if p['kind'] == 'Community' else 30) for p in recs if p['point']}
+        jobs.append((com, sites, kinds, box, past, months, cache, None, 8 if together == 1 else 5, run.started, together == 1))
+    run.close()
+    run.say(f'Finished: locations   [{run.now()} s]')
+    releases = esri_releases(cache)
+    done = all_areas(run, [(*j[:7], releases, *j[8:]) for j in jobs], together, waiting/'images')
+    for com in chosen:
+        recs, sig, pics = details[com['slug']], done[com['slug']]['sig'], done[com['slug']]['pics']
+        was, photos.SAT = photos.SAT, waiting/'images'
+        try:
+            sheets.append(str(look_sheet(com, recs, pics).relative_to(PROJECT)))
+        finally:
+            photos.SAT = was
+        data = dict(slug=com['slug'], name=com['name'], prefix=com['prefix'], intro=com.get('intro', ''), reviewed=bool(com.get('reviewed')), snapshot=taken, months=months,
+                    projects=recs, signals=sig['sites'], scenes=sig['scenes'], frames=sig['frames'], photos=pics)
+        save(waiting/f"community-{com['slug']}.json", compact(data))
+    dubai_list(db, extra, ids, taken, waiting)
+    read_reviews(db)   # decisions typed in while this run was busy must not be overwritten. They count from the next run
+    run.held = write_reviews(db, taken)
+    if args.looked:
+        fine = approve(db, asked)
+        run.check('look', 'A person looked at the new positions', True, f'{len(fine)} confirmed on this run')
+    slugs = {c['slug'] for c in chosen}
+    data = build(run, db, taken, slugs, waiting, cache)
+    run.step('7. Publish to the local site')
+    shown = {p['number'] for recs in details.values() for p in recs}
+    unseen = [r[0] for r in db.execute("select x.number from positions x join projects p on p.number=x.number and p.taken=? where x.level<>'review' and x.looked is null", (taken,)) if r[0] in shown]
+    code = sheet_code({k: v for c in chosen for k, v in shown_places(waiting, c['slug']).items()})
+    if args.no_publish:
+        return 'Checked, not published.'+(f' {len(unseen)} new positions need a look. The code for these photo sheets is {code}.' if unseen else '')
+    run.check('publish', 'Every new position has been looked at once', not unseen,
+              f"{len(unseen)} new. Open {', '.join(sheets)}, then run again with the same areas and --looked {code}, and --hold <numbers> for any that look wrong" if unseen else '')
+    return publish(run, data, slugs, waiting, cache)
+
+
+def hold_projects(run, db, text, chosen, taken):
+    hold = {x.strip() for x in text.split(',') if x.strip()}
+    known = {str(r[0]) for c in chosen for r in db.execute(f'select x.number from positions x join projects p on p.number=x.number and p.taken=? where {COMMUNITY}=?', (taken, c['master']))}
+    run.check('look', 'Every number to hold is a project in these areas', not hold-known, ', '.join(sorted(hold-known)))
+    with db:
+        for x in hold:
+            db.execute("update positions set level='review', decided_by='person', updated=?, reason='Held after a look at the image. The point is not clearly on this building.' where number=?",
+                       (dt.date.today().isoformat(), int(x)))
+
+
+def to_locate(r, extra):
+    """What the matcher needs to know about one project."""
+    x = extra.get(r['project_id'], EMPTY)
+    return dict(number=r['number'], names=x['names'] or [n for n in [r['name_en']] if n], area=r['area'], plots=x['plots'], completed=r['completed'], large=r['villas'] >= 20)
+
+
+def repair(run, db, args, chosen, cache):
+    """Read the saved files of the DLD web page again, rebuild their snapshots and changes, and publish the records.
+    Positions, approvals, points, photos and satellite values stay exactly as they are. Nothing is downloaded."""
+    files = [(r['taken'], DATA/r['file']) for r in db.execute("select * from snapshots s where exists (select 1 from projects p where p.taken=s.taken and p.seen=s.taken and p.name_en<>'') order by taken")]
+    lost = [p.name for _, p in files if not p.is_file()]
+    run.check('intake', 'Every file to read again is in Data', files and not lost, ', '.join(lost) or f'{len(files)} files')
+    copy = cache/f'milestone-before-repair-{run.started:%Y%m%d-%H%M%S}.db'
+    with contextlib.closing(sqlite3.connect(copy)) as safe:
+        db.backup(safe)
+    run.say(f'   The database was copied to {copy}')
+    for _, path in files:
+        intake(run, db, path, again=True)
+    taken = run.taken = db.execute('select max(taken) from snapshots').fetchone()[0]
+    extra, ids = buildings_index(cache), plain_ids(db)
+    waiting = cache/'repair'
+    waiting.mkdir(exist_ok=True)
+    for com in chosen:
+        name = f"community-{com['slug']}.json"
+        old = json.loads((DATA/name).read_text(encoding='utf-8'))
+        rows = area_rows(db, com, taken, ids)
+        pos = positions(db, rows)
+        run.check('repair', f"{com['name']} has the same projects", {r['number'] for r in rows} == {p['number'] for p in old['projects']} == set(pos), len(rows))
+        recs = records(com, rows, extra, pos, taken)
+        moved = [p['number'] for p, q in zip(recs, sorted(old['projects'], key=lambda p: p['number'])) if p['point'] != q['point']]
+        run.check('repair', f"{com['name']} keeps every point", not moved, moved[:5] or '')
+        check_outlines(run, recs)
+        save(waiting/name, compact(dict(old, snapshot=taken, projects=recs)))
+    dubai_list(db, extra, ids, taken, waiting)
+    slugs = {c['slug'] for c in chosen}
+    data = build(run, db, taken, slugs, waiting, cache)
+    run.step('7. Publish to the local site')
+    return 'Checked, not published.' if args.no_publish else publish(run, data, slugs, waiting, cache)
 
 
 def main():
@@ -922,111 +1111,29 @@ def main():
     ap.add_argument('--no-publish', action='store_true', help='run every check but leave the live site alone')
     ap.add_argument('--together', type=int, default=3, choices=(1, 2, 3), help='how many areas to download and measure at the same time')
     ap.add_argument('--intake-only', action='store_true', help='save a DLD file as history and stop')
+    ap.add_argument('--repair', action='store_true', help='read the saved DLD web page files again and republish the records. Downloads nothing')
     args = ap.parse_args()
     cache = Path(args.cache)
-    cache.mkdir(exist_ok=True)
-    alone = sqlite3.connect(cache/'run-lock.db', timeout=0)   # released by itself when this run ends, even after a crash
-    try:
-        alone.execute('begin exclusive')
-    except sqlite3.OperationalError:
-        alone.close()
-        raise SystemExit('Another update is already running. Wait until it finishes.')
+    lock = only_one(cache)
     chosen = [c for c in json.loads(CONFIG.read_text(encoding='utf-8')) if not args.community or c['slug'] in args.community.split(',')]
     if not chosen or args.community and len(chosen) != len(set(args.community.split(','))):
         raise SystemExit('That community is not in Data/pipeline-communities.json.')
-    run, db, taken, held = Run(), database(), '', 0
+    if args.repair and (args.community or args.dld or args.looked or args.hold or args.intake_only):
+        raise SystemExit('--repair works on every area and every saved file, so use it only with --cache or --no-publish.')
+    run, db = Run(), database()
     try:
-        source = args.dld or max(DATA.glob('projects[-_]*.csv'), key=lambda p: re.search(r'20\d\d-\d\d-\d\d', p.name)[0])
-        taken = intake(run, db, source)
-        if args.intake_only:
-            return 0
-        taken = db.execute('select max(taken) from snapshots').fetchone()[0]   # an older file only adds history
-        refresh_places(run, cache)
-        extra = buildings_index(cache)
-        ids = {r['number']: r['project_id'] for r in db.execute("select number, project_id from projects where project_id<>'' order by taken")}
-        n = read_reviews(db)
-        hold = [x.strip() for x in args.hold.split(',') if x.strip()]
-        known = {str(r[0]) for c in chosen for r in db.execute(f'select x.number from positions x join projects p on p.number=x.number and p.taken=? where {COMMUNITY}=?', (taken, c['master']))}
-        run.check('look', 'Every number to hold is a project in these areas', not set(hold)-known, ', '.join(sorted(set(hold)-known)))
-        with db:
-            for x in hold:
-                db.execute("update positions set level='review', decided_by='person', updated=?, reason='Held after a look at the image. The point is not clearly on this building.' where number=?", (dt.date.today().isoformat(), int(x)))
-        asked = {k: v for c in chosen for k, v in shown_places(cache/'waiting', c['slug']).items()} if args.looked else {}
-        if args.looked:
-            right = bool(asked) and args.looked == sheet_code(asked)
-            run.check('look', 'The code belongs to the latest photo sheets', right, '' if right else 'Look at the sheets again, then use the new code')
-        sheets, shown = [], set()
-        if n:
-            print(f'   {n} decisions read from the review file.')
-        year = dt.date.today()
-        months = [f'{y}-{m:02}' for y in range(2016, year.year+1) for m in range(1, 13)]
-        past = [m for m in months if m <= f'{year:%Y-%m}']
-        together = min(args.together, len(chosen))
-        waiting = cache/'waiting'   # new data and images stay here until everything has passed
-        (waiting/'images').mkdir(parents=True, exist_ok=True)
-        jobs, details = [], {}
-        for com in chosen:
-            rows = [dict(r) for r in db.execute(f'select * from projects p where taken=? and {COMMUNITY}=? order by number', (taken, com['master']))]
-            for r in rows:
-                r['project_id'] = r['project_id'] or ids.get(r['number'], '')
-            run.check('locate', f"DLD lists projects for {com['name']}", bool(rows), len(rows))
-            todo = [dict(number=r['number'], names=extra.get(r['project_id'], {}).get('names') or [x for x in [r['name_en']] if x], area=r['area'], plots=extra.get(r['project_id'], {}).get('plots', []), completed=r['completed'], large=r['villas'] >= 20) for r in rows]
-            keep_reviewed(db, com)
-            pos, box = place(run, db, com, todo, cache)
-            recs = records(com, rows, extra, pos, taken)
-            kinds = {p['id']: p['kind'] for p in recs}
-            sites = {p['id']: (com['slug'], *p['point'], 120 if p['kind'] == 'Community' else 30) for p in recs if p['point']}
-            details[com['slug']] = recs
-            jobs.append((com, sites, kinds, box, past, months, cache, None, 8 if together == 1 else 5, run.started, together == 1))
-        run.close()
-        run.say(f'Finished: locations   [{run.now()} s]')
-        releases = esri_releases(cache)
-        done = all_areas(run, [(*j[:7], releases, *j[8:]) for j in jobs], together, waiting/'images')
-        for com in chosen:
-            recs, sig, pics = details[com['slug']], done[com['slug']]['sig'], done[com['slug']]['pics']
-            was, photos.SAT = photos.SAT, waiting/'images'
-            sheets.append(str(look_sheet(com, recs, pics).relative_to(PROJECT)))
-            photos.SAT = was
-            shown |= {p['number'] for p in recs}
-            data = dict(slug=com['slug'], name=com['name'], prefix=com['prefix'], intro=com.get('intro', ''), reviewed=bool(com.get('reviewed')), snapshot=taken, months=months, projects=recs, signals=sig['sites'], scenes=sig['scenes'], frames=sig['frames'], photos=pics)
-            part = waiting/f"community-{com['slug']}.part"
-            part.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-            os.replace(part, waiting/f"community-{com['slug']}.json")   # never leaves half a file
-        dubai_list(db, extra, ids, taken, waiting)
-        read_reviews(db)   # decisions typed in while this run was busy must not be overwritten. They count from the next run
-        held = write_reviews(db, taken)
-        if args.looked:
-            fine = approve(db, asked)
-            run.check('look', 'A person looked at the new positions', True, f'{len(fine)} confirmed on this run')
-        run.step('6. Build and check the site')
-        new, live = cache/'site-new.html', PROJECT/'demo.html'
-        r = subprocess.run([sys.executable, '-X', 'utf8', str(Path(__file__).with_name('build_site.py')), '--out', str(new), '--waiting', str(waiting), '--areas', ','.join(c['slug'] for c in chosen)], capture_output=True, text=True, encoding='utf-8')
-        run.check('build', 'The site builder finished', r.returncode == 0, (r.stderr or r.stdout)[-300:].strip())
-        check_script(run, new)
-        data = check_page(run, new, live, db, taken, {c['slug'] for c in chosen}, waiting/'images')
-        run.step('7. Publish to the local site')
-        unseen = [r[0] for r in db.execute("select x.number from positions x join projects p on p.number=x.number and p.taken=? where x.level<>'review' and x.looked is null", (taken,)) if r[0] in shown]
-        if not args.no_publish:
-            run.check('publish', 'Every new position has been looked at once', not unseen, f"{len(unseen)} new. Open {', '.join(sheets)}, then run again with the same areas and --looked {sheet_code({k: v for c in chosen for k, v in shown_places(waiting, c['slug']).items()})}, and --hold <numbers> for any that look wrong" if unseen else '')
-        if args.no_publish:
-            result = 'Checked, not published.'
-            if unseen:
-                result += f" {len(unseen)} new positions need a look. The code for these photo sheets is {sheet_code({k: v for c in chosen for k, v in shown_places(waiting, c['slug']).items()})}."
-        else:
-            shutil.copy2(live, cache/f'site-before-{run.started:%Y%m%d-%H%M%S}.html')
-            for f in sorted(page_files(data, {c['slug'] for c in chosen})):
-                a, b = waiting/'images'/f, SAT/f
-                if a.is_file() and not (b.is_file() and filecmp.cmp(a, b, shallow=False)):
-                    shutil.copy2(a, b)
-            for f in [f"community-{c['slug']}.json" for c in chosen]+['dubai-registry.json']:
-                shutil.copy2(waiting/f, DATA/f)
-            shutil.copy2(new, live)
-            shutil.copy2(cache/'demo-dubai.js', PROJECT/'demo-dubai.js')
-            result = 'Published to the local site.'
+        result, code = (repair if args.repair else update)(run, db, args, chosen, cache), 0
     except Stop as why:
-        result = f'Stopped. The live site was not changed. {why}'
-    report(run, db, [c['name'] for c in chosen], result, taken, held)
-    return 0 if not result.startswith('Stopped') else 1
+        result, code = f'Stopped. The live site was not changed. {why}', 1
+    except Exception as why:   # a bug or a full disk must also end with a report, and with the site as it was
+        traceback.print_exc()
+        run.checks.append(('program', 'The program finished', 'stop', f'{type(why).__name__}: {why}'))
+        result, code = f'Stopped. The live site was not changed. The program failed: {type(why).__name__}: {why}', 1
+    if not args.intake_only or code:
+        report(run, db, [c['name'] for c in chosen], result, run.taken, run.held)
+    db.close()
+    lock.close()
+    return code
 
 
 if __name__ == '__main__':

@@ -15,6 +15,8 @@ import concurrent.futures as cf
 
 import requests
 
+from safe_files import save
+
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; student-research)'}
 FAM = 'https://famproperties.com/'
 AGREE = 80      # metres: two sources closer than this support each other
@@ -55,7 +57,7 @@ def fetch(url, path=None, tries=3):
                 return ''
             r.raise_for_status()
             if path:
-                path.write_text(r.text, encoding='utf-8')
+                save(path, r.text)
             time.sleep(.25)
             return r.text
         except requests.RequestException:
@@ -85,7 +87,7 @@ def fam_page(slug, cache):
         return json.loads(small.read_text(encoding='utf-8'))
     facts = read_fam(slug, fetch(f'{FAM}buildings/{slug}', page))
     if page.exists():
-        small.write_text(json.dumps(facts), encoding='utf-8')
+        save(small, facts)
         os.utime(small, (page.stat().st_atime, page.stat().st_mtime))   # both are renewed on the same day
     return facts
 
@@ -100,20 +102,39 @@ def read_fam(slug, text):
                 area=html.unescape(place[1]).replace(', Dubai', '').strip() if place else '')
 
 
+def usable(text):
+    """OpenStreetMap's answer, or None. A server that ran out of time still answers 'OK', with part of the map and a remark."""
+    try:
+        answer = json.loads(text)
+    except ValueError:
+        return None
+    return answer['elements'] if 'elements' in answer and 'remark' not in answer else None
+
+
+def ask_overpass(query, cache_file, wait=10):
+    """OpenStreetMap answers are kept for a month. An incomplete one is asked again and never kept."""
+    if cache_file.exists() and time.time()-cache_file.stat().st_mtime < 30*86400:
+        found = usable(cache_file.read_text(encoding='utf-8'))
+        if found is not None:
+            return found
+    for i in range(4):
+        r = requests.post('https://overpass-api.de/api/interpreter', data={'data': query}, headers={'User-Agent': 'student-map-pipeline/1.0'}, timeout=90)
+        found = usable(r.text) if r.ok else None
+        if found is not None:
+            save(cache_file, r.text)
+            return found
+        time.sleep(wait*(i+1))
+    r.raise_for_status()
+    raise ValueError('OpenStreetMap gave only part of the map. Try again later.')
+
+
 def osm_names(bbox, cache_file):
     """Named buildings and sites in the box, from OpenStreetMap."""
-    if not cache_file.exists() or time.time()-cache_file.stat().st_mtime > 30*86400:
-        w, s, e, n = bbox
-        q = f'[out:json][timeout:60];(nwr["name"]["building"]({s},{w},{n},{e});nwr["name"]["landuse"]({s},{w},{n},{e});nwr["name"]["place"]({s},{w},{n},{e}););out center tags;'
-        for i in range(4):
-            r = requests.post('https://overpass-api.de/api/interpreter', data={'data': q}, headers={'User-Agent': 'student-map-pipeline/1.0'}, timeout=90)
-            if r.ok:
-                break
-            time.sleep(10*(i+1))
-        r.raise_for_status()
-        cache_file.write_text(r.text, encoding='utf-8')
+    w, s, e, n = bbox
+    area = f'({s},{w},{n},{e})'
+    found = ask_overpass(f'[out:json][timeout:60];(nwr["name"]["building"]{area};nwr["name"]["landuse"]{area};nwr["name"]["place"]{area};);out center tags;', cache_file)
     exact, loose = collections.defaultdict(list), collections.defaultdict(list)
-    for e in json.loads(cache_file.read_text(encoding='utf-8'))['elements']:
+    for e in found:
         c = e.get('center') or e
         item = dict(ref=f"{e['type']}/{e['id']}", point=[c['lon'], c['lat']])
         for name in {e['tags'].get('name:en'), e['tags'].get('name'), e['tags'].get('alt_name')} - {None}:
@@ -134,19 +155,6 @@ def overture_names(bbox, cache):
             if exact_key(name):
                 exact[exact_key(name)].append(dict(ref=i, point=[lon, lat]))
     return exact
-
-
-def ask_overpass(query, cache_file):
-    """OpenStreetMap answers are kept for a month."""
-    if not cache_file.exists() or time.time()-cache_file.stat().st_mtime > 30*86400:
-        for i in range(4):
-            r = requests.post('https://overpass-api.de/api/interpreter', data={'data': query}, headers={'User-Agent': 'student-map-pipeline/1.0'}, timeout=90)
-            if r.ok:
-                break
-            time.sleep(10*(i+1))
-        r.raise_for_status()
-        cache_file.write_text(r.text, encoding='utf-8')
-    return json.loads(cache_file.read_text(encoding='utf-8'))['elements']
 
 
 def edge(p, line):
