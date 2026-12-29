@@ -24,6 +24,7 @@ def cut(where, src):
         w, h = im.width//src['columns'], im.height//-(-src['count']//src['columns'])
         x, y = src['tile'] % src['columns']*w, src['tile']//src['columns']*h
         im = im.crop((x, y, x+w, y+h))
+        if where[0] == 'stories' and w < 200: im = im.crop((w//5, h//5, w-w//5, h-h//5))   # a Sentinel-2 tile is over 1 km wide, so the site itself would be tiny
     width, height = SIZE[where[0]]
     k = min(im.width/width, im.height/height)
     x, y = round((im.width-width*k)/2), round((im.height-height*k)/2)

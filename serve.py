@@ -44,6 +44,9 @@ class Handler(SimpleHTTPRequestHandler):
             return None
         if not update_server.local(self):
             return self.send_error(403)
+        if name == 'favicon.ico':   # the icon is inside demo.html, so a browser that asks for a file gets a quiet no
+            self.send_response(204)
+            return self.end_headers()
         if name in PAGES and (self.root / name).is_file():
             return self.send_page(self.root / name, PAGES[name])
         if not re.fullmatch(PICTURE, name) or not (self.root / name).is_file():

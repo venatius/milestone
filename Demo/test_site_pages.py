@@ -203,6 +203,8 @@ class Server(unittest.TestCase):
         code, head, body = self.ask('/Images/Satellite/ms-a.jpg'); self.assertEqual((code, head['Cache-Control'], body), (200, 'no-cache', b'jpeg'))
         self.assertEqual(self.ask('/Images/Satellite/ms-a.jpg', If_Modified_Since=head['Last-Modified'])[0], 304)
 
+    def test_the_icon_is_inside_the_page(self): self.assertEqual(self.ask('/favicon.ico')[0], 204)
+
     def test_nothing_else_can_be_reached(self):
         for path in ('/secret.txt', '/Images/Satellite/', '/Images/Satellite/../../secret.txt', '/Images/Satellite/ms-a.jpg%0a', '/Demo/serve.py', '//secret.txt'):
             code, head, _ = self.ask(path); self.assertEqual((code, head['Cache-Control']), (404, 'no-store'), path)

@@ -497,6 +497,10 @@ section.block {
   aspect-ratio: auto;
   min-height: 352px;
 }
+/* A Sentinel-2 tile is over 1 km wide. Show its middle, as make_covers.py does. */
+.nophotos .pair .tile {
+  scale: 1.67;
+}
 .story h3 {
   font-size: 20px;
   margin: 4px 0 14px;
