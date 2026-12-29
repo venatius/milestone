@@ -569,6 +569,14 @@ section.block {
   overflow: hidden;
   background-repeat: no-repeat;
 }
+.nophotos .pic:empty::after {
+  content: 'Photo not included in this copy';
+  position: absolute;
+  inset: 45% 12px auto;
+  text-align: center;
+  font-size: 13px;
+  color: var(--soft);
+}
 .pic:has(> .tile) {
   container-type: size;
 }
