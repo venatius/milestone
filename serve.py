@@ -1,92 +1,84 @@
-"""Serve only Milestone demo deliverables on loopback."""
+"""Serve the built site and the private update page on this computer only."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import unquote, urlsplit
 from pathlib import Path
 import argparse
+import gzip
+import io
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'Demo'))
 import update_server
-ROUTES = {
-    'Data/google-earth-history-provenance.json': 'Data/google-earth-history-provenance.json',
-    'Data/radar-exploratory-2026-10-28.json': 'Data/radar-exploratory-2026-10-28.json',
-    'Data/radar-orchid-control-candidate-2026-10-28.json': 'Data/radar-orchid-control-candidate-2026-10-28.json',
-    'Data/radar-verdes-candidate-2026-10-28.json': 'Data/radar-verdes-candidate-2026-10-28.json',
-    'Data/registry-evidence.json': 'Data/registry-evidence.json',
-    'Demo/earthengine-demo.js': 'Demo/earthengine-demo.js',
-    'Demo/earthengine-exploratory.js': 'Demo/earthengine-exploratory.js',
-    'Demo/earthengine-orchid-control-candidate.js': 'Demo/earthengine-orchid-control-candidate.js',
-    'Demo/earthengine-verdes-candidate.js': 'Demo/earthengine-verdes-candidate.js',
-    'Images/Satellite/community-context-2018.png': 'Images/Satellite/community-context-2018.png',
-    'Images/Satellite/community-context-2022.png': 'Images/Satellite/community-context-2022.png',
-    'Images/Satellite/community-context-2026.png': 'Images/Satellite/community-context-2026.png',
-    'Images/Satellite/google-earth-after-2026-06-07.png': 'Images/Satellite/google-earth-after-2026-06-07.png',
-    'Images/Satellite/google-earth-before-2022-02-25.png': 'Images/Satellite/google-earth-before-2022-02-25.png',
-    'Images/Satellite/optical-2018.png': 'Images/Satellite/optical-2018.png',
-    'Images/Satellite/optical-2022.png': 'Images/Satellite/optical-2022.png',
-    'Images/Satellite/optical-2026.png': 'Images/Satellite/optical-2026.png',
-    'Images/Satellite/orchid-candidate-2026.png': 'Images/Satellite/orchid-candidate-2026.png',
-    'Images/Satellite/verdes-candidate-2026.png': 'Images/Satellite/verdes-candidate-2026.png',
-    'Images/Screenshots/demo-preview.png': 'Images/Screenshots/demo-preview.png',
-    'community-context-2018.png': 'Images/Satellite/community-context-2018.png',
-    'community-context-2022.png': 'Images/Satellite/community-context-2022.png',
-    'community-context-2026.png': 'Images/Satellite/community-context-2026.png',
-    'demo-preview.png': 'Images/Screenshots/demo-preview.png',
-    'demo.html': 'demo.html',
-    'demo-dubai.js': 'demo-dubai.js',
-    'earthengine-demo.js': 'Demo/earthengine-demo.js',
-    'earthengine-exploratory.js': 'Demo/earthengine-exploratory.js',
-    'earthengine-orchid-control-candidate.js': 'Demo/earthengine-orchid-control-candidate.js',
-    'earthengine-verdes-candidate.js': 'Demo/earthengine-verdes-candidate.js',
-    'google-earth-after-2026-06-07.png': 'Images/Satellite/google-earth-after-2026-06-07.png',
-    'google-earth-before-2022-02-25.png': 'Images/Satellite/google-earth-before-2022-02-25.png',
-    'google-earth-history-provenance.json': 'Data/google-earth-history-provenance.json',
-    'optical-2018.png': 'Images/Satellite/optical-2018.png',
-    'optical-2022.png': 'Images/Satellite/optical-2022.png',
-    'optical-2026.png': 'Images/Satellite/optical-2026.png',
-    'orchid-candidate-2026.png': 'Images/Satellite/orchid-candidate-2026.png',
-    'radar-exploratory-2026-10-28.json': 'Data/radar-exploratory-2026-10-28.json',
-    'radar-orchid-control-candidate-2026-10-28.json': 'Data/radar-orchid-control-candidate-2026-10-28.json',
-    'radar-verdes-candidate-2026-10-28.json': 'Data/radar-verdes-candidate-2026-10-28.json',
-    'registry-evidence.json': 'Data/registry-evidence.json',
-    'verdes-candidate-2026.png': 'Images/Satellite/verdes-candidate-2026.png',
-    'weekly-report-2026-10-28.html': 'weekly-report-2026-10-28.html',
-}
-REPORT_FOLDERS = ("Documents/PDF/Weekly Reports", "Archive/Weekly Reports")
+
+PAGES = {'demo.html': 'text/html; charset=utf-8', 'demo-dubai.js': 'text/javascript; charset=utf-8'}
+PICTURE = r'Images/Satellite/ms-[a-z0-9-]+\.jpg'   # nothing else in the folder can be reached
+packed = {}   # path: (file version, compressed page). Made once and again after every build
+
+
+def compressed(path, version):
+    """The page in gzip. Two requests at once may both make it, which is harmless."""
+    if packed.get(path, (None,))[0] != version:
+        packed[path] = version, gzip.compress(path.read_bytes(), 6)
+    return packed[path][1]
+
+
+def takes_gzip(header):
+    """True when Accept-Encoding allows gzip. `gzip;q=0` means it does not."""
+    choice = {name.strip().lower(): not re.fullmatch(r'\s*q\s*=\s*0(\.0*)?\s*', q) for name, _, q in (part.partition(';') for part in header.split(','))}
+    return choice.get('gzip', choice.get('*', False))
 
 
 class Handler(SimpleHTTPRequestHandler):
+    root = ROOT
+    cache = 'no-store'   # the update page and errors. A site file changes this to no-cache: keep it, but ask first
+
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(ROOT), **kwargs)
+        super().__init__(*args, directory=str(self.root), **kwargs)
 
     def send_head(self):
+        self.cache = 'no-store'
         name = unquote(urlsplit(self.path).path).lstrip("/") or "demo.html"
         if update_server.get(self, name):
             return None
-        target = ROUTES.get(name)
-        basename = name.rsplit("/", 1)[-1]
-        if target is None and re.fullmatch(r"Images/Satellite/ms-[a-z0-9-]+\.jpg", name) and (ROOT / name).is_file():
-            target = name
-        if target is None and basename.startswith("Milestone_Weekly_Progress_") and basename.endswith(".pdf") and "\\" not in basename:
-            for folder in REPORT_FOLDERS:
-                candidate = f"{folder}/{basename}"
-                if name in (basename, candidate) and (ROOT / candidate).is_file():
-                    target = candidate
-                    break
-        if target is None:
-            self.send_error(404)
-            return None
-        self.path = "/" + quote(target)
+        if not update_server.local(self):
+            return self.send_error(403)
+        if name in PAGES and (self.root / name).is_file():
+            return self.send_page(self.root / name, PAGES[name])
+        if not re.fullmatch(PICTURE, name) or not (self.root / name).is_file():
+            return self.send_error(404)
+        self.cache = 'no-cache'
+        self.path = "/" + name
         return super().send_head()
 
+    def send_page(self, path, kind):
+        self.cache = 'no-cache'
+        info = path.stat()
+        version = f'{info.st_mtime_ns:x}-{info.st_size:x}'
+        small = takes_gzip(self.headers.get('Accept-Encoding', ''))
+        tag = f'"{version}{"-gz" if small else ""}"'   # each form of the page has its own tag
+        known = [t.strip().removeprefix('W/') for t in self.headers.get('If-None-Match', '').split(',')]
+        same = tag in known or '*' in known
+        body = b'' if same else compressed(path, version) if small else path.read_bytes()
+        self.send_response(304 if same else 200)
+        self.send_header('ETag', tag)
+        self.send_header('Vary', 'Accept-Encoding')
+        if not same:
+            self.send_header('Content-Type', kind)
+            self.send_header('Content-Length', str(len(body)))
+            if small:
+                self.send_header('Content-Encoding', 'gzip')
+        self.end_headers()
+        return io.BytesIO(body)
+
     def do_POST(self):
+        self.cache = 'no-store'
         update_server.post(self)
 
     def end_headers(self):
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", self.cache)
         super().end_headers()
 
 
