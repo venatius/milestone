@@ -51,7 +51,7 @@ class Updater:
         """Check a dropped file and keep it outside Data until the pipeline has accepted it."""
         if not body.strip():
             raise Refused('This file is empty.')
-        from run_pipeline import read_dld
+        from run_pipeline import read_dld, real_date
         today = dt.date.today().isoformat()
         named = re.search(r'20\d\d-\d\d-\d\d', name)
         day = named[0] if named else modified if re.fullmatch(r'20\d\d-\d\d-\d\d', modified) else today
@@ -64,8 +64,7 @@ class Updater:
             self.staged = None
             path.write_bytes(body)
             try:
-                found, taken, missing = read_dld(path)
-                dt.date.fromisoformat(taken or day)
+                found, taken, missing, broken = read_dld(path)
             except (UnicodeDecodeError, ValueError, LookupError, TypeError, AttributeError) as why:
                 raise Refused('This file could not be read as a DLD projects CSV.') from why
             except Exception as why:   # csv.Error
@@ -74,6 +73,8 @@ class Updater:
                 raise Refused('This is not the DLD projects file. Missing columns: '+', '.join(missing))
             if not found:
                 raise Refused('The file has no projects in it.')
+            if not real_date(taken):
+                raise Refused(f'The date in this file or its name is not a real day: {taken or "none"}.')
             if taken > today:
                 raise Refused(f'The file is dated {taken}, which is in the future. Check its name.')
             if taken != day:   # the full export carries its own date
