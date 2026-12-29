@@ -198,8 +198,8 @@ def read_dld(path):
     return out, next((s for s in stamps if not real_date(s)), max(stamps, default='')) or (found[0] if found else ''), [], broken
 
 
-def database(path=DB):
-    db = sqlite3.connect(path)
+def database(path=None):
+    db = sqlite3.connect(path or DB)
     db.row_factory = sqlite3.Row
     db.executescript(f'''
       create table if not exists snapshots(taken text primary key, file text, rows integer, added text);
@@ -920,6 +920,9 @@ def approve(db, asked):
 def report(run, db, names, result, taken, held):
     stamp = run.started.strftime('%Y-%m-%d-%H%M%S')
     path = PROJECT/'Notes'/'Run Logs'/f'pipeline-run-{stamp}.md'
+    if path.exists():   # two short runs in the same second
+        stamp += dt.datetime.now().strftime('-%f')
+        path = path.with_name(f'pipeline-run-{stamp}.md')
     lines = [f'# Pipeline run, {run.started:%d %B %Y, %H:%M}', '', f"**Result:** {result}", f"**Communities:** {', '.join(names)}", f'**DLD snapshot:** {taken}',
              f'**Positions waiting for a person:** {held} (see Data/position-review.csv)', f'**Time:** {(dt.datetime.now()-run.started).seconds/60:.1f} minutes', '', '| Step | Check | Result | Detail |', '|---|---|---|---|']
     run.close()
@@ -1007,6 +1010,7 @@ def update(run, db, args, chosen, cache):
     together = min(args.together, len(chosen))
     waiting = cache/'waiting'   # new data and images stay here until everything has passed
     (waiting/'images').mkdir(parents=True, exist_ok=True)
+    SAT.mkdir(parents=True, exist_ok=True)
     jobs, details, sheets = [], {}, []
     for com in chosen:
         rows = area_rows(db, com, taken, ids)
@@ -1115,25 +1119,31 @@ def main():
     args = ap.parse_args()
     cache = Path(args.cache)
     lock = only_one(cache)
+    try:
+        return run_once(args, cache)
+    finally:
+        lock.close()
+
+
+def run_once(args, cache):
     chosen = [c for c in json.loads(CONFIG.read_text(encoding='utf-8')) if not args.community or c['slug'] in args.community.split(',')]
     if not chosen or args.community and len(chosen) != len(set(args.community.split(','))):
         raise SystemExit('That community is not in Data/pipeline-communities.json.')
     if args.repair and (args.community or args.dld or args.looked or args.hold or args.intake_only):
         raise SystemExit('--repair works on every area and every saved file, so use it only with --cache or --no-publish.')
-    run, db = Run(), database()
-    try:
-        result, code = (repair if args.repair else update)(run, db, args, chosen, cache), 0
-    except Stop as why:
-        result, code = f'Stopped. The live site was not changed. {why}', 1
-    except Exception as why:   # a bug or a full disk must also end with a report, and with the site as it was
-        traceback.print_exc()
-        run.checks.append(('program', 'The program finished', 'stop', f'{type(why).__name__}: {why}'))
-        result, code = f'Stopped. The live site was not changed. The program failed: {type(why).__name__}: {why}', 1
-    if not args.intake_only or code:
-        report(run, db, [c['name'] for c in chosen], result, run.taken, run.held)
-    db.close()
-    lock.close()
-    return code
+    with contextlib.closing(database()) as db:
+        run, code = Run(), 0
+        try:
+            result = (repair if args.repair else update)(run, db, args, chosen, cache)
+        except Stop as why:
+            result, code = f'Stopped. The live site was not changed. {why}', 1
+        except Exception as why:   # a bug or a full disk must also end with a report, and with the site as it was
+            traceback.print_exc()
+            run.checks.append(('program', 'The program finished', 'stop', f'{type(why).__name__}: {why}'))
+            result, code = f'Stopped. The live site was not changed. The program failed: {type(why).__name__}: {why}', 1
+        if code or not args.intake_only:
+            report(run, db, [c['name'] for c in chosen], result, run.taken, run.held)
+        return code
 
 
 if __name__ == '__main__':
