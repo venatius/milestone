@@ -85,9 +85,13 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 64   # a page asks for many pictures at once
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=4861)
     args = parser.parse_args()
     print(f"Site:        http://127.0.0.1:{args.port}/demo.html\nUpdate data: http://127.0.0.1:{args.port}/update", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+    Server(("127.0.0.1", args.port), Handler).serve_forever()

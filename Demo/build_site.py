@@ -22,9 +22,12 @@ SEEN = {  # earlier team image reviews, kept from the previous demo
 
 HERO = 'business-bay'   # the area behind the title of the start page
 STORIES = [   # the walk-through on the start page: clear pictures, no late project. The dates are of the close photos, and the nearest Sentinel-2 scene is used when there are none
- dict(id='village', dates=('2022-09-21', '2025-11-23'), shows='Older housing in September 2022. A new street layout with rows of new villas in November 2025.', lesson='Here the two agree: the new villas are visible before the registry recorded the completion.'),
- dict(id='naya', dates=('2025-03-19', '2025-11-23'), shows='Open ground in March 2025. A building rising on the same spot in November 2025.', lesson='The pictures show that building work is going on. They cannot confirm the reported percentage.'),
- dict(id='frond', dates=('2024-01-22', '2025-10-27'), shows='Bare sand in January 2024. Ground works along the frond in October 2025.', lesson='Early work is visible. No picture can tell you whether an end date will be met.'),
+ dict(id='village', dates=('2022-09-21', '2025-11-23'), shows='Older housing in September 2022. A new street layout with rows of new villas in November 2025.', lesson='Here the two agree: the new villas are visible before the registry recorded the completion.',
+      coarse=('Older streets in September 2022. A new street layout in November 2025.', 'The new layout is visible before the registry recorded the completion. One square of this image is 10 m wide, too coarse to show single homes.')),
+ dict(id='naya', dates=('2025-03-19', '2025-11-23'), shows='Open ground in March 2025. A building rising on the same spot in November 2025.', lesson='The pictures show that building work is going on. They cannot confirm the reported percentage.',
+      coarse=('Open ground in March 2025. Structures with long shadows on the same spot in November 2025.', 'The ground clearly changed. These pictures cannot confirm the reported percentage.')),
+ dict(id='frond', dates=('2024-01-22', '2025-10-27'), shows='Bare sand in January 2024. Ground works along the frond in October 2025.', lesson='Early work is visible. No picture can tell you whether an end date will be met.',
+      coarse=('Plain sand in January 2024. Long lines along the frond in October 2025.', 'Early work is visible. No picture can tell you whether an end date will be met.')),
 ]
 
 FEATURES = {'outlines': 'Project outline', 'stages': 'Construction stage', 'forecast': 'Completion forecast', 'developers': 'Developer record', 'alerts': 'Worth checking', '3d': '3D view'}   # name: title on the project page, in page order
@@ -133,7 +136,7 @@ def gather(fresh=None, areas=()):
             ev = [EV[c] for c in p['evidence']]
             p['positionText'] = ('Matched using ' if p['match'] == 'good' else 'Approximate, from ') + (', '.join(ev[:-1])+' and '+ev[-1] if len(ev) > 1 else ev[0]) + '. This is a point, not a plot boundary.'
         p['flags'] = [p['note']] if p['note'] else []
-        if p['status'] == 'ACTIVE' and p['due'] and p['due'] < SNAPSHOT: p['flags'].append(f'The registry end date passed before the {SNAPSHOT[:4]} snapshot, while the project was still active.')
+        if p['status'] == 'ACTIVE' and p['due'] and p['due'] < SNAPSHOT: p['flags'].append(f'The planned end date passed before the {SNAPSHOT[:4]} snapshot, while the project was still active.')
         if p['status'] == 'FINISHED' and p['percent'] is not None and p['percent'] < 99.5: p['flags'].append('The registry marks this project finished but reports less than 100% progress. Both values are shown as supplied.')
         p['links'] = [x for x in (('OpenStreetMap object', p['osm']), ('Project page (fam Properties)', p['listing'])) if x[1]]
         out.append(p)
@@ -263,7 +266,7 @@ def pictures(data, photos, fresh=None):
         if where[0] == 'thumbs' and x['file'] != data['thumbs'][where[1]]['file']: data['thumbs'][where[1]]['small'] = x['file']
     hero = dict(found[('hero',)], place=next(c['name'] for c in data['communities'] if c['box'] == HERO)) if ('hero',) in found else None
     data['pictures'] = dict(hero=hero, places={w[1]: x for w, x in found.items() if w[0] == 'places'},
-                            stories=[dict(id=s['id'], shows=s['shows'], lesson=s['lesson'], pictures=[found[('stories', n, k)] for k in (0, 1)]) for n, s in enumerate(STORIES) if ('stories', n, 0) in found])
+                            stories=[dict(id=s['id'], **dict(zip(('shows', 'lesson'), (s['shows'], s['lesson']) if photos else s['coarse'])), pictures=[found[('stories', n, k)] for k in (0, 1)]) for n, s in enumerate(STORIES) if ('stories', n, 0) in found])
     if photos: data['covers'] = {w[-1]: x['file'] for w, x in found.items() if w[0] in ('hero', 'places') and x['file'].startswith('ms-cover-')}
 
 

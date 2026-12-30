@@ -17,7 +17,7 @@ const opts = (a, v, all) =>
     })
     .join('');
 const uniq = (a) => [...new Set(a.filter(Boolean))].sort(AZ.compare);
-const statuses = (pool) => [...uniq(pool.map(state)).map((s) => [s, label(s)[0]]), ['LATE', 'Active past the registry end date']];
+const statuses = (pool) => [...uniq(pool.map(state)).map((s) => [s, label(s)[0]]), ['LATE', 'Active past the planned end date']];
 /* ---- search: ignores case, accents, spaces and punctuation, and takes the words in any order ---- */
 const plainText = (s) =>
   String(s ?? '')
@@ -60,7 +60,8 @@ const inFilters = (p, f) =>
 /* {list, close}. close is true when nothing matched exactly and the list allows one typo in each word. */
 function search(pool, f) {
   const list = pool.filter((p) => inFilters(p, f)),
-    q = plainText(f.q),
+    /* "DLD project no. 3504" means 3504 */
+    q = plainText(f.q).replace(/^(?:(?:dld|project|number|no) )+(?=\d+$)/, ''),
     words = q.split(' ').filter(Boolean);
   if (!words.length) return { list, close: false };
   const exact = list.filter((p) => words.every((w) => has(p, w)));
@@ -106,7 +107,7 @@ const later = (run, ms) => {
 };
 const SORTS = {
   name: ['Name', (a, b) => byName(a, b)],
-  due: ['Registry end date, earliest first', (a, b) => (a.due || '9').localeCompare(b.due || '9')],
+  due: ['Planned end date, earliest first', (a, b) => (a.due || '9').localeCompare(b.due || '9')],
   start: ['Registry start, newest first', (a, b) => (b.start || '').localeCompare(a.start || '')],
   progress: ['Reported progress, highest first', (a, b) => (b.percent ?? -1) - (a.percent ?? -1)],
 };
@@ -129,7 +130,7 @@ function listing(host, pool, { area = false, kind = '', label = 'Search projects
     'Type',
     KINDS.filter((k) => pool.some((p) => p.kind === k)).map((k) => [k, KN[k]]),
     'Any type',
-  )}${select('dev', 'Developer', uniq(pool.map((p) => p.developer)), 'Any developer')}${select('year', 'Completion year', uniq(pool.map((p) => (p.completed || p.due || '').slice(0, 4))), 'Any year')}${select(
+  )}${select('dev', 'Developer, where published', uniq(pool.map((p) => p.developer)), 'Any developer')}${select('year', 'Completion or end year', uniq(pool.map((p) => (p.completed || p.due || '').slice(0, 4))), 'Any year')}${select(
     'sort',
     'Sort by',
     Object.entries(SORTS).map(([k, s]) => [k, s[0]]),
@@ -156,6 +157,9 @@ function listing(host, pool, { area = false, kind = '', label = 'Search projects
       found.close && list.length ? `Nothing matches “${esc(f.q)}” exactly. These are close.` : '',
       places.length
         ? `Area pages: ${places.map((x) => `<a href="#/projects/${esc(x.slug)}">${esc(x.name)}</a> (${x.list.length})`).join(', ')}`
+        : '',
+      f.dev && !f.q
+        ? `Few projects have a published developer name. <a href="${searchLink({ q: f.dev, ...(f.status && { status: f.status }) })}">Search all projects for “${esc(f.dev)}”</a> to find more.`
         : '',
       other.length ? `Did you mean ${other.map((x) => `<a href="${searchLink({ q: x })}">${esc(x)}</a>`).join(', ')}?` : '',
     ]

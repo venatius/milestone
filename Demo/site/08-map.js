@@ -666,11 +666,12 @@ function mapPage(sel) {
   m.ondblclick = (e) => {
     if (!ui(e) && !e.target.closest('button')) zoom(1, ...xy(e));
   };
+  const escape = (e) => {
+    if (!m.isConnected) return document.removeEventListener('keydown', escape);
+    if (e.key === 'Escape' && !pop.hidden) close();
+  };
+  document.addEventListener('keydown', escape); /* the card can be open before the map has the focus */
   m.onkeydown = (e) => {
-    if (e.key === 'Escape' && !pop.hidden) {
-      close();
-      return;
-    }
     if (e.target !== m) return;
     const k = { ArrowLeft: [-80, 0], ArrowRight: [80, 0], ArrowUp: [0, -80], ArrowDown: [0, 80] }[e.key];
     if (k) {

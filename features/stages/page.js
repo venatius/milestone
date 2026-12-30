@@ -24,6 +24,7 @@ milestone.show('stages', (box, records, project, tools) => {
     warnings.push('This building may still be under construction. In our small test, 6 of the 17 photos the model called visually complete were labelled as still going up.');
     if (project.status === 'ACTIVE') warnings.push('DLD still lists this project as active.');
   }
+  if (project.status === 'ACTIVE' && project.percent === 0 && ['structure rising', 'visually complete'].includes(last.stage)) warnings.push('DLD reports 0% progress. The signals may come from a neighbouring building.');
   if (backwards) warnings.push('The suggested stages go backwards, so at least one of them may be wrong.');
   // An active project should not open with the word complete, so the disagreement comes first.
   const clash = last.stage === 'visually complete' && project.status === 'ACTIVE';

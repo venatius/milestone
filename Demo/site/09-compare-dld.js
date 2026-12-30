@@ -10,7 +10,7 @@ function dld() {
       ['status', 'Status'],
       ['percent', 'Reported', 1],
       ['start', 'Start'],
-      ['due', 'Registry end'],
+      ['due', 'Planned end'],
       ['completed', 'Completed'],
       ['match', 'Position'],
     ],
@@ -95,6 +95,7 @@ function sources() {
   const c = (k) => F.filter((p) => p.match === k).length,
     auto = D.communities.filter((x) => x.auto),
     scenes = D.counts.scenes,
+    newer = REG.filter((p) => p.snap && p.snap > D.snapshot).length,
     years = `${scenes.opticalFrom.slice(0, 4)} to ${scenes.to.slice(0, 4)}`,
     shapes = (D.features || []).find((x) => x.name === 'outlines')?.records || [],
     traced = shapes.filter((r) => r.method === 'traced').length,
@@ -109,7 +110,7 @@ ${hasFeature('stages') ? '<li><b>Construction stage:</b> a provisional suggestio
 <li><b>${hasFeature('forecast') ? 'Completion forecast:</b> provisional. Read how it was tested on the project page.' : 'Completion dates:</b> this site does not predict any.'}</li>
 </ul><p class="read">Research demo, not legal or financial advice. Before you pay, check the project with the DLD and read your contract.</p></div>
 <div class="card pad" style="margin-top:22px">
-${part('Project records', `<p>Dubai Land Department open data: projects export of ${day(DB.snapshot || D.snapshot)}, buildings export of 13 November 2026 and land registry of 27 October 2026. Each area lists the projects the registry places in that master project. Reported progress and dates are the registry's own.</p>`, true)}
+${part('Project records', `<p>Dubai Land Department open data: full projects export of ${day(D.snapshot)}${newer ? `, updated for ${num(newer)} projects from later files, the last of ${day(DB.snapshot)}` : ''}, buildings export of 13 November 2026 and land registry of 27 October 2026. Each area lists the projects the registry places in that master project. Reported progress and dates are the registry's own.</p>`, true)}
 ${part(
   'Where each project sits',
   `<p>The registry gives parcel numbers but no coordinates. Positions combine names in OpenStreetMap and Overture Maps, points published on project pages, the order of registry plot codes along each road, and dated images. In ${esc(D.communities[0].name)}, checked by hand, ${many(c('good'), 'project')} match on at least two of these. ${c('approximate')} are approximate and ${c('unconfirmed')} not confirmed.</p><p>${auto
@@ -129,11 +130,11 @@ ${
   hasFeature('stages')
     ? part(
         'Construction stage model',
-        `<p>A small model suggests the visible stage on each photo date from radar and optical values. It is <b>provisional</b>.</p><ul><li>In its one final test, on 10 projects it had never seen, it matched the team's own labels on <b>71 of 87 photos (82%)</b>. Always answering the most common stage gets 58 of 87 (67%).</li><li><b>Its weakness:</b> it often misses buildings that are still going up. It found 3 of 16 “structure rising” photos, and called 6 of them “visually complete”.</li><li>10 projects are a small test, and nobody outside the team has checked the labels. The score says how often the model agrees with the labels, not how often it is right.</li></ul>`,
+        `<p>A small model suggests the visible stage on each photo date from radar and optical values. It is <b>provisional</b>.</p><ul><li>In its one final test, on 10 projects it had never seen, it matched the team's own labels on <b>71 of 87 photos (82%)</b>. Always answering the most common stage gets 58 of 87 (67%).</li><li><b>Its weakness:</b> it often misses buildings that are still going up. It found 3 of 16 “structure rising” photos, and called 6 of them “visually complete”.</li><li>10 projects are a small test, and nobody has checked the labels independently yet. The score says how often the model agrees with the labels, not how often it is right.</li></ul>`,
       )
     : ''
 }
-${part('Limits', `<ul><li>Radar and optical changes support a construction story but do not prove a stage.</li><li>A 30 m circle can include roads and neighbouring buildings, and can miss the echo of a tall tower. Radar can also change near a building that is already finished.</li><li>Developer names come from public project pages and may lag behind changes.</li><li>A project listed as active after its registry end date is not proof of a delay.</li>${hasFeature('forecast') ? '' : '<li>There is no completion forecast on this site.</li>'}</ul>`)}
+${part('Limits', `<ul><li>Radar and optical changes support a construction story but do not prove a stage.</li><li>A 30 m circle can include roads and neighbouring buildings, and can miss the echo of a tall tower. Radar can also change near a building that is already finished.</li><li>Developer names come from public project pages and may lag behind changes.</li><li>A project listed as active after its planned end date is not proof of a delay.</li>${hasFeature('forecast') ? '' : '<li>There is no completion forecast on this site.</li>'}</ul>`)}
 ${part('Credits and licences', `<ul><li>Contains modified Copernicus Sentinel data ${years}, processed through Microsoft Planetary Computer.</li><li>Place names and ${shapes.length ? `${shapes.length - traced} project outlines` : 'map names'} © OpenStreetMap contributors, under the <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Open Database Licence (ODbL)</a>.</li><li>Place names from the Overture Maps Foundation.</li><li>High-resolution images: Esri World Imagery Wayback, Maxar / Vantor.</li><li>Registry: Dubai Land Department open data.</li></ul>`)}
 </div></section></div>`;
 }

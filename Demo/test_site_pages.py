@@ -92,6 +92,10 @@ class Search(unittest.TestCase):
 
     def test_a_number_finds_its_project_first(self): self.assertEqual(run("search(P, {q: '1513'}).list[0].number"), 1513)
 
+    def test_the_words_around_a_number_are_ignored(self):
+        self.assertEqual(run("['project 3504', 'DLD 3504', 'DLD project no. 3504'].map((q) => search(P, {q}).list[0].number)"), [3504]*3)
+        self.assertTrue(run("search(P, {q: 'project one'}).list.every((p) => plainText(p.name + p.area + p.developer + p.developerRecord).includes('one'))"))
+
     def test_arabic_and_the_registered_developer_are_searched(self):
         p = next(p for p in DATA['projects'] if p['arabic'] and p.get('developerRecord') and p['id'].startswith('af-'))
         self.assertIn(p['name'], self.names(p['arabic'])[1]); self.assertIn(p['name'], self.names(p['developerRecord'])[1])

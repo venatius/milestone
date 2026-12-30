@@ -68,7 +68,7 @@ function compareRows(shown) {
     ['Status', stat],
     ['Reported progress', (p) => pct(p) || 'Not given'],
     ['Start date', (p) => day(p.start)],
-    ['Registry end date', (p) => day(p.due) + (late(p) ? `<small>Passed before the record of ${day(recordDate(p))}</small>` : '')],
+    ['Planned end date', (p) => day(p.due) + (late(p) ? `<small>Passed before the record of ${day(recordDate(p))}</small>` : '')],
     ['Completion date', (p) => (p.completed ? day(p.completed) : 'None in the record')],
     ['Homes', (p) => (p.units || p.villas ? num(p.units || p.villas) : 'Not given')],
     [

@@ -139,7 +139,7 @@ This says how often the model matches our labels, not real-world accuracy. **It 
 
 These are in the `Data/feature-stages.json` made on 28 December 2026. It was rebuilt with corrected photo dates, and the final test was not run again:
 
-- **48 projects that DLD lists as active show `visually complete`** as their latest stage. Some may be right, but the model also gives this answer for buildings that are still going up. The project page warns about it.
+- **49 projects that DLD lists as active show `visually complete`** as their latest stage. Some may be right, but the model also gives this answer for buildings that are still going up. The project page opens with "The model and DLD disagree". It also says so when DLD reports 0% progress and the model sees a structure.
 - **40 of the 441 projects go from `visually complete` back to `cleared ground`** on a later photo. At least one of those stages may be wrong, and the project page says so.
 - **21 projects that DLD lists as finished show an earlier stage** as their latest one: 10 `cleared ground` and 11 `structure rising`. For 17 of them the page says that the suggested stage may be wrong. For the other 4 it says that the latest photo is from before the completion date.
 - **Most `structure rising` photos are missed:** the model found 3 of 16 in the final test.

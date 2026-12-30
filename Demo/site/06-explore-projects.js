@@ -10,7 +10,7 @@ function explore() {
 <p class="try">Try ${['Binghatti', 'Azizi Orchid', 'Business Bay'].map((x) => `<a href="${searchLink({ q: x })}">${x}</a>`).join(', ')}</p></div></div></div>
 <div class="wrap">${
     overdue.length && window.DUBAI
-      ? `<section class="block card pad finding"><p class="big">${num(overdue.length)}<span> of ${num(active.length)}</span></p><div><h2>Active projects past their registry end date</h2><p>Of the ${num(active.length)} projects the Dubai Land Department (DLD, the land registry) lists as active, ${num(overdue.length)} were already past their own registry end date in the record of ${dates.map(day).join(' or ')}.</p><p class="muted">This alone does not prove a delay. An end date can change, and the registry can be updated late.</p><p><a class="btn" href="${searchLink({ status: 'LATE', sort: 'due' })}">See the ${num(overdue.length)} projects</a></p></div></section>`
+      ? `<section class="block card pad finding"><p class="big">${num(overdue.length)}<span> of ${num(active.length)}</span></p><div><h2>Active projects past their planned end date</h2><p>Of the ${num(active.length)} projects the Dubai Land Department (DLD, the land registry) lists as active, ${num(overdue.length)} were already past their own planned end date in the record of ${dates.map(day).join(' or ')}.</p><p class="muted">This alone does not prove a delay. An end date can change, and the registry can be updated late.</p><p><a class="btn" href="${searchLink({ status: 'LATE', sort: 'due' })}">See the ${num(overdue.length)} projects</a></p></div></section>`
       : ''
   }
 <section class="block"><h2>See it in 3 projects</h2><p class="muted lead">What the registry says, what the pictures show, and what neither can tell you.</p><ol class="stories">${D.pictures.stories.map(story).join('')}</ol></section>
@@ -48,7 +48,7 @@ function story(s, i, all) {
     record = [
       st(p)[0],
       pct(p) && `${pct(p)} reported`,
-      p.completed ? `completion recorded on ${day(p.completed)}` : p.due && `registry end date ${day(p.due)}`,
+      p.completed ? `completion recorded on ${day(p.completed)}` : p.due && `planned end date ${day(p.due)}`,
     ]
       .filter(Boolean)
       .join(', ');
@@ -98,7 +98,7 @@ function communityPage(x, kind) {
     [list.length, 'projects'],
     [fin.length, 'finished'],
     [act.length, 'active in the registry'],
-    [list.filter(late).length, 'active past the registry end date'],
+    [list.filter(late).length, 'active past the planned end date'],
   ]
     .map((s) => `<div class="card pad stat"><b>${s[0]}</b><p class="muted">${s[1]}</p></div>`)
     .join('')}</div></section>
@@ -106,7 +106,7 @@ function communityPage(x, kind) {
 ${G ? `<section class="block card pad" id="tl"><h2>Month by month from orbit</h2><p class="muted lead">Press play to watch ${x.com.plain ? 'the study site' : 'the area'} change.</p><div id="G"${x.com.plain ? ' style="max-width:820px;margin:auto"' : ''}></div></section>` : ''}
 ${A ? `<section class="block card pad" id="ra"><h2>What radar saw as buildings rose</h2><p class="muted lead">Radar satellites send a pulse and measure the echo. New structures usually make it stronger. This chart lines up ${A.n} finished apartment projects on their registry start date. Zero is each site's own average in the 12 months before.</p><div id="A"></div><p class="read">${esc(A.text)}</p></section>` : ''}
 <section class="block g2 grid" id="de"><div class="card pad"><h2>Developers</h2><p class="muted lead">Names as published on project pages.${unnamed ? ` ${many(unnamed, 'project has', 'projects have')} no published name.` : ''}</p>${names.length ? `<div class="scroll" style="max-height:420px" tabindex="0" role="region" aria-label="Developers"><table><thead><tr><th scope="col">Developer</th><th scope="col" class="n">Projects</th><th scope="col" class="n">Finished</th></tr></thead><tbody>${names.map(([k, a]) => `<tr><th scope="row"><a href="#/projects/${esc(x.slug)}?${esc(new URLSearchParams({ dev: k }))}">${esc(k)}</a></th><td class="n">${a.length}</td><td class="n">${a.filter((p) => p.status === 'FINISHED').length}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>
-<div class="card pad"><h2>Completions by year</h2><p class="muted lead">Finished projects by registry completion date. The others by registry end date, which is not a forecast.</p><div id="Y"></div></div></section></div>`;
+<div class="card pad"><h2>Completions by year</h2><p class="muted lead">Finished projects by registry completion date. The others by planned end date, which is not a forecast.</p><div id="Y"></div></div></section></div>`;
   const g = document.getElementById('G'),
     a = document.getElementById('A'),
     y = document.getElementById('Y');

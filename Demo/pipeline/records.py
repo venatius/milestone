@@ -72,7 +72,7 @@ def flags(r, taken):
     """What a reader should know about this DLD record. An end date is judged on the record's own date, not on today's file."""
     out = []
     if r['status'] == 'ACTIVE' and r['due'] and r['due'] < (r['seen'] or taken):
-        out.append(f'The registry end date passed before the {taken[:4]} snapshot, while the project was still active.')
+        out.append(f'The planned end date passed before the {taken[:4]} snapshot, while the project was still active.')
     if r['status'] == 'FINISHED' and r['percent'] is not None and r['percent'] < 99.5:
         out.append('The registry marks this project finished but reports less than 100% progress. Both values are shown as supplied.')
     return out

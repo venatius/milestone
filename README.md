@@ -6,7 +6,7 @@ Milestone gives off-plan buyers in Dubai a second opinion on construction progre
 
 ## Why it exists
 
-Off-plan buyers pay before a home is built, and mostly rely on what the developer tells them. The public record helps, but it is hard to read and can be out of date. In our DLD files, **247 of the 1,468 projects listed as active were already past their own registry end date**. That does not prove a delay, but it is worth a question. Milestone shows the record, the dated evidence and the questions to ask, and says what it cannot tell.
+Off-plan buyers pay before a home is built, and mostly rely on what the developer tells them. The public record helps, but it is hard to read and can be out of date. In our DLD files, **247 of the 1,468 projects listed as active were already past their own planned end date**. That does not prove a delay, but it is worth a question. Milestone shows the record, the dated evidence and the questions to ask, and says what it cannot tell.
 
 ## What the site has now
 
@@ -16,10 +16,10 @@ Off-plan buyers pay before a home is built, and mostly rely on what the develope
 - **A provisional construction stage** for placed projects. See how well it does below.
 - **Compare and watchlist**, saved only in your own browser.
 - **Nine areas with satellite data:** Al Furjan, Arjan, Business Bay, Dubai Creek Harbour, Jaddaf Waterfront, Jumeirah Garden City, Jumeirah Village Triangle, Majan and Palm Deira. Projects with a checked position get monthly radar and optical charts.
-- **Area timelines** with one Sentinel-2 image a month since 2016, where cloud allows.
+- **Area timelines** with one Sentinel-2 image a month since early 2016, where cloud allows.
 - **A data pipeline** that takes a new DLD file, updates every area, and stops if a check fails.
 
-Positions are points, not plot boundaries. 342 projects also have an outline, from OpenStreetMap or traced from dated satellite photos. It is not a legal boundary either. Projects whose position is not proven are listed without a pin. Progress is what DLD reports, not a satellite estimate. There is no completion forecast yet.
+Positions are points, not plot boundaries. 342 projects also have an outline, from OpenStreetMap or traced from dated satellite photos. It is not a legal boundary either. Projects we could not place are listed without a pin. 18 pins are approximate, and their pages say so. Progress is what DLD reports, not a satellite estimate. There is no completion forecast yet.
 
 ![A project page: what DLD says, the end date, what changed, and what satellites can add](Images/site-project.jpg)
 
@@ -29,7 +29,7 @@ Positions are points, not plot boundaries. 342 projects also have an outline, fr
 |---|---|---|
 | Positions | 441 of the 747 projects in the nine areas are on the map | The other 306 are listed without a pin. We do not guess |
 | Automatic positions, tested on Al Furjan | Middle error 5 m, largest 50 m, for 45 approved points | The rules were tuned there, so a person still looks at every new point |
-| Construction stage | 71 of 87 test photos right (82%). Always answering "visually complete" gets 67% | It found only 3 of 16 photos where a structure was still rising, so it is shown as provisional |
+| Construction stage | 71 of 87 test photos matched our own labels (82%). Always answering "cleared ground" gets 67% | It found only 3 of 16 photos where a structure was still rising, so it is shown as provisional |
 | Forecast | Not built | Nothing on the site predicts a date |
 
 The stage test used 10 projects the model had not seen. The labels have not been checked by a second person yet. Details: [stages](features/stages/README.md) and [positions](PROJECT-DATA-AUTOMATION.md#test-results).
@@ -96,7 +96,7 @@ pip install -r requirements.txt
 python -X utf8 Demo/run_tests.py
 ```
 
-This runs every test file, four at a time, in about two to three minutes. Tests of the page code need [Node](https://nodejs.org/) and are skipped without it. Some pipeline tests are skipped without the team's database. GitHub runs the same tests on every pull request, on Windows and Linux.
+This runs every test file, four at a time, in about two to four minutes. Tests of the page code need [Node](https://nodejs.org/) and are skipped without it. Some pipeline tests are skipped without the team's database. GitHub runs the same tests on every pull request, on Windows and Linux.
 
 ## Working on this project
 
@@ -113,6 +113,8 @@ The [Figma prototype](https://www.figma.com/design/E0cxJWhPE9fMSRJM2v79kf/MileSt
 - Sharp photos and map: Esri World Imagery Wayback, from Vantor (formerly Maxar and DigitalGlobe). See the [export terms](https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/imagery/wayback-export)
 - Position checks: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Overture Maps and public property pages
 
-This repository does not grant rights to third-party data.
+This repository does not grant rights to third-party data. No licence has been chosen for our own code yet, so please ask the team before reusing it.
+
+## Use of AI
 
 The prototype was developed by Team Origin with AI coding assistance. The team is responsible for checking data and interpretations.

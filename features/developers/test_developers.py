@@ -112,7 +112,7 @@ def bar(page):
 
 
 COLOURS = {'#17695a': 'finished', '#d97706': 'building', '#1c2b27': 'passed', '#6b7280': 'other'}
-SCOPE = "Only projects in our nine areas whose public page names this developer. This is not the developer's full record."
+SCOPE = "Only projects in the nine areas we mapped in full whose public page names this developer. This is not the developer's full record."
 def show(record): return words(draw([(record, record['project_numbers'][0])])[0])
 
 

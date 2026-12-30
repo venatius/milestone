@@ -75,7 +75,7 @@ class ProjectPage(unittest.TestCase):
         base = 'endDate({status: "ACTIVE", percent: 50, snap: "2026-11-01", due: "%s", completed: ""})'
         passed, ahead, same, none, done = self.ask(base % '2026-08-31', base % '2027-11-01', base % '2026-11-01', base % '',
                                                    'endDate({status: "FINISHED", snap: "2026-11-01", due: "2020-01-01", completed: "2020-01-31"})')
-        self.assertEqual(passed, ['31 Aug 2026 has passed', 'Registry end date was 31 Aug 2026. The project was still listed as under construction on 1 Nov 2026, about 2 months later.'])
+        self.assertEqual(passed, ['31 Aug 2026 has passed', 'Planned end date was 31 Aug 2026. The project was still listed as under construction on 1 Nov 2026, about 2 months later.'])
         self.assertEqual(ahead, ['1 Nov 2027', 'That was about 12 months after the DLD record of 1 Nov 2026.'])
         self.assertIn('same day', same[1]); self.assertEqual(none[0], 'No end date given'); self.assertIn('30 days earlier', done[1])
 
@@ -87,6 +87,11 @@ class ProjectPage(unittest.TestCase):
         q, short, overdue = self.ask(code, 'P.filter((p) => p.number && questions(p, changesOf(p)).length !== 3).length', 'questions(P.find(late), []).map((q) => q[1]).join(" ")')
         self.assertIn('completion certificate', q['FINISHED']); self.assertIn('building permit', q['NOT_STARTED']); self.assertIn('listed as pending', q['PENDING'])
         self.assertIn('approved consultant', overdue); self.assertEqual(short, 0)
+
+    def test_an_old_finished_building_gets_resale_questions(self):
+        code = "questions({number: 1, status: 'FINISHED', completed: '%s', snap: '2026-11-01'}, []).map((q) => q[0] + ' ' + q[1]).join(' ')"
+        old, new = self.ask(code % '2016-01-01', code % '2026-01-01')
+        self.assertIn('Ask the seller', old); self.assertNotIn('completion certificate', old); self.assertIn('completion certificate', new)
 
     def test_active_without_progress_is_asked_whether_work_started(self):
         code = 'questions({number: 1, status: "ACTIVE", percent: %s, snap: "2026-11-01", due: "2028-01-01"}, []).map((q) => q[1]).join(" ")'

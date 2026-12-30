@@ -18,7 +18,7 @@ const FIRST_EXPORT = Object.values(DB.changes)
   .flat()
   .reduce((d, c) => (c[0] < d ? c[0] : d), DB.snapshot || D.snapshot);
 
-/* The registry end date beside the date of the record. Facts only: a date that passed is stated, never explained. */
+/* The planned end date beside the date of the record. Facts only: a date that passed is stated, never explained. */
 function endDate(p) {
   const rec = recordDate(p);
   if (p.completed) {
@@ -26,17 +26,17 @@ function endDate(p) {
     return [
       'Completed ' + day(p.completed),
       'This is the completion date in the DLD record.' +
-        (gap ? ` The registry end date was ${day(p.due)}, ${lasting(Math.abs(gap))} ${gap > 0 ? 'earlier' : 'later'}.` : ''),
+        (gap ? ` The planned end date was ${day(p.due)}, ${lasting(Math.abs(gap))} ${gap > 0 ? 'earlier' : 'later'}.` : ''),
     ];
   }
   if (p.status === 'FINISHED')
-    return ['No completion date', `DLD lists the project as finished${p.due ? `. Its registry end date is ${day(p.due)}` : ''}.`];
+    return ['No completion date', `DLD lists the project as finished${p.due ? `. Its planned end date is ${day(p.due)}` : ''}.`];
   if (!p.due) return ['No end date given', 'The DLD record has no end date for this project.'];
   const left = daysBetween(rec, p.due);
   if (late(p))
     return [
       `${day(p.due)} has passed`,
-      `Registry end date was ${day(p.due)}. The project was still listed as ${inText(p)} on ${day(rec)}, ${lasting(-left)} later.`,
+      `Planned end date was ${day(p.due)}. The project was still listed as ${inText(p)} on ${day(rec)}, ${lasting(-left)} later.`,
     ];
   if (left < 0)
     return [day(p.due), `This date was ${lasting(-left)} before the DLD record of ${day(rec)}, which lists the project as ${inText(p)}.`];
@@ -48,7 +48,7 @@ const FIELD = {
   'new project': 'First seen',
   status: 'Status',
   percent: 'Reported progress',
-  due: 'Registry end date',
+  due: 'Planned end date',
   start: 'Start date',
   completed: 'Completion date',
 };
@@ -80,7 +80,6 @@ const changesOf = (p) => {
   const order = Object.keys(FIELD);
   return [...(DB.changes[p.number] || [])].sort((a, b) => b[1].localeCompare(a[1]) || order.indexOf(a[2]) - order.indexOf(b[2]));
 };
-/* When the alerts card below tells the end date and status changes, they are not repeated here. */
 function changeSummary(p, log, alerts) {
   if (!p.number) return ['No DLD record', 'No single DLD project is matched to this site.'];
   if (!log.length) {
@@ -88,15 +87,20 @@ function changeSummary(p, log, alerts) {
       ? ['No change', `Status, progress and dates were the same in the DLD files of ${day(FIRST_EXPORT)} and ${day(recordDate(p))}.`]
       : ['Nothing to compare', 'We have only one DLD file with this project.'];
   }
+  const last = log.find((c) => c[2] === 'status'),
+    since =
+      p.status === 'ACTIVE' && last && last[4] === 'NOT_STARTED'
+        ? " DLD's newest file lists it as active. That file has no “Not started” status, so we do not count this as a change."
+        : '';
   const [from, to] = log[0],
     now = log.filter((c) => c[1] === to).map(changed),
     told = alerts.some((a) => a.change !== 'end date passed'),
-    listed = told ? now.filter((c) => !['due', 'status'].includes(c.field)) : now;
+    listed = now;
   if (now[0].field === 'new project')
     return ['New in the DLD file', `It is in the file of ${day(to)} and was not in the file of ${day(from)}.`];
   return [
     many(now.length, 'change'),
-    `<ul>${listed.map((c) => `<li>${c.name}: ${c.before} → <b>${c.after}</b>${c.gap && c.field !== 'percent' ? ` (${c.gap})` : ''}</li>`).join('')}</ul>${told ? '<button class="link" data-go="al">The rest is under Worth checking</button>. ' : ''}Between the DLD files of ${day(from)} and ${day(to)}.`,
+    `<ul>${listed.map((c) => `<li>${c.name}: ${c.before} → <b>${c.after}</b>${c.gap && c.field !== 'percent' ? ` (${c.gap})` : ''}</li>`).join('')}</ul>${told ? '<button class="link" data-go="al">More under Worth checking</button>. ' : ''}Between the DLD files of ${day(from)} and ${day(to)}.${since}`,
   ];
 }
 
@@ -109,6 +113,13 @@ function questions(p, log) {
     dev = (t) => ['Ask the developer', t],
     dld = (t) => ['Ask DLD', t];
   if (!p.number) return [dld('Which DLD project number covers this site?')];
+  /* Two years after completion, the handover questions no longer fit. */
+  if (p.status === 'FINISHED' && p.completed && Date.parse(recordDate(p)) - Date.parse(p.completed) > 2 * 365 * 864e5)
+    return [
+      ['Ask the seller', 'Can I see the title deed, and does it name you as the owner?'],
+      ['Ask the seller', 'What are the yearly service charges, and are any unpaid?'],
+      dld(`Is ${it} still listed as finished, and are there any restrictions on this home?`),
+    ];
   if (p.status === 'FINISHED')
     return [
       dev("Can I see the building's completion certificate?"),
@@ -117,7 +128,7 @@ function questions(p, log) {
     ];
   if (late(p))
     return [
-      dev(`The registry end date was ${day(p.due)}. What is the completion date now, and can you confirm it in writing?`),
+      dev(`The planned end date was ${day(p.due)}. What is the completion date now, and can you confirm it in writing?`),
       dev(LETTER),
       dld(`Has a new end date been filed for ${it}?`),
     ];
@@ -180,7 +191,7 @@ function glance(p, log, alerts = []) {
       : [stat(p), 'No DLD record is matched to this site.'],
     tile = (title, [answer, text], cls = '') =>
       `<div class="fact-card${cls}"><h3>${title}</h3><p class="answer">${answer}</p><div class="muted">${text}</div></div>`;
-  return `<div class="fact-cards">${tile('What DLD says', said)}${p.number ? tile(p.completed || p.status === 'FINISHED' ? 'Completion' : 'Registry end date', endDate(p), late(p) ? ' passed' : '') : ''}${tile('What changed at DLD', changeSummary(p, log, alerts))}${tile('What satellites can add', satellites(p))}</div>
+  return `<div class="fact-cards">${tile('What DLD says', said)}${p.number ? tile(p.completed || p.status === 'FINISHED' ? 'Completion' : 'Planned end date', endDate(p), late(p) ? ' passed' : '') : ''}${tile('What changed at DLD', changeSummary(p, log, alerts))}${tile('What satellites can add', satellites(p))}</div>
 <div class="asks"><div><h3>What to ask next</h3><ol>${questions(p, log)
     .map(([who, text]) => `<li><b>${who}:</b> ${text}</li>`)
     .join(
@@ -211,7 +222,7 @@ function record(p) {
     fact('Status', st(p)[0]),
     fact('Reported progress', pct(p) || 'Not given'),
     fact('Start date', day(p.start)),
-    fact('Registry end date', day(p.due)),
+    fact('Planned end date', day(p.due)),
     fact('Completion date', p.completed ? day(p.completed) : null),
     fact('Units', p.units ? num(p.units) : null),
     fact('Villas or plots', p.villas ? num(p.villas) : null),

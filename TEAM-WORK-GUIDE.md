@@ -128,7 +128,7 @@ Share a small example file with 5 projects in your first week. Then others can b
 
 **Aayush, developers and alerts**
 1. Group the developer names. DLD has 369 names. 112 are in Arabic, and those cover most projects. 239 names have only one project, and some may belong to the same company. Group two names only with a source that proves it.
-2. Count finished and active projects, and end dates that moved, for each developer. **Do not show an "on time" score from completion dates.** In 1,124 of 1,684 finished projects, the completion date is exactly the same as the end date, so it proves nothing. Use the `due` changes in `Data/dubai-registry.json` instead. They start in June 2026 and show later end dates for only 71 projects, so write `null` where there is no history.
+2. Count finished and active projects, and end dates that moved, for each developer. **Do not show an "on time" score from completion dates.** In 1,119 of 1,684 finished projects, the completion date is exactly the same as the end date, so it proves nothing. Use the `due` changes in `Data/dubai-registry.json` instead. They start in June 2026 and show later end dates for only 71 projects, so write `null` where there is no history.
 3. Make alerts from the change history in `Data/dubai-registry.json`, such as "end date moved 9 months".
 4. Choose one news source and check that its terms allow our use.
 5. Later, if there is time: news sentiment and price trends.

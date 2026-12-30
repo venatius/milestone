@@ -116,11 +116,11 @@ function whenNear(el, run, margin = '400px') {
 function card(p) {
   const about = [KN[p.kind] || p.kind, p.developer, p.area].filter(Boolean).join(' · '),
     when = late(p)
-      ? `Registry end date ${day(p.due)}, still listed as active on ${day(p.snap || D.snapshot)}`
+      ? `Planned end date ${day(p.due)}, still listed as active on ${day(p.snap || D.snapshot)}`
       : p.completed
         ? `Completed ${day(p.completed)}`
         : p.due
-          ? `Registry end date ${day(p.due)}`
+          ? `Planned end date ${day(p.due)}`
           : '';
   return `<article class="card hit">${p.thumb == null || !PHOTOS ? '' : `<div class="pic" style="${smallThumb(p)}"></div>`}<div class="in"><h3><a href="#/project/${esc(p.id)}">${esc(p.name)}</a></h3><p class="muted">${esc(about)}</p><p class="foot">${stat(p)}${pct(p) ? `<span class="muted">${pct(p)} reported</span>` : ''}</p>${when ? `<p class="muted">${when}</p>` : ''}</div>${mark(p)}</article>`;
 }

@@ -855,6 +855,7 @@ th[aria-sort='descending'] button:after {
   content: ' \2193';
 }
 th button {
+  min-height: 24px;
   border: 0;
   background: none;
   padding: 0;

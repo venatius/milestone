@@ -32,7 +32,7 @@ Python 3.11+. `pip install -r requirements.txt` covers the pipeline and tests.
 ```sh
 python -X utf8 Demo/build_site.py --no-photos     # Data/ + Demo/site/ -> demo.html and demo-dubai.js (both gitignored)
 python -X utf8 serve.py                           # http://127.0.0.1:4861/demo.html and /update
-python -X utf8 Demo/run_tests.py                  # every test, 2 to 3 minutes. Add a word such as stages to run fewer
+python -X utf8 Demo/run_tests.py                  # every test, 2 to 4 minutes. Add a word such as stages to run fewer
 python -X utf8 Demo/make_covers.py                # after new photos or area data, before the build
 python -X utf8 Demo/run_pipeline.py --no-publish  # needs a DLD export, the database and the photo files from the team
 ```

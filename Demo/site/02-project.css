@@ -329,7 +329,7 @@ details h3 {
 @media (max-width: 620px) {
   /* The section menu takes the place of the site header while reading, so that only one bar covers the page. */
   body:has(.project .fact-cards) header {
-    position: static;
+    position: relative; /* not static, so the open menu stays above the section menu */
   }
   body:has(.project) .subnav {
     position: sticky;

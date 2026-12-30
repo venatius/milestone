@@ -299,8 +299,8 @@ class ProjectPage(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node'), 'needs Node')
     def test_what_the_page_says(self):
-        def show(*rows, match='good', status='FINISHED', completed=''):
-            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{json.dumps(dict(match=match, status=status, completed=completed))},tools)}};{self.CODE};console.log(box.innerHTML)"""
+        def show(*rows, match='good', status='FINISHED', completed='', percent=None):
+            code = f"""const box={{}},tools={{esc:t=>String(t).replace(/</g,'&lt;'),day:d=>'DAY '+d}};const milestone={{show:(n,f)=>f(box,{json.dumps(rows)},{json.dumps(dict(match=match, status=status, completed=completed, percent=percent))},tools)}};{self.CODE};console.log(box.innerHTML)"""
             r = subprocess.run(['node', '-'], input=code, capture_output=True, text=True, encoding='utf-8'); self.assertEqual(r.returncode, 0, r.stderr); return r.stdout
         row = lambda stage, date, score: dict(number=1, stage=stage, photo_date=date, confidence=score)   # FAKE records
         may, active, back = 'This building may still be under construction. In our small test, 6 of the 17 photos', 'DLD still lists this project as active.', 'The suggested stages go backwards, so at least one of them may be wrong.'
@@ -311,6 +311,8 @@ class ProjectPage(unittest.TestCase):
         self.assertEqual(warned('visually complete', None, 'unsure', 'cleared ground'), [False, False, True]); self.assertEqual(warned('visually complete', 'cleared ground', 'visually complete', status='ACTIVE'), [True]*3)
         lead = lambda stage, status: re.search('<b>(.*?)</b>', show(row(stage, '2025-01-01', .6), status=status))[1]
         self.assertEqual([lead('visually complete', 'ACTIVE'), lead('visually complete', 'FINISHED'), lead('structure rising', 'ACTIVE')], ['The model and DLD disagree', 'Visually complete', 'Structure rising'])
+        nought = lambda stage, percent: 'DLD reports 0% progress.' in show(row(stage, '2025-01-01', .6), status='ACTIVE', percent=percent)
+        self.assertEqual([nought('structure rising', 0), nought('structure rising', 5), nought('cleared ground', 0)], [True, False, False])
         early, before = 'DLD lists this project as finished, but the model suggests an earlier stage. The suggested stage may be wrong.', 'DLD lists this project as finished, but the latest photo is from before its completion date.'
         def finished(stage, completed, status='FINISHED'):
             text = show(row('cleared ground', '2020-01-01', .6), row(stage, '2025-01-01', None if stage is None else .6), status=status, completed=completed); return [early in text, before in text]
