@@ -34,8 +34,9 @@ function compare(a, b) {
       status = box.closest('.card').querySelector('[role="status"]');
     box.oninput = () => {
       const q = box.value.trim(),
-        all = q ? search(P, { q }).list.filter((p) => !shown.includes(p)) : [];
-      status.textContent = q ? many(all.length, 'project') + ' found' : '';
+        found = q ? search(P, { q }).list : [],
+        all = found.filter((p) => !shown.includes(p));
+      status.textContent = q ? many(all.length, all.length < found.length ? 'other project' : 'project') + ' found' : '';
       list.innerHTML = q
         ? all
             .slice(0, 6)
@@ -43,7 +44,7 @@ function compare(a, b) {
               (p) =>
                 `<li><a href="${address(side, p.id)}"><b>${esc(p.name)}</b> <span class="muted">${esc(p.area)}${p.number ? ' · ' + p.number : ''}</span></a></li>`,
             )
-            .join('') || '<li class="muted">No project matches.</li>'
+            .join('') || `<li class="muted">${found.length ? 'Already in this comparison.' : 'No project matches.'}</li>`
         : '';
     };
   });

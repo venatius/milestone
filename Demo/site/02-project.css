@@ -294,6 +294,21 @@ details h3 {
 .versus th {
   overflow-wrap: anywhere;
 }
+@media (max-width: 400px) {
+  .project .versus td,
+  .project .versus th {
+    padding-inline: 3px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .versus thead td {
+    width: 27%;
+  }
+  .versus .st {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
 
 /* The section menu */
 [data-part] {
