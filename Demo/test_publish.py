@@ -13,10 +13,13 @@ from unittest import mock
 
 from PIL import Image
 
-import run_pipeline as pipe
+import fetch_site_frames as photos
+import locate_projects as locator
+import run_pipeline
 import safe_files
+from pipeline import checks, common, intake, locate, photo_sheets, publish, records, satellite
 
-SITE = (pipe.PROJECT/'demo.html').is_file() and pipe.DB.is_file()   # both stay out of the shared repo
+SITE = (common.PROJECT/'demo.html').is_file() and common.DB.is_file()   # both stay out of the shared repo
 
 
 class Files(unittest.TestCase):
@@ -80,13 +83,13 @@ class Records(unittest.TestCase):
         box = tempfile.TemporaryDirectory()
         self.addCleanup(box.cleanup)
         self.dir = Path(box.name)
-        change = mock.patch.object(pipe, 'DATA', self.dir)
+        change = mock.patch.object(common, 'DATA', self.dir)
         change.start()
         self.addCleanup(change.stop)
 
     def make(self, *rows, com=COM, **places):
         pos = {r['number']: spot(r['number']) for r in rows} | {int(k[1:]): v for k, v in places.items()}
-        return {p['number']: p for p in pipe.records(com, rows, {}, pos, '2026-02-01')}
+        return {p['number']: p for p in records.records(com, rows, {}, pos, '2026-02-01')}
 
     def test_every_dld_value_lands_in_its_own_field(self):
         p = self.make(row(1, completed='2026-01-05'))[1]
@@ -149,9 +152,12 @@ class WholeRun(unittest.TestCase):
         self.points = {n: [55.2+n/1000, 25.1] for n in range(1, 9)}
         self.export()
         found = lambda *a: ({n: dict(point=p, level='verified', reason='', fam=None, osm=None, developer='Dev') for n, p in self.points.items()}, None)
-        for where, change in ((pipe, dict(PROJECT=self.dir, DATA=data, SAT=self.sat, DB=data/'milestone.db', REVIEW=data/'position-review.csv', CONFIG=data/'pipeline-communities.json', BUILDER=self.dir/'build.py',
-                                          refresh_places=lambda *a: None, esri_releases=lambda *a: {}, fetch_satellite=lambda run, com, box, *a: (None, box), measure=self.measure, fetch_photos=self.photos,
-                                          check_script=lambda *a: None)), (pipe.locator, dict(locate=found))):
+        files = dict(PROJECT=self.dir, DATA=data, SAT=self.sat, DB=data/'milestone.db', REVIEW=data/'position-review.csv',
+                     CONFIG=data/'pipeline-communities.json')
+        for where, change in ((common, files), (publish, dict(BUILDER=self.dir/'build.py')), (checks, dict(check_script=lambda *a: None)),
+                              (locate, dict(refresh_places=lambda *a: None)), (locator, dict(locate=found)),
+                              (satellite, dict(fetch_satellite=lambda run, com, box, *a: (None, box), measure=self.measure)),
+                              (photo_sheets, dict(esri_releases=lambda *a: {}, fetch_photos=self.photos))):
             for name, value in change.items():
                 patch = mock.patch.object(where, name, value)
                 patch.start()
@@ -171,13 +177,13 @@ class WholeRun(unittest.TestCase):
         out = {}
         for k in sites:
             for kind in ('hr', 'cl'):
-                Image.new('RGB', (512, 512), 'gray').save(pipe.photos.SAT/f'ms-{kind}-{k}.jpg')
+                Image.new('RGB', (512, 512), 'gray').save(photos.SAT/f'ms-{kind}-{k}.jpg')
             out[k] = dict(file=f'ms-hr-{k}.jpg', columns=1, span=300, dates=[dict(date='2026-01-01')], close=dict(file=f'ms-cl-{k}.jpg', span=170))
         return dict(sites=out)
 
     def go(self, *args):
         with mock.patch('sys.argv', ['x', '--cache', str(self.cache), '--together', '1', *args]):
-            code = pipe.main()
+            code = run_pipeline.main()
         with contextlib.closing(sqlite3.connect(self.data/'milestone.db')) as db:
             self.result = db.execute('select result from runs order by rowid desc limit 1').fetchone()[0]
         return code
@@ -188,7 +194,7 @@ class WholeRun(unittest.TestCase):
         return {f.name: f.read_bytes() for f in files if f.is_file()}
 
     def code(self):
-        return pipe.sheet_code(pipe.shown_places(self.cache/'waiting', 't'))
+        return checks.sheet_code(checks.shown_places(self.cache/'waiting', 't'))
 
     def test_nothing_new_is_published_before_a_person_looked(self):
         before = self.published()
@@ -265,12 +271,12 @@ class Page(unittest.TestCase):
     """Damage a copy of the built page and confirm the last check catches it."""
     def setUp(self):
         self.box = tempfile.TemporaryDirectory()
-        self.live = pipe.PROJECT/'demo.html'
-        self.data = pipe.page_data(self.live.read_text(encoding='utf-8'))
-        text = (pipe.PROJECT/'demo-dubai.js').read_text(encoding='utf-8')
+        self.live = common.PROJECT/'demo.html'
+        self.data = checks.page_data(self.live.read_text(encoding='utf-8'))
+        text = (common.PROJECT/'demo-dubai.js').read_text(encoding='utf-8')
         self.dubai = json.loads(text[text.index('{'):].rstrip().rstrip(';'))
         self.slugs = {'arjan'}   # as if only Arjan had been updated on this run
-        self.db = pipe.database()
+        self.db = intake.database()
         self.taken = self.dubai['snapshot']
         self.mine = [p for p in self.data['projects'] if p.get('community') == 'arjan']
 
@@ -283,10 +289,10 @@ class Page(unittest.TestCase):
         new = Path(self.box.name)/'new.html'
         new.with_name('demo-dubai.js').write_text('window.DUBAI='+json.dumps(self.dubai)+';\n', encoding='utf-8')
         new.write_text('<script id="evidence" type="application/json">'+json.dumps(self.data)+'</script>', encoding='utf-8')
-        pipe.check_page(pipe.Run(), new, self.live, self.db, self.taken, self.slugs)
+        checks.check_page(common.Run(), new, self.live, self.db, self.taken, self.slugs)
 
     def stops(self):
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.verify()
 
     def test_the_real_page_passes(self):
@@ -330,8 +336,8 @@ class Page(unittest.TestCase):
     def test_broken_script_stops(self):
         page = Path(self.box.name)/'broken.html'
         page.write_text("<script>const a='it's broken'</script>", encoding='utf-8')
-        with self.assertRaises(pipe.Stop):
-            pipe.check_script(pipe.Run(), page)
+        with self.assertRaises(common.Stop):
+            checks.check_script(common.Run(), page)
 
     def test_change_in_another_community_stops(self):
         next(p for p in self.data['projects'] if p['id'] == 'af-2395')['point'] = [55.2, 25.1]
@@ -339,8 +345,8 @@ class Page(unittest.TestCase):
 
     @unittest.skipUnless(SITE, 'needs the local site and database')
     def test_only_the_chosen_areas_images_are_copied(self):
-        data = pipe.page_data((pipe.PROJECT/'demo.html').read_text(encoding='utf-8'))
-        one, two, everything = pipe.page_files(data, {'arjan'}), pipe.page_files(data, {'furjan'}), pipe.page_files(data)
+        data = checks.page_data((common.PROJECT/'demo.html').read_text(encoding='utf-8'))
+        one, two, everything = checks.page_files(data, {'arjan'}), checks.page_files(data, {'furjan'}), checks.page_files(data)
         self.assertTrue(one and two and one | two < everything)
         self.assertFalse(one & two)
 

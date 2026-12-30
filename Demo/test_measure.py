@@ -12,8 +12,8 @@ from unittest import mock
 import numpy as np
 
 import photo_strips as strips
-import run_pipeline as pipe
 import sample_monthly_sites as sampler
+from pipeline import areas, common, photo_sheets, satellite
 
 BOX = [55.10, 25.00, 55.11, 25.01]   # about one kilometre: 100 by 110 squares of 10 metres
 SITE = (55.1073, 25.0078)            # in the north-east, so a picture that is upside down or mirrored misses it
@@ -91,11 +91,11 @@ class Download(unittest.TestCase):
             for kind in ('s1', 's2'):
                 for m in months:
                     (raw/f't-{kind}-{m}.json').write_text(json.dumps(dict(scene=m, month=m, date=date(m), orbit=orbit(m) if kind == 's1' else 1)), encoding='utf-8')
-            with mock.patch.object(pipe.subprocess, 'run', return_value=mock.Mock(returncode=0, stderr='')):
-                pipe.fetch_satellite(pipe.Run(), dict(name='T', slug='t'), BOX, self.MONTHS, Path(box))
+            with mock.patch.object(satellite.subprocess, 'run', return_value=mock.Mock(returncode=0, stderr='')):
+                satellite.fetch_satellite(common.Run(), dict(name='T', slug='t'), BOX, self.MONTHS, Path(box))
 
     def stops(self, word, **change):
-        with self.assertRaises(pipe.Stop) as why:
+        with self.assertRaises(common.Stop) as why:
             self.run_with(**change)
         self.assertIn(word, str(why.exception))
 
@@ -115,7 +115,7 @@ def fake_satellite(run, com, box, months, cache, share):
 class Shadow(unittest.TestCase):
     def test_only_the_impossible_month_is_left_empty(self):
         sites = {'a': {'optical': [[.2, .1, .3], [2.1, .4, .1], None, [-1, 1, .2]]}, 'b': {'optical': [[.5, 0, .2]]}}
-        self.assertEqual(pipe.drop_shadow(sites), {'a': 1})
+        self.assertEqual(satellite.drop_shadow(sites), {'a': 1})
         self.assertEqual(sites['a']['optical'], [[.2, .1, .3], None, None, [-1, 1, .2]])
 
 
@@ -123,36 +123,36 @@ class Together(unittest.TestCase):
     """Several areas at once: a failure in one must stop the run, and no area may lose its answer."""
     def setUp(self):
         self.box = tempfile.TemporaryDirectory()
-        self.was = pipe.fetch_satellite, pipe.measure, pipe.fetch_photos
-        pipe.fetch_satellite = fake_satellite
-        pipe.measure = lambda run, com, *a: {'sites': com['slug']}
-        pipe.fetch_photos = lambda run, com, *a: {'photo': com['slug']}
+        self.was = satellite.fetch_satellite, satellite.measure, photo_sheets.fetch_photos
+        satellite.fetch_satellite = fake_satellite
+        satellite.measure = lambda run, com, *a: {'sites': com['slug']}
+        photo_sheets.fetch_photos = lambda run, com, *a: {'photo': com['slug']}
 
     def tearDown(self):
-        pipe.fetch_satellite, pipe.measure, pipe.fetch_photos = self.was
+        satellite.fetch_satellite, satellite.measure, photo_sheets.fetch_photos = self.was
         self.box.cleanup()
 
     def jobs(self, run, *slugs):
         return [(dict(slug=s, name=s.title()), {}, {}, [], [], [], Path(self.box.name), {}, 5, run.started, False) for s in slugs]
 
     def test_every_area_gets_its_own_answer(self):
-        run = pipe.Run()
-        done = pipe.all_areas(run, self.jobs(run, 'one', 'two'), 1, Path(self.box.name))
+        run = common.Run()
+        done = areas.all_areas(run, self.jobs(run, 'one', 'two'), 1, Path(self.box.name))
         self.assertEqual({k: v['pics']['photo'] for k, v in done.items()}, {'one': 'one', 'two': 'two'})
         self.assertEqual([c[0] for c in run.checks], ['satellite, One', 'satellite, Two'])
 
     def test_one_failed_or_broken_area_stops_the_run(self):
         for slugs in (('one', 'bad'), ('crash', 'one')):
-            with self.assertRaises(pipe.Stop):
-                pipe.all_areas(pipe.Run(), self.jobs(pipe.Run(), *slugs), 1, Path(self.box.name))
+            with self.assertRaises(common.Stop):
+                areas.all_areas(common.Run(), self.jobs(common.Run(), *slugs), 1, Path(self.box.name))
 
     def test_separate_processes_share_one_limit_and_report_a_failure(self):
         """Real processes. The areas have no usable data, so both must come back as failed, not hang or vanish."""
-        pipe.fetch_satellite, pipe.measure, pipe.fetch_photos = self.was
-        run = pipe.Run()
+        satellite.fetch_satellite, satellite.measure, photo_sheets.fetch_photos = self.was
+        run = common.Run()
         jobs = [(j[0], *j[1:3], None, *j[4:]) for j in self.jobs(run, 'one', 'two')]
-        with self.assertRaises(pipe.Stop) as why:
-            pipe.all_areas(run, jobs, 2, Path(self.box.name))
+        with self.assertRaises(common.Stop) as why:
+            areas.all_areas(run, jobs, 2, Path(self.box.name))
         self.assertIn('One', str(why.exception))
         self.assertIn('Two', str(why.exception))
 

@@ -15,9 +15,10 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import run_pipeline as pipe
+import run_pipeline
 import serve
 import update_server as up
+from pipeline import intake
 
 HEAD = 'PROJECT_NUMBER,PROJECT_EN,PROJECT_STATUS,PERCENT_COMPLETED,START_DATE,END_DATE,COMPLETION_DATE,MASTER_PROJECT_EN,AREA_EN'
 GOOD = HEAD+'\n1,One,ACTIVE,10,2026-01-01,2027-01-01,,Testville,Area\n'
@@ -51,7 +52,7 @@ class Page(unittest.TestCase):
         self.dir = Path(self.box.name)
         (self.dir/'Data').mkdir()
         (self.dir/'Data'/'pipeline-communities.json').write_text('[{"slug":"t","name":"Testville","master":"Testville","prefix":"t"},{"slug":"o","name":"Otherville","master":"Otherville","prefix":"o"}]')
-        pipe.database(self.dir/'Data'/'milestone.db').close()
+        intake.database(self.dir/'Data'/'milestone.db').close()
         (self.dir/'fake.py').write_text(FAKE % self.dir, encoding='utf-8')
         self.old, up.UPDATER = up.UPDATER, up.Updater(self.dir, self.dir/'cache', self.dir/'fake.py')
         (self.dir/'cache').mkdir()
@@ -210,7 +211,7 @@ class Page(unittest.TestCase):
         sys.argv = ['x', '--cache', str(self.dir/'cache')]
         try:
             with self.assertRaises(SystemExit) as why:
-                pipe.main()
+                run_pipeline.main()
             self.assertIn('already running', str(why.exception))
         finally:
             sys.argv = was

@@ -8,10 +8,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import run_pipeline as pipe
 
 HEAD = ['project_number', 'project_id', 'project_name', 'project_status', 'percent_completed', 'project_start_date', 'project_end_date',
         'completion_date', 'master_project_en', 'area_name_en', 'no_of_units', 'no_of_villas', 'load_timestamp']
+from pipeline import common, intake
 
 
 def rows(n=100, day='2026-01-01', **change):
@@ -24,7 +24,7 @@ class Intake(unittest.TestCase):
     def setUp(self):
         self.box = tempfile.TemporaryDirectory()
         self.dir = Path(self.box.name)
-        self.db = pipe.database(self.dir/'t.db')
+        self.db = intake.database(self.dir/'t.db')
 
     def tearDown(self):
         self.db.close()
@@ -36,7 +36,7 @@ class Intake(unittest.TestCase):
             w = csv.DictWriter(h, head, extrasaction='ignore')
             w.writeheader()
             w.writerows(data)
-        return pipe.intake(pipe.Run(), self.db, path)
+        return intake.intake(common.Run(), self.db, path)
 
     def test_good_file_is_saved_and_changes_are_logged(self):
         self.load(rows())
@@ -50,21 +50,21 @@ class Intake(unittest.TestCase):
         self.assertEqual([tuple(r) for r in self.db.execute('select taken, field, old, new from changes')], [('2026-01-08', 'status', 'ACTIVE', 'FINISHED')])
 
     def test_missing_column_stops(self):
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.load(rows(), [h for h in HEAD if h != 'project_end_date'])
 
     def test_half_a_file_stops(self):
         self.load(rows())
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.load(rows(50, '2026-01-08'))
         self.assertEqual(self.db.execute('select count(*) from snapshots').fetchone()[0], 1)
 
     def test_repeated_project_stops(self):
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.load(rows(project_number=2))
 
     def test_impossible_progress_stops(self):
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.load(rows(percent_completed='400'))
 
     def test_dld_page_layout_is_read_too(self):
@@ -108,7 +108,7 @@ class Intake(unittest.TestCase):
         self.load(page, head, 'projects-2026-02-01.csv')
         self.assertEqual(self.db.execute("select seen, count(*) from projects where taken='2026-02-01' group by seen order by seen").fetchall()[0][1], 100)
         self.assertEqual([tuple(r) for r in self.db.execute('select number, field, new from changes')], [(150, 'percent', '55.0')])
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.load(page[:50], head, 'projects-2026-03-01.csv')
 
     # ------------------------------------------------------------ broken rows and dates
@@ -119,8 +119,8 @@ class Intake(unittest.TestCase):
         text += [page_row(i) for i in range(1, n+1) if not any(str(line).startswith(f'"{i}",') for line in lines)]
         path = self.dir/f'projects-{day}.csv'
         path.write_text('\n'.join([*text, *lines])+'\n', encoding='utf-8')
-        run = pipe.Run()
-        pipe.intake(run, self.db, path)
+        run = common.Run()
+        intake.intake(run, self.db, path)
         return {c[1]: (c[2], c[3]) for c in run.checks}
 
     def record(self, number, taken='2026-02-01'):
@@ -156,7 +156,7 @@ class Intake(unittest.TestCase):
         self.assertEqual(self.db.execute('select count(*) from changes').fetchone()[0], 0)
 
     def test_many_broken_rows_stop(self):
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.page(*[page_row(i, units='Dubai') for i in range(1, 6)])
 
     def test_an_area_never_seen_before_is_reported(self):
@@ -166,9 +166,9 @@ class Intake(unittest.TestCase):
 
     def test_impossible_dates_stop(self):
         for change in ({'project_end_date': '2026-13-45'}, {'project_end_date': '01/12/2027'}, {'day': '01/12/2026'}, {'day': '2099-01-01'}, {'day': '2026-02-30'}):
-            with self.assertRaises(pipe.Stop, msg=change):
+            with self.assertRaises(common.Stop, msg=change):
                 self.load(rows(**change))
-        with self.assertRaises(pipe.Stop) as why:   # the web page's file has no date inside
+        with self.assertRaises(common.Stop) as why:   # the web page's file has no date inside
             self.load([dict(zip(PAGE, [1]))], PAGE, 'download.csv')
         self.assertIn('Put the day', str(why.exception))
 
@@ -179,17 +179,17 @@ class Intake(unittest.TestCase):
     def test_more_than_two_in_a_hundred_missing_projects_stop(self):
         self.load(rows())
         self.load(rows(99, '2026-01-08'))
-        with self.assertRaises(pipe.Stop):
+        with self.assertRaises(common.Stop):
             self.load(rows(96, '2026-01-09'))
 
     def test_a_failure_while_comparing_saves_nothing(self):
         self.load(rows())
-        was, pipe.compare = pipe.compare, lambda *a: 1/0
+        was, intake.compare = intake.compare, lambda *a: 1/0
         try:
             with self.assertRaises(ZeroDivisionError):
                 self.load(rows(day='2026-01-08'))
         finally:
-            pipe.compare = was
+            intake.compare = was
         self.assertEqual(self.db.execute('select (select count(*) from snapshots), (select count(*) from projects)').fetchone()[:], (1, 100))
 
     # ------------------------------------------------------------ status

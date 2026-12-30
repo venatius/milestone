@@ -10,16 +10,16 @@ from pathlib import Path
 from unittest import mock
 
 import locate_projects as locator
-import run_pipeline as pipe
+from pipeline import checks, common, intake, locate
 
-HAVE = pipe.DB.is_file() and (Path.home()/'.milestone-cache').is_dir()   # both stay on the team's own computers
+HAVE = common.DB.is_file() and (Path.home()/'.milestone-cache').is_dir()   # both stay on the team's own computers
 
 
 class Gate(unittest.TestCase):
     """A person's look may cover only what that person could see."""
     def setUp(self):
         self.box = tempfile.TemporaryDirectory()
-        self.db = pipe.database(Path(self.box.name)/'t.db')
+        self.db = intake.database(Path(self.box.name)/'t.db')
         with self.db as db:
             db.execute("insert into snapshots values('2026-01-01','a.csv',4,'')")
             for n, area in ((1, 'One'), (2, 'One'), (3, 'Two')):
@@ -34,7 +34,7 @@ class Gate(unittest.TestCase):
         with self.db as db:
             for n, master, area in ((11, '', 'Business Bay'), (12, None, 'Business Bay'), (13, 'Other', 'Business Bay'), (14, 'Business Bay', 'Elsewhere')):
                 db.execute("insert into projects(number,master,area,taken) values(?,?,?,'2026-01-01')", (n, master, area))
-        got = self.db.execute(f"select number from projects p where {pipe.COMMUNITY}='Business Bay' order by number").fetchall()
+        got = self.db.execute(f"select number from projects p where {locate.COMMUNITY}='Business Bay' order by number").fetchall()
         self.assertEqual([r[0] for r in got], [11, 12, 14])
 
     def looked(self):
@@ -49,7 +49,7 @@ class Gate(unittest.TestCase):
         (Path(self.box.name)/'images'/'a.jpg').write_bytes(b'x')
 
     def look(self, slug='one'):
-        pipe.approve(self.db, pipe.shown_places(self.box.name, slug))
+        checks.approve(self.db, checks.shown_places(self.box.name, slug))
 
     def test_a_look_at_one_area_leaves_the_others_waiting(self):
         self.sheet('one', 1, 2)
@@ -76,10 +76,10 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.looked(), [])
 
     def test_the_code_changes_with_any_point(self):
-        code = pipe.sheet_code({1: (55.2, 25.1), 2: (55.3, 25.1)})
-        self.assertEqual(code, pipe.sheet_code({2: (55.3, 25.1), 1: (55.2, 25.1)}))
-        self.assertNotEqual(code, pipe.sheet_code({1: (55.2, 25.10001), 2: (55.3, 25.1)}))
-        self.assertNotEqual(code, pipe.sheet_code({1: (55.2, 25.1)}))
+        code = checks.sheet_code({1: (55.2, 25.1), 2: (55.3, 25.1)})
+        self.assertEqual(code, checks.sheet_code({2: (55.3, 25.1), 1: (55.2, 25.1)}))
+        self.assertNotEqual(code, checks.sheet_code({1: (55.2, 25.10001), 2: (55.3, 25.1)}))
+        self.assertNotEqual(code, checks.sheet_code({1: (55.2, 25.1)}))
 
     def test_a_location_missing_from_the_sheet_still_waits(self):
         self.sheet('one', 1)
@@ -88,28 +88,28 @@ class Gate(unittest.TestCase):
 
     def test_small_moves_do_not_add_up(self):
         self.db.execute("update positions set looked='2026-01-01', decided_by='auto' where number=1")
-        was, seen = pipe.locator.locate, []
+        was, seen = locator.locate, []
         try:
             for step, level in ((1, 'plots'), (1.2, 'review'), (2, 'plots')):   # 11, 13, then 22 m from the point a person saw
                 spot = lambda n: [55.2, 25.1+.0001*step] if n == 1 else [55.2+n/1000, 25.1]
-                pipe.locator.locate = lambda *a: ({n: dict(point=spot(n), level=level if n == 1 else 'plots', reason='', fam='', osm='', developer='') for n in range(1, 8)}, None)
-                pos, _ = pipe.place(pipe.Run(), self.db, dict(name='One', slug='one'), [{}]*7, Path(self.box.name))
+                locator.locate = lambda *a: ({n: dict(point=spot(n), level=level if n == 1 else 'plots', reason='', fam='', osm='', developer='') for n in range(1, 8)}, None)
+                pos, _ = locate.place(common.Run(), self.db, dict(name='One', slug='one'), [{}]*7, Path(self.box.name))
                 seen.append((pos[1]['lat'], bool(pos[1]['looked'])))
         finally:
-            pipe.locator.locate = was
+            locator.locate = was
         self.assertEqual(seen, [(25.1, True), (25.1, True), (25.1002, False)])
 
     def test_a_researched_point_fills_a_gap_but_still_needs_a_look(self):
-        was = pipe.locator.locate, pipe.DATA
-        pipe.DATA = Path(self.box.name)
+        was = locator.locate, common.DATA
+        common.DATA = Path(self.box.name)
         spots = [dict(number=n, lon=55.21, lat=25.11, sources=['https://www.a.example/x', 'https://b.example/y']) for n in (1, 2, 3)]+[dict(number=4, lon=55.21, lat=25.11, sources=['https://www.a.example/x', 'https://b.example/y'], instead=True)]
-        (pipe.DATA/'researched-positions.json').write_text(json.dumps(spots), encoding='utf-8')
+        (common.DATA/'researched-positions.json').write_text(json.dumps(spots), encoding='utf-8')
         self.db.execute("update positions set level='review', decided_by='person' where number=3")
-        pipe.locator.locate = lambda *a: ({n: dict(point=None if n in (1, 3) else [55.2+n/1000, 25.1], level='review' if n in (1, 3) else 'plots', reason='No source', fam='', osm='', developer='') for n in range(1, 8)}, None)
+        locator.locate = lambda *a: ({n: dict(point=None if n in (1, 3) else [55.2+n/1000, 25.1], level='review' if n in (1, 3) else 'plots', reason='No source', fam='', osm='', developer='') for n in range(1, 8)}, None)
         try:
-            pos, _ = pipe.place(pipe.Run(), self.db, dict(name='One', slug='one'), [{}]*7, Path(self.box.name))
+            pos, _ = locate.place(common.Run(), self.db, dict(name='One', slug='one'), [{}]*7, Path(self.box.name))
         finally:
-            pipe.locator.locate, pipe.DATA = was
+            locator.locate, common.DATA = was
         self.assertEqual((pos[1]['level'], pos[1]['lon'], pos[1]['looked']), ('sources', 55.21, None))
         self.assertEqual(pos[2]['level'], 'plots')    # an automatic match is not replaced
         self.assertEqual((pos[4]['level'], pos[4]['looked']), ('sources', None))   # unless the researched point is marked as the better one
@@ -121,9 +121,9 @@ class Positions(unittest.TestCase):
     def test_automatic_positions_against_the_reviewed_community(self):
         """Al Furjan was placed by hand first. Every position the matcher approves there must be close to it."""
         cache = Path.home()/'.milestone-cache'
-        truth = {p['number']: p for p in json.loads((pipe.DATA/'al-furjan-projects-2026-12-22.json').read_text(encoding='utf-8'))}
-        extra = pipe.buildings_index(cache)
-        db = pipe.database()
+        truth = {p['number']: p for p in json.loads((common.DATA/'al-furjan-projects-2026-12-22.json').read_text(encoding='utf-8'))}
+        extra = intake.buildings_index(cache)
+        db = intake.database()
         todo = [dict(number=r['number'], area=r['area'], completed=r['completed'], large=r['villas'] >= 20, names=extra.get(r['project_id'], {}).get('names', []), plots=extra.get(r['project_id'], {}).get('plots', []))
                 for r in db.execute("select * from projects where master='Al Furjan' and taken='2026-11-01'")]
         db.close()

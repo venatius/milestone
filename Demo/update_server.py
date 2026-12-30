@@ -51,7 +51,8 @@ class Updater:
         """Check a dropped file and keep it outside Data until the pipeline has accepted it."""
         if not body.strip():
             raise Refused('This file is empty.')
-        from run_pipeline import read_dld, real_date
+        from pipeline.common import real_date
+        from pipeline.intake import read_dld
         today = dt.date.today().isoformat()
         named = re.search(r'20\d\d-\d\d-\d\d', name)
         day = named[0] if named else modified if re.fullmatch(r'20\d\d-\d\d-\d\d', modified) else today
@@ -195,7 +196,7 @@ class Updater:
 
     def look(self):
         """The code of the photo sheets that are on the page now."""
-        from run_pipeline import sheet_code, shown_places
+        from pipeline.checks import sheet_code, shown_places
         slugs = [c['slug'] for c in json.loads((self.data/'pipeline-communities.json').read_text(encoding='utf-8'))]
         return sheet_code({k: v for s in slugs for k, v in shown_places(self.cache/'waiting', s).items()})
 
