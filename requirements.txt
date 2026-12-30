@@ -1,5 +1,6 @@
 # Opening the site needs only Python. These are for the pipeline and its tests.
-requests
-Pillow
-numpy
-duckdb  # only for Demo/fetch_overture.py
+# Tested with Python 3.13 and requests 2.32.5, Pillow 11.2.1, numpy 2.3.0 and duckdb 1.5.3.
+requests>=2.32,<3
+Pillow>=11.2,<13
+numpy>=2.0,<3
+duckdb>=1.1,<2  # only for Demo/fetch_overture.py

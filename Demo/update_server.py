@@ -51,7 +51,8 @@ class Updater:
         """Check a dropped file and keep it outside Data until the pipeline has accepted it."""
         if not body.strip():
             raise Refused('This file is empty.')
-        from run_pipeline import read_dld
+        from pipeline.common import real_date
+        from pipeline.intake import read_dld
         today = dt.date.today().isoformat()
         named = re.search(r'20\d\d-\d\d-\d\d', name)
         day = named[0] if named else modified if re.fullmatch(r'20\d\d-\d\d-\d\d', modified) else today
@@ -64,8 +65,7 @@ class Updater:
             self.staged = None
             path.write_bytes(body)
             try:
-                found, taken, missing = read_dld(path)
-                dt.date.fromisoformat(taken or day)
+                found, taken, missing, broken = read_dld(path)
             except (UnicodeDecodeError, ValueError, LookupError, TypeError, AttributeError) as why:
                 raise Refused('This file could not be read as a DLD projects CSV.') from why
             except Exception as why:   # csv.Error
@@ -74,6 +74,8 @@ class Updater:
                 raise Refused('This is not the DLD projects file. Missing columns: '+', '.join(missing))
             if not found:
                 raise Refused('The file has no projects in it.')
+            if not real_date(taken):
+                raise Refused(f'The date in this file or its name is not a real day: {taken or "none"}.')
             if taken > today:
                 raise Refused(f'The file is dated {taken}, which is in the future. Check its name.')
             if taken != day:   # the full export carries its own date
@@ -194,7 +196,7 @@ class Updater:
 
     def look(self):
         """The code of the photo sheets that are on the page now."""
-        from run_pipeline import sheet_code, shown_places
+        from pipeline.checks import sheet_code, shown_places
         slugs = [c['slug'] for c in json.loads((self.data/'pipeline-communities.json').read_text(encoding='utf-8'))]
         return sheet_code({k: v for s in slugs for k, v in shown_places(self.cache/'waiting', s).items()})
 
