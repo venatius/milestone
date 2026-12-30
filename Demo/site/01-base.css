@@ -835,10 +835,14 @@ tbody th {
   color: inherit;
 }
 .records {
-  min-width: 1150px;
+  min-width: 1080px;
 }
 .records tbody th {
-  min-width: 180px;
+  min-width: 160px;
+}
+.records th,
+.records td {
+  padding-inline: 7px;
 }
 th[aria-sort] button {
   color: var(--ink);

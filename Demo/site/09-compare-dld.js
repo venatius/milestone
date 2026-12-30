@@ -14,7 +14,7 @@ function dld() {
       ['completed', 'Completed'],
       ['match', 'Position'],
     ],
-    MT = { plain: 'Not placed yet', good: 'Matched', approximate: 'Approximate', unconfirmed: 'Waiting for a check' };
+    MT = { plain: 'Not yet', good: 'Matched', approximate: 'Approximate', unconfirmed: 'Waiting for a check' };
   if (!cols.some((c) => c[0] === f.by)) f.by = 'name';
   app.innerHTML = `<div class="wrap"><section class="block"><div class="sechead"><div><h1>DLD data</h1><p class="muted lead">All ${num(REG.length)} projects from the Dubai Land Department (DLD) files. Last full file ${day(D.snapshot)}, latest update ${day(DB.snapshot || D.snapshot)}.</p></div><button class="btn alt" id="csv">Download CSV</button></div><div class="card pad"><div class="row"><input class="field grow" type="search" data-f="q" value="${esc(f.q)}" placeholder="Name, developer or number" aria-label="Search records" autocomplete="off" spellcheck="false"><select class="field" data-f="area" aria-label="Community" style="max-width:260px">${opts(uniq(REG.map((p) => p.area)), f.area, 'Any community')}</select><select class="field" data-f="status" aria-label="Status">${opts(statuses(REG), f.status, 'Any status')}</select></div><p class="meta" id="n" role="status" style="margin:14px 0 8px"></p><div class="scroll" tabindex="0" role="region" aria-label="DLD records"><table class="records"><thead><tr>${cols.map((c) => `<th scope="col"${c[2] ? ' class="n"' : ''}><button data-s="${c[0]}">${c[1]}</button></th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="center"><button class="btn alt" id="mr">Show more</button></p></div></section></div>`;
   const body = app.querySelector('tbody'),
