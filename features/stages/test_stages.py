@@ -309,6 +309,8 @@ class ProjectPage(unittest.TestCase):
         self.assertEqual(warned('cleared ground', 'visually complete'), [True, False, False]); self.assertEqual(warned('cleared ground', 'visually complete', status='ACTIVE'), [True, True, False])
         self.assertEqual(warned('visually complete', 'structure rising', status='ACTIVE'), [False]*3); self.assertEqual(warned('cleared ground', 'structure rising', status='ACTIVE'), [False]*3)
         self.assertEqual(warned('visually complete', None, 'unsure', 'cleared ground'), [False, False, True]); self.assertEqual(warned('visually complete', 'cleared ground', 'visually complete', status='ACTIVE'), [True]*3)
+        lead = lambda stage, status: re.search('<b>(.*?)</b>', show(row(stage, '2025-01-01', .6), status=status))[1]
+        self.assertEqual([lead('visually complete', 'ACTIVE'), lead('visually complete', 'FINISHED'), lead('structure rising', 'ACTIVE')], ['The model and DLD disagree', 'Visually complete', 'Structure rising'])
         early, before = 'DLD lists this project as finished, but the model suggests an earlier stage. The suggested stage may be wrong.', 'DLD lists this project as finished, but the latest photo is from before its completion date.'
         def finished(stage, completed, status='FINISHED'):
             text = show(row('cleared ground', '2020-01-01', .6), row(stage, '2025-01-01', None if stage is None else .6), status=status, completed=completed); return [early in text, before in text]
