@@ -17,7 +17,7 @@ demo-before-*.html
 # Raw DLD downloads. The open data page's file includes escrow account numbers. Never commit them.
 *.csv
 
-# Images. Esri and Google Earth photos may not be shared. Only our Sentinel-2 sheets are allowed.
+# Images. Esri and Google Earth photos may not be shared. Only our Sentinel-2 sheets, small pictures cut from them, and screenshots of the copy without photos are allowed.
 *.png
 *.jpg
 *.jpeg
@@ -26,6 +26,8 @@ demo-before-*.html
 *.tiff
 *.npz
 !Images/Satellite/ms-s2-*.jpg
+!Images/Satellite/ms-cover-s2-*.jpg
+!Images/site-*.jpg
 google-earth-*
 wayback-sites-*.json
 weekly-*.json

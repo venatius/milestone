@@ -6,7 +6,10 @@ milestone.show('alerts', (box, records, project, tools) => {
   const short = d => `${+d.slice(8)} ${write(d, {month: 'short'}).slice(0, 3)} ${d.slice(0, 4)}`; // some browsers write Sept
   const month = (d, year) => write(d, {month: 'long', ...(year && {year: 'numeric'})});
   const isDate = r => r.change === 'end date', isBlank = r => isDate(r) && r.days_moved == null;
-  const value = (r, v) => v == null ? 'Blank' : isDate(r) ? short(v) : v;
+  // DLD calls a project active before any work is reported, so 0% is not described as under construction.
+  const quiet = project.status === 'ACTIVE' && project.percent === 0;
+  const word = v => quiet && v === 'Under construction' ? 'Active' : v;
+  const value = (r, v) => v == null ? 'Blank' : isDate(r) ? short(v) : word(v);
   const count = (n, word) => `${tools.num(n)} ${word}${n === 1 ? '' : 's'}`;
   const way = r => r.days_moved > 0 ? 'later' : 'earlier';
   const length = days => {
@@ -43,12 +46,12 @@ milestone.show('alerts', (box, records, project, tools) => {
   // DLD's web file never says Not started, so the project's status can be newer than the last change we list.
   const now = {NOT_STARTED: 'Not started', ACTIVE: 'Under construction', PENDING: 'Pending', FINISHED: 'Finished'}[project.status];
   const newer = main && (newest.some(r => r.change === main.change && r.date > main.date) || (main === status && now && now !== main.new)); // then the main change is not the latest value
-  const title = already ? 'Finished' : !main ? 'Planned end date has passed' : isDate(main) || newer || !main.new ? headline(main) : `Now ${main.new.toLowerCase()}`;
+  const title = already ? 'Finished' : !main ? 'Planned end date has passed' : isDate(main) || newer || !main.new ? headline(main) : quiet && main.new === 'Under construction' ? 'Now active, no progress reported' : `Now ${main.new.toLowerCase()}`;
 
   // The explanation has no DLD record dates. They are in the note at the bottom.
   const itsDate = passed && (main && main.new === passed.new ? 'This planned end date' : `The planned end date, ${short(passed.new)},`); // name the date when it is not the main change
   const old = passed && `${+passed.new.slice(0, 4) + 2}${passed.new.slice(4)}` < passed.date; // more than 2 years before the DLD record
-  const still = 'DLD still listed the project as under construction.';
+  const still = `DLD still listed the project as ${quiet ? 'active, with no progress reported' : 'under construction'}.`;
   const why = already ? '' : !main ? still + (old ? ' This date is more than 2 years old.' : '') : passed ? `${itsDate} has passed. ${still}` : isDate(main) && !main.needs_checking ? "DLD's records do not give a reason." : '';
   // The advice is said once, for the whole card.
   const ask = records.some(r => r.needs_checking) ? 'Ask DLD or the developer to confirm.' : main || already ? '' : 'Ask the developer for the current date.';

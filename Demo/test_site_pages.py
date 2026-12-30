@@ -72,6 +72,8 @@ class Packed(unittest.TestCase):
     def test_registry_dates_become_events(self):
         self.assertEqual(run("registryEvents({number: 1, status: 'NOT_STARTED', percent: 24.77, start: '2024-01-02', completed: '', snap: '2026-11-01'}).map((e) => [e.date, e.text])"),
                          [['2024-01-02', 'Project start recorded by the Dubai Land Department.'], ['2026-11-01', 'Status not started, 24.77% reported.']])
+        self.assertEqual(run("registryEvents({number: 1, status: 'FINISHED', percent: 100, start: '2020-01-02', completed: '2024-05-06', snap: '2026-11-01'}).map((e) => [e.date, e.title])"),
+                         [['2020-01-02', 'Registry start date'], ['2024-05-06', 'Registry completion date'], ['2026-11-01', 'Registry snapshot']])
 
 
 @unittest.skipUnless(NODE, 'needs Node')

@@ -121,14 +121,14 @@ Share a small example file with 5 projects in your first week. Then others can b
 **Rayyan, stages**
 1. Agree the stage names with the group: cleared ground, structure rising, visually complete, or unsure.
 2. Label the dated photos of 30 projects in Al Furjan and Arjan first, a mix of finished and active ones. Then add projects from other areas when their outlines are ready. Only the 441 projects on the map in the nine areas have photo links. The project page links to each photo on Esri's site.
-3. Aayush labels the same photos without seeing the answers. Each person saves their own file, `labels-rayyan.json` and `labels-aayush.json`, in the stages folder. Then compare. This is the one time someone adds a file to another person's folder.
+3. Aayush labels the same photos without seeing the answers. **This is still to do.** The labels so far come from one person, so nobody has checked them independently.
 4. Build a simple model, then test it on projects it has not seen.
 
 *Done when:* the file covers the test projects and we can say how often the model is right.
 
 **Aayush, developers and alerts**
 1. Group the developer names. DLD has 369 names. 112 are in Arabic, and those cover most projects. 239 names have only one project, and some may belong to the same company. Group two names only with a source that proves it.
-2. Count finished and active projects, and end dates that moved, for each developer. **Do not show an "on time" score from completion dates.** In 1,119 of 1,613 finished projects, the completion date is exactly the same as the end date, so it proves nothing. Use the `due` changes in `Data/dubai-registry.json` instead. They start in June 2026 and show later end dates for only 71 projects, so write `null` where there is no history.
+2. Count finished and active projects, and end dates that moved, for each developer. **Do not show an "on time" score from completion dates.** In 1,124 of 1,684 finished projects, the completion date is exactly the same as the end date, so it proves nothing. Use the `due` changes in `Data/dubai-registry.json` instead. They start in June 2026 and show later end dates for only 71 projects, so write `null` where there is no history.
 3. Make alerts from the change history in `Data/dubai-registry.json`, such as "end date moved 9 months".
 4. Choose one news source and check that its terms allow our use.
 5. Later, if there is time: news sentiment and price trends.

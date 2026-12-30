@@ -1,5 +1,5 @@
 """Build demo.html from the page code in Demo/site and the dated evidence files. Standard library only."""
-import argparse, collections, csv, datetime, json, re, statistics
+import argparse, collections, csv, datetime, json, re, statistics, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -246,7 +246,9 @@ def cuts(data, photos):
 
 def cut_note(src, origin):
     """What a small picture was cut from. make_covers.py keeps it inside the JPEG, so an old picture is never used for a newer photo."""
-    return json.dumps([src, origin.stat().st_size, int(origin.stat().st_mtime)]).encode()
+    # The Sentinel-2 pictures are shared through Git, which changes file times, so those go by content.
+    mark = zlib.crc32(origin.read_bytes()) if origin.name.startswith('ms-s2-') else int(origin.stat().st_mtime)
+    return json.dumps([src, origin.stat().st_size, mark]).encode()
 
 
 def pictures(data, photos, fresh=None):

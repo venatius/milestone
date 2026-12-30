@@ -295,7 +295,8 @@ class RealData(unittest.TestCase):
     def test_a_status_headline_is_the_projects_status_now(self):
         for n, said in self.said.items():
             if said.startswith('Now '):
-                with self.subTest(n): self.assertTrue(said.startswith(f"Now {status_name(self.rows[n]['status']).lower()} "))
+                p = self.rows[n]; quiet = p['status'] == 'ACTIVE' and p['percent'] == 0   # 0% is not called under construction
+                with self.subTest(n): self.assertTrue(said.startswith('Now active, no progress reported ' if quiet else f"Now {status_name(p['status']).lower()} "))
 
     def test_every_finished_project_leads_with_finished(self):
         for n, said in self.said.items():

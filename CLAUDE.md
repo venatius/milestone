@@ -21,9 +21,9 @@ This rule has no exceptions. It applies to every person and every Claude session
 | Rayyan | `satellite` | `stages`, `view-3d` | `feature-stages.json`, `feature-3d.json` |
 | Aayush | `records` | `developers`, `alerts`, `community` | `feature-developers.json`, `feature-alerts.json` |
 
-One exception to the folders: each labeller adds their own `labels-<name>.json` to `features/stages/`. Everything outside `features/` belongs to Elan, except each person's own data files. Need a change there? Ask in the group.
+Everything outside `features/` belongs to Elan, except each person's own data files. Need a change there? Ask in the group.
 
-Before a pull request, run the feature's own test, all three test files below, and a build, then open the site.
+Before a pull request, build the site, run `Demo/run_tests.py`, then open the site. GitHub runs the same tests on every pull request.
 
 ## Commands
 
@@ -32,9 +32,8 @@ Python 3.11+. `pip install -r requirements.txt` covers the pipeline and tests.
 ```sh
 python -X utf8 Demo/build_site.py --no-photos     # Data/ + Demo/site/ -> demo.html and demo-dubai.js (both gitignored)
 python -X utf8 serve.py                           # http://127.0.0.1:4861/demo.html and /update
-python -X utf8 Demo/test_pipeline.py              # 13 tests are skipped without the team's database
-python -X utf8 Demo/test_update_page.py
-python -X utf8 Demo/test_features.py              # also checks every feature that is there now
+python -X utf8 Demo/run_tests.py                  # every test, 2 to 3 minutes. Add a word such as stages to run fewer
+python -X utf8 Demo/make_covers.py                # after new photos or area data, before the build
 python -X utf8 Demo/run_pipeline.py --no-publish  # needs a DLD export, the database and the photo files from the team
 ```
 
@@ -42,8 +41,8 @@ python -X utf8 Demo/run_pipeline.py --no-publish  # needs a DLD export, the data
 
 - **`Demo/site/`** holds all the page code: `page.html` is the frame, the `.css` files are the look, and the numbered `.js` files run in order as one script. `Demo/build_site.py` puts one JSON payload into its single `@@DATA@@` placeholder. A change to the payload needs matching changes in both files. `demo-dubai.js` holds the registry-only projects.
 - **`features/<name>/page.js` and `Data/feature-<name>.json`** are added to the project page by `build_site.py`. A feature with only one of the two is left out, and a wrong file stops the build. `features/example/README.md` shows the whole path.
-- **`--no-photos`** sets `photos: false` in the payload. The page then links to Esri instead of showing photo files. Without the flag, the builder stops if a photo is missing. Any new use of a photo must handle both cases (`PHOTOS` in the template).
-- **`Demo/run_pipeline.py`** runs seven steps: intake, locate, satellite, measure, photos, build, publish. Read `PROJECT-DATA-AUTOMATION.md` before changing it, and run all three test files after.
+- **`--no-photos`** sets `photos: false` in the payload. The page then links to Esri instead of showing photo files. Without the flag, the builder stops if a photo is missing. Any new use of a photo must handle both cases (`PHOTOS` in `Demo/site/01-data.js`).
+- **`Demo/run_pipeline.py`** runs seven steps: intake, locate, satellite, measure, photos, build, publish. The code is in `Demo/pipeline/`. Read `PROJECT-DATA-AUTOMATION.md` before changing it, and run every test after.
 - **`Data/community-<area>.json`** is written by the pipeline, one file per area. `Data/pipeline-communities.json` lists the areas. Do not edit the community files by hand.
 - **`Data/researched-positions.json`** holds points found on public pages, each with its sources. A person must still look at each point on a dated photo before it is published. Never approve positions on someone's behalf.
 - **`serve.py`** listens on this computer only and serves a fixed list of files. The `/update` page has no login, so never put it online.
@@ -51,7 +50,7 @@ python -X utf8 Demo/run_pipeline.py --no-publish  # needs a DLD export, the data
 
 ## Never commit
 
-- Esri or Google Earth images. Only the `ms-s2-*.jpg` Sentinel-2 sheets are allowed.
+- Esri or Google Earth images. Only the `ms-s2-*.jpg` Sentinel-2 sheets, the `ms-cover-s2-*.jpg` pictures cut from them, and `Images/site-*.jpg` screenshots of the build without photos are allowed.
 - Raw DLD exports. One includes escrow account numbers.
 - Databases, keys, private notes or course files.
 
