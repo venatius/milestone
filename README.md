@@ -23,6 +23,8 @@ Positions are points, not plot boundaries. 342 projects also have an outline, fr
 
 ![A project page: what DLD says, the end date, what changed, and what satellites can add](Images/site-project.jpg)
 
+![Further down the same page: monthly radar and colour readings, with the DLD dates marked](Images/site-charts.jpg)
+
 ## How well it works
 
 | Part | Result | What it means |
