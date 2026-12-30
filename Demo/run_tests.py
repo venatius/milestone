@@ -21,7 +21,7 @@ def run(file):
 
 def main():
     wanted = sys.argv[1:]
-    files = sorted([*PROJECT.glob('Demo/test_*.py'), *PROJECT.glob('features/*/test_*.py')])
+    files = sorted(f for f in [*PROJECT.glob('Demo/test_*.py'), *PROJECT.glob('features/*/test_*.py')] if f.name != 'test_pipeline.py')   # it only starts other files
     files = [f for f in files if not wanted or any(w in f.relative_to(PROJECT).as_posix() for w in wanted)]
     if not files:
         raise SystemExit('No test file matches.')
