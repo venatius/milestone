@@ -40,7 +40,9 @@ milestone.show('alerts', (box, records, project, tools) => {
   const already = finished && !seen; // DLD lists it as finished, but we did not see when that changed
   const main = finished ? seen : moved || (passed ? null : newest.find(isBlank) || status || newest[0]);
   const others = newest.filter(r => r !== main);
-  const newer = main && newest.some(r => r.change === main.change && r.date > main.date); // then the main change is not the latest value
+  // DLD's web file never says Not started, so the project's status can be newer than the last change we list.
+  const now = {NOT_STARTED: 'Not started', ACTIVE: 'Under construction', PENDING: 'Pending', FINISHED: 'Finished'}[project.status];
+  const newer = main && (newest.some(r => r.change === main.change && r.date > main.date) || (main === status && now && now !== main.new)); // then the main change is not the latest value
   const title = already ? 'Finished' : !main ? 'Planned end date has passed' : isDate(main) || newer || !main.new ? headline(main) : `Now ${main.new.toLowerCase()}`;
 
   // The explanation has no DLD record dates. They are in the note at the bottom.
