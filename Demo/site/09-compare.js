@@ -3,11 +3,11 @@ const PAIR = ['af-2395', 'af-3400']; /* an example, for a visitor who opens Comp
 function compare(a, b) {
   const example = !a,
     ids = example ? PAIR : [a, b],
-    two = ids.map((id) => (id ? byId.get(id) : null)),
+    two = ids.map((id) => (id ? findProject(id) : null)),
     shown = two.filter(Boolean),
     address = (side, id) =>
       '#/compare/' + [side ? ids[0] || '-' : id, side ? id : ids[1]].filter(Boolean).map(encodeURIComponent).join('/');
-  app.innerHTML = `<div class="wrap project"><section class="block"><h1>Compare projects</h1><p class="lead muted">${example ? 'This is an example. Search below to choose your own two projects.' : 'The same facts and the same months, side by side.'}</p><div class="grid g2 sides">${two
+  app.innerHTML = `<div class="wrap project"><section class="block"><h1>Compare projects</h1><p class="muted">${example ? 'This is an example. Search below to choose your own two projects.' : 'The same facts and the same months, side by side.'}</p><div class="grid g2 sides">${two
     .map(
       (p, side) =>
         `<div class="card pad"><h2>${p ? `<a href="#/project/${p.id}">${esc(p.name)}</a>` : side ? 'Second project' : 'First project'}</h2><p class="muted">${
@@ -16,7 +16,7 @@ function compare(a, b) {
             : ids[side] && ids[side] !== '-'
               ? `No project has the address "${esc(ids[side])}".`
               : 'Choose one to compare.'
-        }</p><label>${p ? 'Change to' : 'Find a project'}<input class="field" type="search" data-side="${side}" placeholder="Name, developer or number" autocomplete="off"></label><p class="sr" role="status"></p><ul class="found"></ul></div>`,
+        }</p><label>${p ? 'Change to' : 'Find a project'}<input class="field" type="search" data-side="${side}" placeholder="Name, developer or number" autocomplete="off"></label><p class="sr" role="status"></p><ul class="picks"></ul></div>`,
     )
     .join('')}</div></section>${
     shown.length
@@ -30,12 +30,12 @@ function compare(a, b) {
   }</div>`;
   app.querySelectorAll('.sides input').forEach((box) => {
     const side = +box.dataset.side,
-      list = box.closest('.card').querySelector('.found'),
+      list = box.closest('.card').querySelector('.picks'),
       status = box.closest('.card').querySelector('[role="status"]');
     box.oninput = () => {
       const q = box.value.trim(),
-        all = q ? P.filter((p) => match(p, { q }) && !shown.includes(p)) : [];
-      status.textContent = q ? count(all.length, 'project') + ' found' : '';
+        all = q ? search(P, { q }).list.filter((p) => !shown.includes(p)) : [];
+      status.textContent = q ? many(all.length, 'project') + ' found' : '';
       list.innerHTML = q
         ? all
             .slice(0, 6)

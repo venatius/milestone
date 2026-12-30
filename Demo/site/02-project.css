@@ -2,10 +2,10 @@
 .project > .block {
   margin-top: 24px;
 }
-.project > .block > h2 + p {
+.project .block > h2 + p {
   margin-top: 6px;
 }
-.lead {
+.kind {
   font-size: 16px;
 }
 .title {
@@ -31,22 +31,22 @@ h2[tabindex]:focus {
 }
 
 /* At a glance */
-.tiles4 {
+.fact-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 14px;
 }
-.tile {
+.fact-card {
   background: var(--sand);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px 18px;
 }
-.tile.passed {
+.fact-card.passed {
   border-left: 4px solid var(--orange);
 }
-.tile h3,
+.fact-card h3,
 .asks h3 {
   font-size: 13px;
   color: var(--soft);
@@ -64,13 +64,13 @@ h2[tabindex]:focus {
 .answer .st {
   font-size: inherit;
 }
-.st:before {
+.project .st:before {
   flex: none;
 }
-.tile ul {
+.fact-card ul {
   padding-left: 18px;
 }
-.tile li b {
+.fact-card li b {
   color: var(--ink);
 }
 .asks {
@@ -92,7 +92,7 @@ h2[tabindex]:focus {
 }
 
 /* Photos */
-.chips.tight {
+.switch {
   background: var(--sand);
   border-radius: 99px;
   padding: 3px;
@@ -104,14 +104,14 @@ h2[tabindex]:focus {
 .photobar {
   margin: 14px 0;
 }
-.pair {
+.photo-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  max-width: 1040px;
+  max-width: 860px;
 }
-.single {
-  max-width: 680px;
+.photo-one {
+  max-width: 560px;
 }
 figure label {
   display: block;
@@ -126,7 +126,8 @@ figure select {
 figcaption {
   margin-top: 6px;
 }
-.target {
+.photo-pair .target,
+.photo-one .target {
   aspect-ratio: 1;
 }
 .playbar {
@@ -142,42 +143,42 @@ figcaption {
 }
 
 /* Readings and tables */
-.legend {
+.keys {
   gap: 2px 16px;
 }
 .project .muted + .meta {
   margin-top: 4px;
 }
-.finding {
+.reading {
   font-size: 17px;
   font-weight: 600;
   max-width: 860px;
 }
-.finding + p {
+.reading + p {
   margin: 6px 0 8px;
 }
-.chart .rule {
+.plot .rule {
   stroke: #e9e1d1;
 }
-.chart .axis {
+.plot .axis {
   fill: var(--ink);
 }
-.chart line.event {
+.plot line.event {
   stroke: var(--orange);
   stroke-dasharray: 5 4;
 }
-.chart text.event {
+.plot text.event {
   fill: var(--orange);
 }
-.chart text {
+.plot text {
   paint-order: stroke;
   stroke: var(--card);
   stroke-width: 4px;
 }
-.chart .cur {
+.plot .cur {
   stroke: var(--ink);
 }
-.chart.still {
+.plot .still {
   cursor: default;
 }
 .numbers {
@@ -187,20 +188,13 @@ figcaption {
   font-size: 13px;
   color: var(--green);
 }
-tbody th {
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  text-transform: none;
-  color: var(--ink);
-}
-td small {
+.project td small {
   display: block;
   color: var(--soft);
   font-size: 12px;
 }
 .project .scroll,
-.project .facts {
+.record-list {
   margin-top: 14px;
 }
 .project .note,
@@ -227,6 +221,41 @@ details h3 {
   margin-top: 10px;
 }
 
+/* The DLD record: one line for each fact */
+.record-list {
+  columns: 2;
+  column-gap: 40px;
+}
+.record-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  break-inside: avoid;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.record-list dt {
+  color: var(--soft);
+}
+.record-list dd {
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+/* Readings and features share the width. An odd last card takes a full row. */
+.side-by-side {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.side-by-side > section {
+  margin-top: 0;
+}
+.side-by-side > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 /* Compare */
 .sides {
   margin-top: 18px;
@@ -243,15 +272,15 @@ details h3 {
   margin-top: 4px;
   font-weight: 400;
 }
-.found {
+.picks {
   list-style: none;
   padding: 0;
 }
-.found li {
+.picks li {
   border-bottom: 1px solid var(--line);
   padding: 11px 2px;
 }
-.found a {
+.picks a {
   display: block;
   margin: -11px -2px;
   padding: 11px 2px;
@@ -270,16 +299,12 @@ details h3 {
 [data-part] {
   scroll-margin-top: 132px;
 }
-.subnav [aria-current] {
-  background: var(--mint);
-  border-color: var(--green);
-  color: #0f5648;
-  font-weight: 600;
-}
-
 @media (max-width: 1000px) {
   .title.withpic {
     grid-template-columns: 1fr;
+  }
+  .side-by-side {
+    grid-template-columns: minmax(0, 1fr);
   }
   .title .pic {
     display: none; /* the photo pair comes right after this part */
@@ -287,47 +312,73 @@ details h3 {
 }
 @media (max-width: 620px) {
   /* The section menu takes the place of the site header while reading, so that only one bar covers the page. */
-  body:has(.subnav) header {
+  body:has(.project .fact-cards) header {
     position: static;
   }
-  .subnav {
+  body:has(.project) .subnav {
     position: sticky;
     top: 0;
   }
-  .subnav .wrap {
+  body:has(.project) .subnav .wrap {
     gap: 2px;
     flex-wrap: nowrap;
     scrollbar-width: none;
     padding-left: 8px;
     padding-right: 8px;
   }
-  .subnav .chip {
+  body:has(.project) .subnav .chip {
     padding: 10px 9px;
   }
   [data-part] {
     scroll-margin-top: 68px;
   }
-  .tiles4,
+  .record-list {
+    columns: 1;
+  }
+  .record-list div {
+    padding: 5px 0;
+  }
+  .project > .block,
+  .side-by-side {
+    margin-top: 14px;
+  }
+  .side-by-side {
+    gap: 14px;
+  }
+  .fact-cards {
+    gap: 8px;
+  }
+  .fact-card {
+    padding: 11px 14px;
+  }
+  .answer {
+    font-size: 18px;
+  }
+  .actions {
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .actions .btn {
+    padding: 11px 12px;
+  }
+  #ov > h2 {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+  .fact-cards,
   .asks {
     grid-template-columns: 1fr;
   }
-  .facts {
-    grid-template-columns: 1fr 1fr;
+  .photo-pair {
     gap: 8px;
   }
-  .facts div {
-    padding: 10px 12px;
-  }
-  .pair {
-    gap: 8px;
-  }
-  .pair .stamp {
+  .photo-pair .stamp {
     left: 6px;
     top: 6px;
     padding: 3px 7px;
     font-size: 11px;
   }
-  .pair .field {
+  .photo-pair .field {
     padding: 0 6px;
   }
   .project table {

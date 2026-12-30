@@ -43,7 +43,7 @@ function mapPage(sel) {
   )}</select><div class="mf" style="display:grid;gap:10px"></div></div><div class="mlist"></div>
 <div class="map" tabindex="0" role="application" aria-label="Satellite map of Dubai. Drag to move, scroll or press plus and minus to zoom."><div class="tiles"></div><svg class="shapes" aria-hidden="true"></svg><div class="pins"></div>
 <details class="key"${innerWidth > 1000 ? ' open' : ''}><summary>Key</summary><ul>${Object.keys(ST)
-    .filter((s) => s !== 'NONE' && PUT.some((p) => p.status === s))
+    .filter((s) => s !== 'NONE' && PUT.some((p) => state(p) === s))
     .map((s) => `<li><span class="st" style="--c:${ST[s][1]}">${ST[s][0]}</span></li>`)
     .join(
       '',
@@ -266,7 +266,7 @@ function mapPage(sel) {
       let c = 0;
       const ring = Object.keys(ST)
         .map((k) => {
-          const n = o.s.filter((p) => p.status === k).length;
+          const n = o.s.filter((p) => state(p) === k).length;
           if (!n) return '';
           const a = c;
           c += (n / o.s.length) * 360;
@@ -310,7 +310,7 @@ function mapPage(sel) {
         outFields: 'SRC_DATE,MinMapLevel,MaxMapLevel',
         returnGeometry: 'false',
       });
-    fetch(WB.meta + (23 - z) + '/query?' + q, { signal: AbortSignal.timeout(8000), priority: 'high' })
+    fetch(WB.meta + (23 - z) + '/query?' + q, { signal: AbortSignal.timeout?.(8000), priority: 'high' })
       .then((r) => r.json())
       .then((j) => {
         if (n !== ask || !m.isConnected) return;
@@ -451,26 +451,26 @@ function mapPage(sel) {
       n = (k, o) =>
         opts(
           f[k] && !o.some((x) => (Array.isArray(x) ? x[0] : x) === f[k])
-            ? [...o, k === 'status' ? [f[k], (ST[f[k]] || [f[k]])[0]] : k === 'kind' ? [f[k], KN[f[k]]] : f[k]]
+            ? [...o, k === 'status' ? [f[k], label(f[k])[0]] : k === 'kind' ? [f[k], KN[f[k]]] : f[k]]
             : o,
           f[k],
           { status: 'Any status', kind: 'Any type', dev: 'Any developer', year: 'Any completion year' }[k],
         );
     $('.mf').innerHTML =
-      `<input class="field" type="search" data-f="q" value="${esc(f.q)}" placeholder="Search projects or developers" aria-label="Search projects or developers"><div class="two"><select class="field" data-f="status" aria-label="Status">${n('status', [...uniq(p.map((x) => x.status)).map((s) => [s, (ST[s] || [s])[0]]), ['LATE', 'Past registry end date']])}</select><select class="field" data-f="kind" aria-label="Type">${n(
+      `<input class="field" type="search" data-f="q" value="${esc(f.q)}" placeholder="Search projects or developers" aria-label="Search projects or developers"><div class="two"><select class="field" data-f="status" aria-label="Status">${n('status', statuses(p))}</select><select class="field" data-f="kind" aria-label="Type">${n(
         'kind',
         KINDS.filter((k) => p.some((x) => x.kind === k)).map((k) => [k, KN[k]]),
       )}</select></div><details${f.dev || f.year ? ' open' : ''}><summary>More filters</summary><div class="two"><select class="field" data-f="dev" aria-label="Developer">${n('dev', uniq(p.map((x) => x.developer)))}</select><select class="field" data-f="year" aria-label="Completion year">${n('year', uniq(p.map((x) => (x.completed || x.due || '').slice(0, 4))))}</select></div></details>`;
   };
   const row = (p) =>
-    `<button class="mi" data-id="${p.id}" aria-pressed="${p.id === id}"><i style="--c:${st(p)[1]}"></i><b>${esc(p.name)}</b><span>${pct(p) || ''}</span><small>${st(p)[0]}${area ? '' : ' · ' + esc(p.area)}${p.point ? '' : ' · Location not confirmed'}</small></button>`;
+    `<button class="mi" data-id="${p.id}" aria-pressed="${p.id === id}"><i style="--c:${st(p)[1]}"></i><b>${esc(p.name)}</b><span>${pct(p) || ''}</span><small>${esc(st(p)[0])}${area ? '' : ' · ' + esc(p.area)}${p.point ? '' : ' · Location not confirmed'}</small></button>`;
   const draw = () => {
-    shown = ALL.filter((p) => match(p, f));
+    shown = search(ALL, f).list;
     if (id && !pop.hidden && !shown.some((p) => p.id === id)) {
       id = null;
       pop.hidden = true;
     }
-    const r = (area ? area.list : ALL).filter((p) => match(p, f)),
+    const r = search(area ? area.list : ALL, f).list,
       wait = r.filter((p) => !p.point).length;
     pins.innerHTML = shown
       .filter((p) => p.point)
@@ -529,10 +529,11 @@ function mapPage(sel) {
   const pick = (i, move) => {
     id = i;
     if (H < 640) $('.key').open = false;
-    const p = byId.get(i);
+    const p = byId.get(i),
+      pic = PHOTOS && p.thumb != null;
     mark_();
     pop.hidden = false;
-    pop.innerHTML = `<button class="x" aria-label="Close">×</button>${p.thumb == null ? '' : `<div class="pic" style="${thumb(p)}"></div>`}<div class="in"><h3 style="padding-right:${p.thumb == null ? 26 : 0}px">${esc(p.name)}</h3><p class="muted">${esc(p.developer || 'Developer not published')}</p><p style="margin-top:6px">${stat(p)} ${pct(p) || ''}</p>${p.point ? '' : '<p class="muted" style="margin-top:6px">Its location is not confirmed, so it has no pin.</p>'}<a class="btn" href="#/project/${i}">View project</a></div>`;
+    pop.innerHTML = `<button class="x" aria-label="Close">×</button>${pic ? `<div class="pic" style="${smallThumb(p)}"></div>` : ''}<div class="in"><h3 style="padding-right:${pic ? 0 : 26}px">${esc(p.name)}</h3><p class="muted">${esc(p.developer || 'Developer not published')}</p><p style="margin-top:6px">${stat(p)} ${pct(p) || ''}</p>${p.point ? '' : '<p class="muted" style="margin-top:6px">Its location is not confirmed, so it has no pin.</p>'}<a class="btn" href="#/project/${i}">View project</a></div>`;
     pop.querySelector('.x').onclick = () => {
       close();
       m.focus({ preventScroll: true });

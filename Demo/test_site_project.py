@@ -27,6 +27,17 @@ SCAN = '''(() => {
 })()'''
 
 
+class Styles(unittest.TestCase):
+    def test_shared_classes_are_only_restyled_inside_the_project_page(self):
+        """01-base.css owns its classes. A rule in 02-project.css has to start from a class that is only defined here, so that no two parts of the site use one name for different things."""
+        def selectors(name):
+            css = re.sub(r'/\*.*?\*/|@media[^{]*\{', '', (HERE/'site'/name).read_text(encoding='utf-8'), flags=re.S)
+            return [s.strip() for group in re.findall(r'([^{}]+)\{[^{}]*\}', css) for s in group.split(',')]
+        first = lambda s: (re.findall(r'\.([a-z][\w-]*)', s) or [None])[0]
+        shared = {c for s in selectors('01-base.css') for c in re.findall(r'\.([a-z][\w-]*)', s)}
+        self.assertIn('tile', shared); self.assertEqual([s for s in selectors('02-project.css') if first(s) in shared], [])
+
+
 @unittest.skipUnless(NODE, 'Node is not installed')
 class ProjectPage(unittest.TestCase):
     @classmethod
@@ -100,8 +111,8 @@ class ProjectPage(unittest.TestCase):
 
     def test_order_of_the_page(self):
         text, = self.ask('page("bb-3504")')
-        at = [text.index(f'id="{x}"') for x in ('ov', 'ph', 'ch', 'dl', 'ev', 'ra', 'op', 'f-outlines', 'f-stages', 'so') if f'id="{x}"' in text]
-        self.assertEqual(at, sorted(at)); self.assertGreaterEqual(len(at), 9)
+        at = [text.index(f'id="{x}"') for x in ('ov', 'ph', 'ch', 'dl', 'ra', 'op', 'f-outlines', 'f-stages', 'so') if f'id="{x}"' in text]
+        self.assertEqual(at, sorted(at)); self.assertGreaterEqual(len(at), 8)
 
     def test_axis_values_are_round_and_cover_the_data(self):
         code = '''[[-0.3, 0.2], [-21.3, -4.1], [0, 1], [5, 5], [0.012, 0.031], [0, 137]].map(([a, b]) => { const t = roundTicks(a, b); return [t[0] <= a && t.at(-1) >= b && t.length > 1 && t.length < 9, t.map((v) => fixed(v, decimals(t)))]; })'''

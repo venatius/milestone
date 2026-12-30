@@ -34,7 +34,7 @@ function growth(host, box, title) {
   const paint = () => {
     const s = sharp ? w : m,
       n = s.dates.length;
-    host.innerHTML = `${w ? `<div class="chips tight" role="group" aria-label="Image type"><button class="chip" data-s="0" aria-pressed="${!sharp}">Every month</button><button class="chip" data-s="1" aria-pressed="${sharp}">Sharp photos</button></div>` : ''}<div class="photo" role="img" style="--ar:${s.width}/${s.height}"><span class="stamp" aria-hidden="true"></span></div><div class="row playbar"><button class="btn" data-p aria-pressed="false">Play</button><input type="range" min="0" max="${n - 1}" value="${n - 1}" aria-label="Date of the image of ${esc(title)}"></div><p class="meta note-s"></p>`;
+    host.innerHTML = `${w ? `<div class="chips switch" role="group" aria-label="Image type"><button class="chip" data-s="0" aria-pressed="${!sharp}">Every month</button><button class="chip" data-s="1" aria-pressed="${sharp}">Sharp photos</button></div>` : ''}<div class="photo" role="img" style="--ar:${s.width}/${s.height}"><span class="stamp" aria-hidden="true"></span></div><div class="row playbar"><button class="btn" data-p aria-pressed="false">Play</button><input type="range" min="0" max="${n - 1}" value="${n - 1}" aria-label="Date of the image of ${esc(title)}"></div><p class="meta note-s"></p>`;
     const ph = host.querySelector('.photo'),
       rg = host.querySelector('input'),
       st = ph.querySelector('.stamp');
@@ -92,7 +92,7 @@ function viewer(host, p) {
     pair = true,
     near = !!s.close,
     stop = () => {};
-  host.innerHTML = `<div class="row photobar"><div class="chips tight" role="group" aria-label="Photos to show"><button class="chip" data-pair="1">Two dates</button><button class="chip" data-pair="0">One date</button></div><div class="chips tight" role="group" aria-label="Zoom">${s.close ? '<button class="chip" data-near="1">Close up</button>' : ''}<button class="chip" data-near="0">Wider view</button></div></div><div data-photos></div><p class="meta note-s"></p>`;
+  host.innerHTML = `<div class="row photobar"><div class="chips switch" role="group" aria-label="Photos to show"><button class="chip" data-pair="1">Two dates</button><button class="chip" data-pair="0">One date</button></div><div class="chips switch" role="group" aria-label="Zoom">${s.close ? '<button class="chip" data-near="1">Close up</button>' : ''}<button class="chip" data-near="0">Wider view</button></div></div><div data-photos></div><p class="meta note-s"></p>`;
   const box = host.querySelector('[data-photos]');
   const draw = () => {
     const v = near ? s.close : s;
@@ -138,8 +138,8 @@ function viewer(host, p) {
     const figure = (side, name) =>
       `<figure data-side="${side}">${name ? `<label>${name}<select class="field">${s.dates.map((d, k) => `<option value="${k}">${day(d.date)}</option>`).join('')}</select></label>` : ''}<div class="photo" role="img"><span class="stamp" aria-hidden="true"></span><i class="target"></i></div><figcaption class="meta"></figcaption></figure>`;
     box.innerHTML = pair
-      ? `<div class="pair">${figure(0, 'Earlier photo')}${figure(1, 'Later photo')}</div>`
-      : `<div class="single">${figure(1)}<div class="row playbar"><button class="btn" data-p aria-pressed="false">Play</button><input type="range" min="0" max="${n - 1}" aria-label="Photo date"></div></div><div class="dates" role="group" aria-label="Photo date">${s.dates.map((d, k) => `<button data-k="${k}">${day(d.date)}</button>`).join('')}</div>`;
+      ? `<div class="photo-pair">${figure(0, 'Earlier photo')}${figure(1, 'Later photo')}</div>`
+      : `<div class="photo-one">${figure(1)}<div class="row playbar"><button class="btn" data-p aria-pressed="false">Play</button><input type="range" min="0" max="${n - 1}" aria-label="Photo date"></div></div><div class="dates" role="group" aria-label="Photo date">${s.dates.map((d, k) => `<button data-k="${k}">${day(d.date)}</button>`).join('')}</div>`;
     box.querySelectorAll('select').forEach((x) => (x.onchange = () => go(+x.value, +x.closest('figure').dataset.side)));
     if (!pair) {
       const range = box.querySelector('input');

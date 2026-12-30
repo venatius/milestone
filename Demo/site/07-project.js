@@ -1,15 +1,14 @@
 /* ---- project page: words ---- */
 /* Registry names come in Arabic or English, whatever the field says. */
 const native = (t) => (/[\u0600-\u06ff]/.test(t) ? `<span lang="ar" dir="rtl">${esc(t)}</span>` : esc(t));
-const count = (n, word) => `${num(n)} ${word}${n === 1 ? '' : 's'}`;
 const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 /* A length of time in words: "12 days", "about 5 months", "about 2 years and 3 months". */
 function lasting(days) {
-  if (days < 60) return count(days, 'day');
+  if (days < 60) return many(days, 'day');
   const months = Math.round(days / 30.44),
     rest = months % 12;
   return (
-    'about ' + (months < 24 ? count(months, 'month') : count((months - rest) / 12, 'year') + (rest ? ' and ' + count(rest, 'month') : ''))
+    'about ' + (months < 24 ? many(months, 'month') : many((months - rest) / 12, 'year') + (rest ? ' and ' + many(rest, 'month') : ''))
   );
 }
 /* The status inside a sentence: "Active, no progress reported" becomes "active". */
@@ -66,13 +65,13 @@ function changed(c) {
           : field === 'status' || field === 'new project'
             ? x === 'ACTIVE'
               ? 'Active'
-              : ST[x]?.[0] || String(x)
+              : label(x)[0]
             : day(x);
   let gap = '';
   if (a && b && field === 'percent') gap = `${signed(b - a, d)} points`;
   if (a && b && ['start', 'due', 'completed'].includes(field)) {
     const n = daysBetween(a, b);
-    gap = `${count(Math.abs(n), 'day')} ${n > 0 ? 'later' : 'earlier'}`;
+    gap = `${many(Math.abs(n), 'day')} ${n > 0 ? 'later' : 'earlier'}`;
   }
   return { field, name: FIELD[field], before: field === 'new project' ? 'Not in the file' : show(a), after: show(b), gap };
 }
@@ -96,7 +95,7 @@ function changeSummary(p, log, alerts) {
   if (now[0].field === 'new project')
     return ['New in the DLD file', `It is in the file of ${day(to)} and was not in the file of ${day(from)}.`];
   return [
-    count(now.length, 'change'),
+    many(now.length, 'change'),
     `<ul>${listed.map((c) => `<li>${c.name}: ${c.before} → <b>${c.after}</b>${c.gap && c.field !== 'percent' ? ` (${c.gap})` : ''}</li>`).join('')}</ul>${told ? '<button class="link" data-go="al">The rest is under Worth checking</button>. ' : ''}Between the DLD files of ${day(from)} and ${day(to)}.`,
   ];
 }
@@ -180,8 +179,8 @@ function glance(p, log, alerts = []) {
         ]
       : [stat(p), 'No DLD record is matched to this site.'],
     tile = (title, [answer, text], cls = '') =>
-      `<div class="tile${cls}"><h3>${title}</h3><p class="answer">${answer}</p><div class="muted">${text}</div></div>`;
-  return `<div class="tiles4">${tile('What DLD says', said)}${p.number ? tile(p.completed || p.status === 'FINISHED' ? 'Completion' : 'Registry end date', endDate(p), late(p) ? ' passed' : '') : ''}${tile('What changed at DLD', changeSummary(p, log, alerts))}${tile('What satellites can add', satellites(p))}</div>
+      `<div class="fact-card${cls}"><h3>${title}</h3><p class="answer">${answer}</p><div class="muted">${text}</div></div>`;
+  return `<div class="fact-cards">${tile('What DLD says', said)}${p.number ? tile(p.completed || p.status === 'FINISHED' ? 'Completion' : 'Registry end date', endDate(p), late(p) ? ' passed' : '') : ''}${tile('What changed at DLD', changeSummary(p, log, alerts))}${tile('What satellites can add', satellites(p))}</div>
 <div class="asks"><div><h3>What to ask next</h3><ol>${questions(p, log)
     .map(([who, text]) => `<li><b>${who}:</b> ${text}</li>`)
     .join(
@@ -194,7 +193,7 @@ function intro(p, log, alerts) {
     : p.developerRecord
       ? `Registered developer: ${native(p.developerRecord)}`
       : 'Developer not published';
-  return `<section class="block card pad" id="ov" data-part="ov"><div class="title${PHOTOS && p.thumb != null ? ' withpic' : ''}"><div>${crumbs([p.area, '#/projects/' + slug(p.area)], [p.name])}<h1>${esc(p.name)}</h1>${p.arabic && p.arabic !== p.name ? `<p class="muted">${native(p.arabic)}</p>` : ''}<p class="lead">${esc(p.kind)} in ${esc(p.area)}${p.number ? ` · DLD project ${p.number}` : ''}</p><p class="muted">${maker}</p><div class="row actions"><button class="btn" data-save="${p.id}" data-word="1" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? 'Saved to watchlist' : 'Save to watchlist'}</button><a class="btn alt" href="#/compare/${p.id}">Compare</a>${p.point ? `<a class="btn alt" href="#/map/${p.id}">Show on map</a>` : ''}</div></div>${PHOTOS && p.thumb != null ? `<div class="pic" role="img" aria-label="Latest satellite photo of ${esc(p.name)}" style="${thumb(p)}"></div>` : ''}</div><h2 tabindex="-1">At a glance</h2>${glance(p, log, alerts)}</section>`;
+  return `<section class="block card pad" id="ov" data-part="ov"><div class="title${PHOTOS && p.thumb != null ? ' withpic' : ''}"><div>${crumbs([p.area, '#/projects/' + slug(p.area)], [p.name])}<h1>${esc(p.name)}</h1>${p.arabic && p.arabic !== p.name ? `<p class="muted">${native(p.arabic)}</p>` : ''}<p class="kind">${esc(p.kind)} in ${esc(p.area)}${p.number ? ` · DLD project ${p.number}` : ''}</p><p class="muted">${maker}</p><div class="row actions"><button class="btn" data-save="${p.id}" data-word="1" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? 'Saved to watchlist' : 'Save to watchlist'}</button><a class="btn alt" href="#/compare/${p.id}">Compare</a>${p.point ? `<a class="btn alt" href="#/map/${p.id}">Show on map</a>` : ''}</div></div>${PHOTOS && p.thumb != null ? `<div class="pic" role="img" aria-label="Latest satellite photo of ${esc(p.name)}" style="${thumb(p)}"></div>` : ''}</div><h2 tabindex="-1">At a glance</h2>${glance(p, log, alerts)}</section>`;
 }
 function record(p) {
   if (!p.number) return '<p>No single DLD project is matched to this site.</p>';
@@ -206,7 +205,7 @@ function record(p) {
       p.percent < 99.5 &&
       `DLD lists the project as finished and its progress as ${pct(p)}. Shown as supplied.`,
   ].filter(Boolean);
-  return `<p class="muted">From the Dubai Land Department file of ${day(recordDate(p))}. Progress is what was reported to DLD, not a satellite estimate.</p>${notes.map((n) => `<p class="note">${n}</p>`).join('')}<dl class="facts">${[
+  return `<p class="muted">From the Dubai Land Department file of ${day(recordDate(p))}. Progress is what was reported to DLD, not a satellite estimate.</p>${notes.map((n) => `<p class="note">${n}</p>`).join('')}<dl class="record-list">${[
     fact('Project number', p.number),
     fact('Name in the record', p.official && p.official.toLowerCase() !== p.name.toLowerCase() ? native(p.official) : null),
     fact('Status', st(p)[0]),
@@ -222,17 +221,30 @@ function record(p) {
     fact('Parcel ID', esc(p.parcel)),
     fact('Registered developer', p.developerRecord ? native(p.developerRecord) : null),
     fact('Escrow bank', p.escrow ? native(p.escrow) : null),
-  ].join('')}</dl>${p.description ? `<p class="muted described"><b>Description in the record:</b> ${esc(p.description)}</p>` : ''}`;
+  ].join(
+    '',
+  )}</dl>${p.description ? `<p class="muted described"><b>Description in the record:</b> ${esc(p.description)}</p>` : ''}${dldEvents(p)}`;
 }
-const changeTable = (log) =>
-  `<p class="muted">Differences between the DLD files we saved. DLD does not give reasons.</p><div class="scroll"><table class="changes"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Difference</th></tr></thead><tbody>${log
+function changeTable(log) {
+  const [from, to] = log[0],
+    onePair = log.every((c) => c[1] === to) /* then the dates go in the heading, not in every row */,
+    dated = (text, date) => `<td>${text}${onePair ? '' : `<small>${day(date)}</small>`}</td>`;
+  return `<p class="muted">Differences between the DLD files we saved. DLD does not give reasons.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">${onePair ? day(from) : 'Before'}</th><th scope="col">${onePair ? day(to) : 'After'}</th><th scope="col">Difference</th></tr></thead><tbody>${log
     .map((c) => {
       const x = changed(c);
-      return `<tr><th scope="row">${x.name}</th><td>${x.before}<small>${day(c[0])}</small></td><td>${x.after}<small>${day(c[1])}</small></td><td>${x.gap}</td></tr>`;
+      return `<tr><th scope="row">${x.name}</th>${dated(x.before, c[0])}${dated(x.after, c[1])}<td>${x.gap}</td></tr>`;
     })
     .join('')}</tbody></table></div>`;
+}
+/* The DLD rows repeat the record, so a table is drawn only when another source adds something. */
+const FROM_DLD = 'DLD projects export';
+const otherEvidence = (p) => p.events.some((e) => e.source !== FROM_DLD);
+const dldEvents = (p) =>
+  otherEvidence(p) || !p.events.length
+    ? ''
+    : `<details><summary>Dated entries in the record</summary><ul class="links">${p.events.map((e) => `<li>${day(e.date)}: ${esc(e.title)}. ${esc(e.text)}</li>`).join('')}</ul></details>`;
 const evidence = (p) =>
-  `<p class="muted">What was seen or reported, and when.</p><div class="scroll"><table class="evidence"><thead><tr><th scope="col">Date</th><th scope="col">What the evidence shows</th><th scope="col">Source</th></tr></thead><tbody>${p.events.map((e) => `<tr><td>${e.date ? day(e.date) : 'Undated'}</td><td><b>${esc(e.title)}</b><br>${esc(e.text)}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.source)}</a>` : esc(e.source)}</td></tr>`).join('') || '<tr><td colspan="3">No dated evidence recorded.</td></tr>'}</tbody></table></div>`;
+  `<p class="muted">Dated records only. Each row says what was seen or reported on that date.</p><div class="scroll"><table class="evidence"><thead><tr><th scope="col">Date</th><th scope="col">What the evidence shows</th><th scope="col">Source</th></tr></thead><tbody>${p.events.map((e) => `<tr><td>${e.date ? day(e.date) : 'Undated'}</td><td><b>${esc(e.title)}</b><br>${esc(e.text)}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.source)}</a>` : esc(e.source)}</td></tr>`).join('')}</tbody></table></div>`;
 /* Notes about the position stay. Notes about dates and progress are written from the record instead, for every project. */
 const positionNotes = (p) => p.flags.filter((x) => !/^The registry (end date passed|marks this project finished)/.test(x));
 const sourceList = (p) =>
@@ -314,10 +326,6 @@ function followSections() {
 /* ---- the page ---- */
 function detail(id) {
   const p = byId.get(id);
-  if (!p) {
-    app.innerHTML = '<p class="empty">Project not found. <a href="#/projects">See all projects</a></p>';
-    return;
-  }
   const log = changesOf(p),
     measured = !!(p.frames && sig(p.id)),
     feats = featuresOf(p),
@@ -339,7 +347,7 @@ function detail(id) {
     p,
     log,
     alerts.flatMap((f) => f.records),
-  )}${alerts.map((f) => featureSection(f, 'al', p)).join('')}${measured ? section('ph', 'ph', 'See the site', photosIntro(p) + '<div id="V"></div>') : ''}${log.length ? section('ch', 'dl', 'What changed in the DLD record', changeTable(log)) : ''}${section('dl', 'dl', 'DLD record', record(p))}${section('ev', 'dl', 'Dated evidence', evidence(p))}${makers.map((f) => featureSection(f, 'dl', p)).join('')}${measured ? readings() : ''}${others.map((f) => featureSection(f, 'gr', p)).join('')}${section('so', last, 'Sources and limits', sourceList(p))}</div>`;
+  )}${alerts.map((f) => featureSection(f, 'al', p)).join('')}${measured ? section('ph', 'ph', 'See the site', photosIntro(p) + '<div id="V"></div>') : ''}${log.length ? section('ch', 'dl', 'What changed in the DLD record', changeTable(log)) : ''}${section('dl', 'dl', 'DLD record', record(p))}${otherEvidence(p) ? section('ev', 'dl', 'Dated evidence', evidence(p)) : ''}${makers.map((f) => featureSection(f, 'dl', p)).join('')}${ground ? `<div class="side-by-side">${measured ? readings() : ''}${others.map((f) => featureSection(f, 'gr', p)).join('')}</div>` : ''}${section('so', last, 'Sources and limits', sourceList(p))}</div>`;
   followSections();
   drawFeatures(feats, p);
   if (measured) drawReadings(p, viewer(document.getElementById('V'), p));
@@ -392,13 +400,13 @@ const readings = () =>
     'ra',
     'gr',
     'Has the ground changed? Radar',
-    `<p class="finding" id="RT"></p><p class="muted" id="RC"></p><div id="R"></div><p id="WP"><button class="btn alt" id="WB"></button></p><details><summary>Technical detail</summary><p id="RD"></p><h3>VH echo</h3><div id="RH"></div></details>`,
+    `<p class="reading" id="RT"></p><p class="muted" id="RC"></p><div id="R"></div><p id="WP"><button class="btn alt" id="WB"></button></p><details><summary>Technical detail</summary><p id="RD"></p><h3>VH echo</h3><div id="RH"></div></details>`,
   ) +
   section(
     'op',
     'gr',
     'What covers the ground? Satellite colour',
-    `<p class="finding" id="OT"></p><p class="muted">Worked out from the colours in the clearest satellite image of each month.</p><div class="chips tight" id="OC" role="group" aria-label="Measure">${COLOURS.map((m, i) => `<button class="chip" data-m="${i}" aria-pressed="${i === 1}">${m.chip}</button>`).join('')}</div><div id="O"></div><details><summary>Technical detail</summary><p id="OD"></p></details>`,
+    `<p class="reading" id="OT"></p><p class="muted">Worked out from the colours in the clearest satellite image of each month.</p><div class="chips switch" id="OC" role="group" aria-label="Measure">${COLOURS.map((m, i) => `<button class="chip" data-m="${i}" aria-pressed="${i === 1}">${m.chip}</button>`).join('')}</div><div id="O"></div><details><summary>Technical detail</summary><p id="OD"></p></details>`,
   );
 function drawReadings(p, pick) {
   const el = (id) => document.getElementById(id),

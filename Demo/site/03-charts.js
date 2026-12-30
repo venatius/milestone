@@ -53,7 +53,7 @@ function yAxis(ticks, Y, left, right, name, show = fixed) {
   );
 }
 const legend = (items) =>
-  `<div class="legend">${items.map(([color, text, block]) => `<span>${color ? `<i style="background:${color}${block ? ';height:10px' : ''}"></i>` : ''}${esc(text)}</span>`).join('')}</div>`;
+  `<div class="legend keys">${items.map(([color, text, block]) => `<span>${color ? `<i style="background:${color}${block ? ';height:10px' : ''}"></i>` : ''}${esc(text)}</span>`).join('')}</div>`;
 /* The same numbers as a table, for screen readers and for anyone who prefers one. */
 const numbers = (title, head, rows) =>
   `<details class="numbers"><summary>${esc(title)}</summary><div class="scroll"><table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${esc(first)}</th>${rest.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
