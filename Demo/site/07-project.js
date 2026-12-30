@@ -307,6 +307,7 @@ function followSections() {
       const to = parts.find((s) => s.dataset.part === b.dataset.go);
       to.scrollIntoView({ behavior: 'instant' });
       to.querySelector('h2').focus({ preventScroll: true });
+      mark();
     };
 }
 

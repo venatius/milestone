@@ -296,6 +296,7 @@ details h3 {
   }
   .subnav .wrap {
     gap: 2px;
+    flex-wrap: nowrap;
     scrollbar-width: none;
     padding-left: 8px;
     padding-right: 8px;
