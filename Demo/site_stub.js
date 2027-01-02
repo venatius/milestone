@@ -7,7 +7,9 @@ const file = process.argv[2],
   html = fs.readFileSync(file, 'utf8');
 const part = (start, end) => html.slice(html.indexOf(start) + start.length, html.indexOf(end, html.indexOf(start)));
 let written = [];
-const lists = { figure: [{ side: '0' }, { side: '1' }], '[data-part]': [{ part: 'ov' }] }; // the lists of elements that the page code relies on
+const asked = []; // every address the page wanted to load
+const lists = { '.mapui button': [{}, {}, {}, {}], figure: [{ side: '0' }, { side: '1' }], '[data-part]': [{ part: 'ov' }] }; // the lists of elements that the page code relies on
+const safe = (v) => String(v).replace(/</g, '&lt;'); // a browser never reads these two as HTML
 // An element that accepts everything and remembers what was written into it.
 function element(dataset = {}) {
   const own = {
@@ -16,6 +18,7 @@ function element(dataset = {}) {
     classList: { add() {}, remove() {}, toggle() {} },
     isConnected: true,
     clientWidth: 600,
+    clientHeight: 300,
     children: [],
     textContent: '',
   };
@@ -24,10 +27,11 @@ function element(dataset = {}) {
   own.querySelector = own.closest = () => element();
   own.contains = () => false;
   for (const f of ['setAttribute', 'removeAttribute', 'addEventListener', 'append', 'focus', 'scrollIntoView']) own[f] = () => {};
-  own.setAttribute = (k, v) => written.push(`${k}="${v}"`);
+  own.setAttribute = (k, v) => written.push(`${k}="${safe(v)}"`);
   return new Proxy(own, {
     set(o, k, v) {
-      if (['innerHTML', 'textContent'].includes(k)) written.push(String(v));
+      if (k === 'innerHTML') written.push(String(v));
+      if (k === 'textContent') written.push(safe(v));
       o[k] = v;
       return true;
     },
@@ -37,6 +41,12 @@ const byId = { evidence: { textContent: part('<script id="evidence" type="applic
 const context = {
   console,
   URL,
+  URLSearchParams,
+  AbortSignal,
+  Image: function () {
+    return element();
+  },
+  fetch: (url) => (asked.push(String(url)), new Promise(() => {})),
   setTimeout,
   clearTimeout,
   setInterval,
@@ -58,6 +68,7 @@ const context = {
   removeEventListener() {},
   scrollTo() {},
   innerHeight: 800,
+  devicePixelRatio: 1,
   scrollY: 0,
   innerWidth: 1280,
   onresize: null,
@@ -90,8 +101,10 @@ context.drawn = (draw) => {
   draw();
   return written.join('\n');
 };
-vm.runInContext('const page = (id) => drawn(() => detail(id));', context);
+context.asked = asked;
+vm.runInContext('const page = (id) => drawn(() => detail(id)), open = (hash) => ((location.hash = hash), drawn(route));', context);
 const failed = [];
 context.console = { ...console, error: (...a) => failed.push(a.join(' ')) };
 const results = JSON.parse(fs.readFileSync(0, 'utf8')).map((x) => vm.runInContext(x, context));
-process.stdout.write(JSON.stringify({ results, failed }));
+// A page that keeps a timer running must not keep the test running.
+Promise.all(results).then((all) => process.stdout.write(JSON.stringify({ results: all, failed }), () => process.exit()));
