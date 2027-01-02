@@ -125,6 +125,12 @@ class Page(unittest.TestCase):
         self.assertIn('future', self.ask('/api/update/file?name=p-2099-01-01.csv', GOOD.encode())[1]['error'])
         self.assertEqual(self.files(), [])
 
+    def test_a_file_over_the_limit_is_refused_before_it_is_read(self):
+        code, got = self.ask('/api/update/file?name=projects-2026-12-01.csv', b'', Content_Length=str(up.LIMIT+1))
+        self.assertEqual(code, 413)
+        self.assertIn('too large', got['error'])
+        self.assertLessEqual(up.LIMIT, 50_000_000)
+
     def test_good_file_joins_data_after_the_run(self):
         code, got = self.ask('/api/update/file?name=../../x.csv&modified=2026-12-01', GOOD.encode())
         self.assertEqual((code, got['file']['projects'], got['file']['partial'], got['file']['taken']), (200, 1, True, '2026-12-01'))
