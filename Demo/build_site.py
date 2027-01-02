@@ -136,7 +136,7 @@ def gather(fresh=None, areas=()):
             ev = [EV[c] for c in p['evidence']]
             p['positionText'] = ('Matched using ' if p['match'] == 'good' else 'Approximate, from ') + (', '.join(ev[:-1])+' and '+ev[-1] if len(ev) > 1 else ev[0]) + '. This is a point, not a plot boundary.'
         p['flags'] = [p['note']] if p['note'] else []
-        if p['status'] == 'ACTIVE' and p['due'] and p['due'] < SNAPSHOT: p['flags'].append(f'The planned end date passed before the {SNAPSHOT[:4]} snapshot, while the project was still active.')
+        if p['status'] == 'ACTIVE' and p['due'] and p['due'] < SNAPSHOT: p['flags'].append(f'The registry end date passed before the {SNAPSHOT[:4]} snapshot, while the project was still active.')
         if p['status'] == 'FINISHED' and p['percent'] is not None and p['percent'] < 99.5: p['flags'].append('The registry marks this project finished but reports less than 100% progress. Both values are shown as supplied.')
         p['links'] = [x for x in (('OpenStreetMap object', p['osm']), ('Project page (fam Properties)', p['listing'])) if x[1]]
         out.append(p)

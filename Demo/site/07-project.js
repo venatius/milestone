@@ -257,7 +257,7 @@ const dldEvents = (p) =>
 const evidence = (p) =>
   `<p class="muted">Dated records only. Each row says what was seen or reported on that date.</p><div class="scroll"><table class="evidence"><thead><tr><th scope="col">Date</th><th scope="col">What the evidence shows</th><th scope="col">Source</th></tr></thead><tbody>${p.events.map((e) => `<tr><td>${e.date ? day(e.date) : 'Undated'}</td><td><b>${esc(e.title)}</b><br>${esc(e.text)}</td><td>${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.source)}</a>` : esc(e.source)}</td></tr>`).join('')}</tbody></table></div>`;
 /* Notes about the position stay. Notes about dates and progress are written from the record instead, for every project. */
-const positionNotes = (p) => p.flags.filter((x) => !/^The registry (end date passed|marks this project finished)/.test(x));
+const positionNotes = (p) => p.flags.filter((x) => !/^The (registry|planned) (end date passed|marks this project finished)/.test(x));
 const sourceList = (p) =>
   `<p><b>DLD record:</b> Dubai Land Department open data, file of ${day(recordDate(p))}.</p>${p.plain ? '' : `<p><b>Position:</b> ${esc(p.positionText)}${p.point ? ` <span class="meta">${p.point[1].toFixed(5)}, ${p.point[0].toFixed(5)}</span>` : ''}</p>`}${positionNotes(
     p,
