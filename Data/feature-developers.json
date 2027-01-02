@@ -362,27 +362,27 @@
    ],
    "matched": 1,
    "finished": 0,
-   "under_construction": 0,
-   "other_status": 1,
+   "under_construction": 1,
+   "other_status": 0,
    "end_date_passed": 0,
    "with_history": 1,
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
      "number": 4071,
      "page": "bb-4071",
      "name": "Wedyan",
-     "status": "Not started",
+     "status": "Under construction",
      "end_date": "2029-09-15",
      "end_date_passed": false,
      "days_moved": 0,
      "history_from": "2026-06-15",
      "registered_under": "WEDYAN AL GHURAIR REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/wedyan"
     }
    ]
@@ -835,7 +835,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -848,7 +848,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "AMIS AURUM REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/the-tides-by-amis"
     }
    ]
@@ -955,7 +955,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -968,7 +968,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "ARISTA ONE REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/hqa-by-arista"
     }
    ]
@@ -1660,7 +1660,7 @@
    "moved_later": 1,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -1764,7 +1764,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "Binghatti Developers FZE",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/binghatti-skyflame-2"
     }
    ]
@@ -1926,27 +1926,27 @@
    ],
    "matched": 1,
    "finished": 0,
-   "under_construction": 0,
-   "other_status": 1,
+   "under_construction": 1,
+   "other_status": 0,
    "end_date_passed": 0,
    "with_history": 1,
    "moved_later": 1,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
      "number": 3403,
      "page": "jt-3403",
      "name": "Interstellar Tower",
-     "status": "Not started",
+     "status": "Under construction",
      "end_date": "2028-09-30",
      "end_date_passed": false,
      "days_moved": 91,
      "history_from": "2026-06-15",
      "registered_under": "BOUJEE REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/interstellar-tower"
     }
    ]
@@ -2935,27 +2935,27 @@
    ],
    "matched": 1,
    "finished": 0,
-   "under_construction": 0,
-   "other_status": 1,
+   "under_construction": 1,
+   "other_status": 0,
    "end_date_passed": 0,
    "with_history": 1,
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
      "number": 4157,
      "page": "pd-4157",
      "name": "Helvetia Marine",
-     "status": "Not started",
+     "status": "Under construction",
      "end_date": "2028-03-15",
      "end_date_passed": false,
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "D H G PROPERTY DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/helvetia-marine"
     }
    ]
@@ -3189,7 +3189,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -3280,7 +3280,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "EMAAR DEVELOPMENT P.J.S.C.",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/avarra-by-palace"
     }
    ]
@@ -4059,7 +4059,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -4072,7 +4072,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "HOLM AVENUE REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/linea-by-holm"
     }
    ]
@@ -4392,7 +4392,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -4418,7 +4418,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "IRTH URBAN TWO DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/haus-of-tenet"
     }
    ]
@@ -4468,27 +4468,27 @@
    ],
    "matched": 1,
    "finished": 0,
-   "under_construction": 0,
-   "other_status": 1,
+   "under_construction": 1,
+   "other_status": 0,
    "end_date_passed": 0,
    "with_history": 1,
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
      "number": 4276,
      "page": "pd-4276",
      "name": "Liora",
-     "status": "Not started",
+     "status": "Under construction",
      "end_date": "2028-01-01",
      "end_date_passed": false,
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "JAIEDCO REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/liora"
     }
    ]
@@ -4643,27 +4643,27 @@
    ],
    "matched": 1,
    "finished": 0,
-   "under_construction": 0,
-   "other_status": 1,
+   "under_construction": 1,
+   "other_status": 0,
    "end_date_passed": 0,
    "with_history": 1,
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
      "number": 4489,
      "page": "bb-4489",
      "name": "Bureau Lamar",
-     "status": "Not started",
+     "status": "Under construction",
      "end_date": "2030-04-30",
      "end_date_passed": false,
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "LAMAR DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/bureau-lamar"
     }
    ]
@@ -5026,7 +5026,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -5065,7 +5065,7 @@
      "days_moved": 0,
      "history_from": "2026-06-15",
      "registered_under": "MASHRIQ ELITE REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/floarea-breeze"
     }
    ]
@@ -5751,7 +5751,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -5881,7 +5881,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "OBJECT ONE REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/elaris-axis"
     }
    ]
@@ -6029,27 +6029,27 @@
    ],
    "matched": 1,
    "finished": 0,
-   "under_construction": 0,
-   "other_status": 1,
+   "under_construction": 1,
+   "other_status": 0,
    "end_date_passed": 0,
    "with_history": 1,
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
      "number": 4453,
      "page": "pd-4453",
      "name": "Soma Residences",
-     "status": "Not started",
+     "status": "Under construction",
      "end_date": "2028-09-01",
      "end_date_passed": false,
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "ORIGAMI DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/soma-residences"
     }
    ]
@@ -6507,7 +6507,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-11-01",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -6520,7 +6520,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "PRYSM REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/sunvale"
     }
    ]
@@ -6649,7 +6649,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -6675,7 +6675,7 @@
      "days_moved": 0,
      "history_from": "2026-11-01",
      "registered_under": "RABDAN GARDENS REAL ESTATE DEVELOPMENTS L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/rabdan-gardens"
     }
    ]
@@ -7085,7 +7085,7 @@
    "moved_later": 0,
    "moved_earlier": 0,
    "history_from": "2026-06-15",
-   "history_to": "2026-12-23",
+   "history_to": "2026-12-28",
    "news": [],
    "projects": [
     {
@@ -7111,7 +7111,7 @@
      "days_moved": 0,
      "history_from": "2026-06-15",
      "registered_under": "SERENE MARINA REAL ESTATE DEVELOPMENT L.L.C",
-     "record_date": "2026-12-23",
+     "record_date": "2026-12-28",
      "name_source": "https://famproperties.com/buildings/avida-residences"
     }
    ]

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MileStone | Dubai construction from space</title>
+<meta name="description" content="Buying off-plan in Dubai? Check what the land registry says about a project against dated satellite photos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MileStone">
+<meta property="og:title" content="MileStone: Dubai construction from space">
+<meta property="og:description" content="Check what the land registry says about an off-plan project against dated satellite photos. Student research demo.">
+<meta name="theme-color" content="#1c2b27">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2b27'/%3E%3Cpath d='M6 26V19h5v7zM13.5 26V13h5v13zM21 26V7h5v19z' fill='%23d9c7a3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to the content</a>
+<header><div class="wrap"><a class="brand" href="#/">MileStone.</a><button id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Main">
+<a href="#/">Explore</a><a href="#/projects">Projects</a><a href="#/map">Map</a><a href="#/compare">Compare</a><a href="#/dld">DLD data</a><a href="#/watchlist">Watchlist</a><a href="#/sources">Sources</a><a id="own" href="/update" hidden>Update data</a></nav></div></header>
+<div id="notice"></div>
+<noscript><p class="empty">This page needs JavaScript to show the projects, pictures and charts. Turn it on in your browser, then reload.</p></noscript>
+<main id="app"></main>
+<footer><div class="wrap row" style="justify-content:space-between"><div><span class="brand">MileStone.</span><br>CSIT321 project, University of Wollongong in Dubai.<br><b>Research demo, not legal or financial advice.</b></div><div style="max-width:620px">Registry: Dubai Land Department open data. Contains modified Copernicus Sentinel data @@YEARS@@, through Microsoft Planetary Computer. High-resolution imagery: Esri World Imagery Wayback, Maxar / Vantor. Map names and some project outlines: © OpenStreetMap contributors, ODbL. Place names: Overture Maps Foundation. <a href="#/sources">Sources and limits</a></div></div></footer>
+<script>if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))document.getElementById('own').hidden=false</script>
+<script src="demo-dubai.js"></script>
+<script id="evidence" type="application/json">@@DATA@@</script>
+<script>const milestone={pages:{},show(name,draw){this.pages[name]=draw}}</script><!-- each feature's page.js calls milestone.show -->
+@@FEATURES@@
+<script>
+@@JS@@</script>
+</body>
+</html>

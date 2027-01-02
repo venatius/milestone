@@ -112,7 +112,7 @@ def bar(page):
 
 
 COLOURS = {'#17695a': 'finished', '#d97706': 'building', '#1c2b27': 'passed', '#6b7280': 'other'}
-SCOPE = "Only projects in our nine areas whose public page names this developer. This is not the developer's full record."
+SCOPE = "Only projects in the nine areas we mapped in full whose public page names this developer. This is not the developer's full record."
 def show(record): return words(draw([(record, record['project_numbers'][0])])[0])
 
 
@@ -241,7 +241,7 @@ class RealData(unittest.TestCase):
 
     def test_the_dld_name_is_still_in_each_projects_own_record(self):
         """The list no longer shows it, so the DLD record section must."""
-        self.assertIn("fact('Developer on record',p.developerRecord", (PROJECT/'Demo'/'site-template.html').read_text(encoding='utf-8'))
+        self.assertIn("fact('Registered developer', p.developerRecord", (PROJECT/'Demo'/'site'/'07-project.js').read_text(encoding='utf-8'))
         names = {p['number']: p['developerRecord'] for p in self.inputs['projects']}
         for d in self.out:
             for p in d['projects']: self.assertEqual(names[p['number']], p['registered_under'])

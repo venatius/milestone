@@ -46,7 +46,7 @@ milestone.show('developers', (box, records, project, tools) => {
       .dr li>span{text-align:right}
     }
   </style>`;
-  const scope = "Only projects in our nine areas whose public page names this developer. This is not the developer's full record.";
+  const scope = "Only projects in the nine areas we mapped in full whose public page names this developer. This is not the developer's full record.";
   const title = `<h3>${tools.esc(d.name)}</h3>`;
 
   if (d.matched === 1) {

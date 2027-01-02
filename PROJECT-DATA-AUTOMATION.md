@@ -118,7 +118,7 @@ Before the ground test, the matcher was tried on seven communities. It placed 27
 
 **Why Dubai Hills got none:** most of its names have no page in the sources, and its plot numbers do not run in order from one neighbour to the next, so the plot test cannot help there.
 
-**Seven more areas were added (23 December 2026):** Business Bay, Palm Deira, Jumeirah Village Triangle, Jumeirah Garden City, Majan, Jaddaf Waterfront and Dubai Creek Harbour. 321 of their 546 projects have a point: 230 placed by the program and 91 found by research and checked again. After the photo check on 23 December, 286 are live and 35 were held.
+**Seven more areas were added (23 December 2026):** Business Bay, Palm Deira, Jumeirah Village Triangle, Jumeirah Garden City, Majan, Jaddaf Waterfront and Dubai Creek Harbour. 294 of their 560 projects are on the map. The other 266 are listed without a pin.
 
 **Mina Rashid is left out for now.** Only 1 of its 23 projects has a point that passed, and an area needs at least 5.
 
@@ -145,7 +145,15 @@ There are two official files, and the pipeline reads both.
 
 Do not use "last download to today". The dates filter by when a project started, so a short range would miss changes to older projects. The pipeline finds what is new. This wide range has been tested with a made-up file of 3,502 projects, but not yet with a real download.
 
-**The page's file is treated as a partial update.** The pipeline refreshes the projects in it and keeps every other record as it was, with the date DLD last listed it. It also fills in the community names that the page leaves blank, and does not log the page's broader status labels as changes.
+**The page's file is treated as a partial update.** The pipeline refreshes the projects in it and keeps every other record as it was, with the date DLD last listed it. It also fills in the community names that the page leaves blank.
+
+**The page's file has no "Not started" status.** It lists those projects as Active, the same word it uses for a site under construction. So the site shows DLD's newest status, and says "Active, no progress reported" while the reported progress is 0%. This difference between the two files is not logged as a change.
+
+**Missing projects:** if a new full export leaves out more than 2% of the projects we already know, the pipeline stops.
+
+**Broken rows:** some rows in the page's file have quotes inside the description that DLD does not escape, which moves later values to the wrong column. The pipeline reads such a row from both ends and uses it only if every other column is certain. Otherwise it keeps the last good record and says so.
+
+**Repairing old records:** after a fix to how files are read, run `python -X utf8 Demo/run_pipeline.py --repair`. It backs up the database, reads the saved web page files again and republishes. It downloads nothing. Then run `make.py` in `features/alerts/` and `features/developers/`, and build.
 
 **Nobody may bypass the "I'm not a robot" tick.** A person ticks it and saves the file into `Data/`.
 
@@ -158,18 +166,20 @@ Do not use "last download to today". The dates filter by when a project started,
 | File | What it is |
 |---|---|
 | `Demo/run_pipeline.py` | The one command |
+| `Demo/pipeline/` | The steps, one file each: intake, locate, satellite, photo sheets, records, checks and publish |
+| `Demo/make_covers.py` | Cuts the small pictures for the start page and lists. Run it after new photos, then build |
 | `Demo/update_server.py`, `Demo/update-page.html` | The Update data page. It starts the same command |
 | `Demo/test_update_page.py` | Tests the page with bad files, other websites and a crash |
 | `Demo/locate_projects.py` | Finds and tests positions |
 | `Demo/photo_strips.py` | Checks and corrects the date of each photo at its own project |
-| `Demo/test_pipeline.py` | Gives it bad data on purpose |
-| `Demo/build_site.py`, `Demo/site-template.html` | Build the site |
+| `Demo/run_tests.py` | Runs every test. `Demo/test_pipeline.py` runs only the pipeline ones, which give it bad data on purpose |
+| `Demo/build_site.py`, `Demo/site/` | Build the site |
 | `Data/pipeline-communities.json` | The list of communities to run |
 | `Data/milestone.db` | Registry history, changes, positions and check results |
 | `Data/position-review.csv` | Positions waiting for a person |
 | `Data/researched-positions.json` | Extra points with their sources and checks |
 | `Notes/Run Logs/pipeline-run-*.md` | A report for each run |
-| `C:\Users\<name>\.milestone-cache` | Downloaded satellite data and older site copies. Kept outside OneDrive because it is large |
+| `.milestone-cache` in your home folder | Downloaded satellite data and older site copies. Kept outside OneDrive because it is large |
 
 To add a community, add one line to `pipeline-communities.json` with the exact DLD master project name. To run several, separate them with commas: `--community arjan,majan`.
 
@@ -180,10 +190,6 @@ To add a community, add one line to `pipeline-communities.json` with the exact D
 - 39 Arjan positions and one in Al Furjan are still held.
 - The other study sites (Dubai Hills Mall, COMO, Naya, Palm Jebel Ali and Jebel Ali Village) keep their earlier saved data until their communities are added.
 
-## What comes after this phase
+## What uses this data
 
-1. Alerts from the change log
-2. Construction stage model
-3. Completion forecast, with weather as a test
-4. 3D view
-5. Developer record, news and community
+Alerts, developer records, outlines and construction stages are built from these files. Each has its own folder and README in `features/`. The completion forecast is next, then community. The 3D view is on hold.

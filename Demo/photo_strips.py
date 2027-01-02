@@ -11,6 +11,7 @@ import argparse, concurrent.futures as cf, contextlib, json, time
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 import requests
+from safe_files import only_one, save
 
 DATA = Path(__file__).resolve().parent.parent/'Data'
 CACHE = Path.home()/'.milestone-cache'
@@ -61,7 +62,7 @@ def fetch(slug, points, keys, releases, cache=CACHE, seconds=240):
         old = json.loads(f.read_text()) if f.exists() else None
         if old and old['box'][0] <= min(xs) and old['box'][1] <= min(ys) and old['box'][2] >= max(xs) and old['box'][3] >= max(ys): return key, old['strips']
         strips = ask(releases[key]['metadataLayerUrl'], box, until)
-        if strips is not None: f.write_text(json.dumps(dict(box=box, strips=strips)))
+        if strips is not None: save(f, dict(box=box, strips=strips))
         return key, strips
     with cf.ThreadPoolExecutor(8) as pool: return dict(pool.map(one, sorted(keys)))
 
@@ -98,6 +99,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--save', action='store_true', help='correct the area files'); ap.add_argument('--seconds', type=int, default=240, help='how long to wait for Esri in each area'); ap.add_argument('--data', type=Path, default=DATA, help='folder with the area files')
     args = ap.parse_args()
+    lock = only_one(CACHE) if args.save else None   # an update must not write the same files
     releases = json.loads((CACHE/'wayback-releases.json').read_text()) if (CACHE/'wayback-releases.json').exists() else \
         requests.get('https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json', timeout=30).json()
     total = 0
@@ -113,8 +115,9 @@ def main():
         for r, was, why in sorted(set(kept)): print(f'   release {r}: {was} kept, {why}, {kept.count((r, was, why))} projects')
         wrong = [k for k, f in sites.items() if [d['date'] for d in f['dates']] != sorted({d['date'] for d in f['dates']})]
         if wrong: raise SystemExit(f'Dates out of order or repeated: {wrong[:5]}. Nothing saved for this area.')
-        if args.save and changes: file.write_text(json.dumps(area, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        if args.save and changes: save(file, json.dumps(area, ensure_ascii=False, separators=(',', ':')))
     print(total, 'dates', 'corrected' if args.save else 'would change')
+    if lock: lock.close()
 
 
 if __name__ == '__main__': main()

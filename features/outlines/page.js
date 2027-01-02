@@ -1,4 +1,4 @@
-// The outline on a project page. The map draws the same shapes itself, in Demo/site-template.html.
+// The outline on a project page. The map draws the same shapes itself, in Demo/site/08-map.js.
 milestone.show('outlines', (box, records, project, tools) => {
   const r = records[0], east = Math.cos(r.shape[0][1] * Math.PI / 180);
   const xy = r.shape.map(([lon, lat]) => [lon * east, -lat]), xs = xy.map(p => p[0]), ys = xy.map(p => p[1]);
