@@ -25,7 +25,7 @@ import traceback
 from pathlib import Path
 
 import fetch_site_frames as photos
-from safe_files import only_one, save
+from safe_files import HalfDone, only_one, save
 from pipeline import areas, checks, common, intake, locate, photo_sheets, publish, records
 from pipeline.common import Run, Stop, compact
 
@@ -177,6 +177,9 @@ def run_once(args, cache):
             result = (repair if args.repair else update)(run, db, args, chosen, cache)
         except Stop as why:
             result, code = f'Stopped. The live site was not changed. {why}', 1
+        except HalfDone as why:
+            run.checks.append(('publish', 'The old site was put back', 'stop', str(why)))
+            result, code = f'Stopped. {why}', 1
         except Exception as why:   # a bug or a full disk must also end with a report, and with the site as it was
             traceback.print_exc()
             run.checks.append(('program', 'The program finished', 'stop', f'{type(why).__name__}: {why}'))

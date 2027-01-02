@@ -6,6 +6,8 @@ Uses a made-up area in a temporary folder. Only the class Page needs the local s
 import contextlib
 import json
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -53,6 +55,51 @@ class Files(unittest.TestCase):
                 with self.subTest(turn=turn, why=why), mock.patch.object(safe_files, 'swap', swap), self.assertRaises(type(why)):
                     safe_files.replace_all(self.pairs, self.dir/'backup')
                 self.assertEqual(self.now(), dict(a='old', b='old'))
+
+    def test_a_locked_file_does_not_stop_the_others_going_back(self):
+        real = safe_files.swap
+        def locked(part, goal):
+            if goal.name == 'b':
+                raise PermissionError('in use')
+            real(part, goal)
+        with mock.patch.object(safe_files, 'swap', locked), self.assertRaises(PermissionError):
+            safe_files.replace_all(self.pairs, self.dir/'backup')
+        self.assertEqual(self.now(), dict(a='old', b='old'))
+
+    def half(self, then=None):
+        """The third file fails, and after that the first one is in use too."""
+        real, failed = safe_files.swap, []
+        def swap(part, goal):
+            if goal.name == 'b':
+                failed.append(goal)
+            if failed and goal.name in 'ab':
+                raise PermissionError('in use')
+            real(part, goal)
+        with mock.patch.object(safe_files, 'swap', swap), self.assertRaisesRegex(safe_files.HalfDone, 'use a, then run'):
+            safe_files.replace_all(self.pairs, self.dir/'publish-1')
+        self.assertEqual(self.now(), dict(a='new', b='old'))
+
+    def test_an_unfinished_change_is_undone_by_the_next_update(self):
+        self.half()
+        safe_files.only_one(self.dir).close()
+        (self.dir/'run-lock.db').unlink()
+        self.assertEqual(self.now(), dict(a='old', b='old'))
+
+    def test_an_unfinished_change_never_overwrites_later_work(self):
+        self.half()
+        (self.dir/'a').write_text('edited since')
+        safe_files.only_one(self.dir).close()
+        (self.dir/'run-lock.db').unlink()
+        self.assertEqual(self.now(), dict(a='edited since', b='old'))
+
+    def test_a_crash_in_the_middle_is_undone_by_the_next_update(self):
+        code = ("import os, sys; sys.path.insert(0, sys.argv[1]); import safe_files as s; from pathlib import Path; d = Path(sys.argv[2]); real, n = s.swap, []\n"
+                "def swap(part, goal):\n    if goal.parent == d and goal.name in 'abc': n.append(1)\n    if len(n) == 3: os._exit(9)\n    real(part, goal)\n"
+                "s.swap = swap; s.replace_all([(d/f'{x}.new', d/x) for x in 'acb'], d/'publish-1')")
+        self.assertEqual(subprocess.run([sys.executable, '-c', code, str(Path(safe_files.__file__).parent), str(self.dir)]).returncode, 9)
+        self.assertEqual((self.dir/'a').read_text(), 'new')
+        safe_files.only_one(self.dir).close()
+        self.assertEqual([(self.dir/x).read_text() if (self.dir/x).exists() else None for x in 'abc'], ['old', 'old', None])
 
     def test_a_missing_new_file_changes_nothing(self):
         (self.dir/'b.new').unlink()
